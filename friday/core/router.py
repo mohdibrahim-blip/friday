@@ -1,17 +1,72 @@
 class Router:
 
+    def __init__(self):
+
+        self.routes = {
+
+            "memory": [
+                "remember"
+            ],
+
+            "calculator": [
+                "calculate"
+            ],
+
+            "time": [
+                "time",
+                "clock"
+            ],
+
+            "date": [
+                "date",
+                "day"
+            ],
+
+            "password": [
+                "password",
+                "generate password"
+            ],
+
+            "random": [
+                "random",
+                "random number"
+            ],
+
+            "converter": [
+                "convert",
+                "conversion"
+            ],
+
+            "weather": [
+                "weather",
+                "temperature",
+                "forecast"
+            ],
+
+            "translator": [
+                "translate",
+                "translation"
+            ],
+
+            "currency": [
+                "currency",
+                "exchange rate"
+            ],
+
+            "skill": [
+                "open"
+            ]
+
+        }
+
     def route(self, text):
 
         text = text.lower().strip()
 
-        if text.startswith("remember"):
-            return "memory"
+        for route, keywords in self.routes.items():
 
-        if text.startswith("open"):
-            return "skill"
+            if any(text.startswith(word) for word in keywords):
 
-        if text.startswith("calculate"):
-            return "calculator"
+                return route
 
         return "brain"
-    
