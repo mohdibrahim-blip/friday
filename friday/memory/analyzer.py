@@ -6,35 +6,57 @@ from friday.brain.llm import LLM
 class MemoryAnalyzer:
 
     def __init__(self):
-
         self.llm = LLM()
 
     def analyze(self, text):
 
         prompt = f"""
-Analyze the following user message.
+You are FRIDAY's memory system.
 
-If it contains important long-term information,
-return JSON ONLY.
+Your job is to determine whether the user's message contains useful LONG-TERM information.
 
-Format:
+Remember things like:
+- Name
+- Age
+- Favorite things
+- Goals
+- Education
+- Occupation
+- Skills
+- Hobbies
+- Projects
+- Preferences
+- Relationships
+
+Ignore:
+- Greetings
+- Temporary emotions
+- Today's meals
+- Weather
+- Small talk
+- One-time events
+
+Return ONLY valid JSON.
+
+If memory should be stored:
 
 {{
     "remember": true,
+    "confidence": 0.95,
     "facts": {{
-        "key":"value"
+        "key": "value"
     }}
 }}
 
-If nothing should be remembered:
+Otherwise:
 
 {{
     "remember": false,
+    "confidence": 0.0,
     "facts": {{}}
 }}
 
 User:
-
 {text}
 """
 
@@ -52,13 +74,12 @@ User:
         )
 
         try:
-
             return json.loads(reply)
 
-        except:
-
+        except Exception:
             return {
                 "remember": False,
+                "confidence": 0.0,
                 "facts": {}
             }
         

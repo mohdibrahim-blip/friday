@@ -19,4 +19,11 @@ class MemoryManager:
         with open(self.facts_file, "w") as file:
 
             json.dump(facts, file, indent=4)
-            
+
+    def remember(self, new_facts):
+
+             facts = self.load_facts()
+
+             facts.update(new_facts)
+
+             self.save_facts(facts)
