@@ -1,9 +1,11 @@
 from ollama import chat
+from friday.config.config import MODEL_NAME
 
 
 class LLM:
 
-    def __init__(self, model="qwen3:8b"):
+    def __init__(self, model=MODEL_NAME):
+
         self.model = model
 
     def generate(self, messages):
@@ -14,4 +16,3 @@ class LLM:
         )
 
         return response["message"]["content"]
-    

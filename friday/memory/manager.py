@@ -1,14 +1,12 @@
 import json
-from pathlib import Path
+from friday.config.config import FACTS_FILE
 
 
 class MemoryManager:
 
     def __init__(self):
 
-        self.data_path = Path("friday") / "data"
-
-        self.facts_file = self.data_path / "facts.json"
+        self.facts_file = FACTS_FILE
 
     def load_facts(self):
 
@@ -21,3 +19,4 @@ class MemoryManager:
         with open(self.facts_file, "w") as file:
 
             json.dump(facts, file, indent=4)
+            
