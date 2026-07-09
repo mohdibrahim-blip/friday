@@ -10,7 +10,9 @@ from friday.skills import (
     CalculatorSkill,
     TimeSkill,
     DateSkill,
-    ConverterSkill
+    ConverterSkill,
+    WeatherSkill,
+    AppLauncherSkill
 )
 
 class Friday:
@@ -27,72 +29,93 @@ class Friday:
         self.skill_manager = SkillManager()
 
         # Register Skills
-        self.skill_manager.register(
-            "calculator",
-            CalculatorSkill()
-        )
-        self.skill_manager.register(
-            "time",
-            TimeSkill()
-        )
-        self.skill_manager.register(
-            "date",
-            DateSkill()
-        )
-        self.skill_manager.register(
-            "converter",
-            ConverterSkill()
-        )
+        self.skill_manager.register("calculator", CalculatorSkill())
+        self.skill_manager.register("time", TimeSkill())
+        self.skill_manager.register("date", DateSkill())
+        self.skill_manager.register("converter", ConverterSkill())
+        self.skill_manager.register("weather", WeatherSkill())
+        self.skill_manager.register("app", AppLauncherSkill())
+        
 
     def ask(self, prompt):
-        route = self.router.route(prompt)
         self.memory.add_user(prompt)
 
         # Analyze long-term memory only when needed
         if self.memory_gate.should_analyze(prompt):
             analysis = self.memory_analyzer.analyze(prompt)
             if analysis["remember"]:
-                self.memory_manager.remember(
-                    analysis["facts"]
-                )
+                self.memory_manager.remember(analysis["facts"])
 
-        # Clean up input for strict fallback phrases
+        # Clean up input for local rule parsing
         clean_prompt = prompt.lower().strip()
 
-        # Specific phrases that mean the user wants the literal PRESENT clock/calendar
+        # ------------------------------------------------------------------
+        # 1. LOCAL GUARD RAILS (Bypasses LLM Router to save 100% VRAM)
+        # ------------------------------------------------------------------
+        
+        # Math detection structural markers
+        math_words = ["times", "multiplied", "divided", "divide", "plus", "minus", "add", "subtract"]
+        math_symbols = ["+", "-", "*", "/"]
+        has_digits = any(char.isdigit() for char in clean_prompt)
+        is_math_query = has_digits and (any(w in clean_prompt for w in math_words) or any(s in clean_prompt for s in math_symbols))
+
+        # Clock / Calendar structural markers
         live_time_phrases = ["what time", "current time", "time now", "time is it", "what's the time", "tell me the time"]
         live_date_phrases = ["what is the date", "today's date", "current date", "what's the date", "what day is it", "tell me the date"]
-        
-        # Keywords that mean the question is historical/past-tense
         past_keywords = ["was", "were", "history", "born", "happen", "release", "last time", "did", "won", "built", "create", "started"]
-
-        # Is this a historical question?
+        
         is_historical = any(pk in clean_prompt for pk in past_keywords)
 
-        # 1. LIVE TIME INTERCEPTOR (Only fires if it's NOT a historical question)
-        if (route == "time" or any(kw in clean_prompt for kw in live_time_phrases)) and not is_historical:
+        # Force routes locally before invoking the main router
+        if is_math_query:
+            route = "calculator"
+        elif any(kw in clean_prompt for kw in live_time_phrases) and not is_historical:
+            route = "time_local"
+        elif any(kw in clean_prompt for kw in live_date_phrases) and not is_historical:
+            route = "date_local"
+        else:
+            # Fall back to standard router only for complex language mapping
+            route = self.router.route(prompt)
+
+        # ------------------------------------------------------------------
+        # 2. ROUTE EXECUTION MATRIX
+        # ------------------------------------------------------------------
+        
+        # Local Time Direct Return
+        if route == "time_local" or (route == "time" and not is_historical):
             answer = f"Sir, the current time is {datetime.datetime.now().strftime('%I:%M %p')}."
 
-        # 2. LIVE DATE INTERCEPTOR (Only fires if it's NOT a historical question)
-        elif (route == "date" or any(kw in clean_prompt for kw in live_date_phrases)) and not is_historical:
+        # Local Date Direct Return
+        elif route == "date_local" or (route == "date" and not is_historical):
             answer = f"Sir, today's date is {datetime.datetime.now().strftime('%A, %B %d, %Y')}."
 
-        # 3. CORE BRAIN & GENERIC ROUTES
+        # Calculator Routing with built-in text-to-symbol conversion layer
+        elif route == "calculator":
+            # Translate verbal math operations into syntax standard computers read
+            expr = clean_prompt
+            expr = expr.replace("times", "*").replace("multiplied by", "*").replace("multiplied", "*")
+            expr = expr.replace("divided by", "/").replace("divide by", "/").replace("divide", "/")
+            expr = expr.replace("plus", "+").replace("add", "+")
+            expr = expr.replace("minus", "-").replace("subtract", "-")
+            
+            # Send the optimized math expression directly to the calculator skill execution file
+            answer = self.skill_manager.execute("calculator", expr)
+            
+            # Safety fallback loop
+            if answer is None:
+                answer = self.brain.ask(self.memory.get_messages())
+
+        # Core Conversational Interceptor (Skips math/time fallbacks completely)
         elif route in ["brain", "memory", "skill"]:
             answer = self.brain.ask(self.memory.get_messages())
 
-        # 4. OTHER REGISTERED SKILLS (Calculator, Converter, or fallback historical skills)
+        # Generic Skill Manager Blocks (Converter, etc.)
         else:
-            answer = self.skill_manager.execute(
-                route,
-                prompt
-            )
+            answer = self.skill_manager.execute(route, prompt)
 
-            # Fallback to LLM if skill fails
+            # System-wide LLM fallback backup
             if answer is None:
-                answer = self.brain.ask(
-                    self.memory.get_messages()
-                )
+                answer = self.brain.ask(self.memory.get_messages())
 
         self.memory.add_assistant(answer)
         return answer
@@ -105,4 +128,5 @@ class Friday:
     def recall(self, key):
         facts = self.memory_manager.load_facts()
         return facts.get(key)
+    
     

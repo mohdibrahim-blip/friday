@@ -1,3 +1,6 @@
+import re
+
+
 class Router:
 
     def __init__(self):
@@ -5,11 +8,24 @@ class Router:
         self.routes = {
 
             "memory": [
-                "remember"
+                "remember",
+                "memorize",
+                "store",
+                "save"
             ],
 
             "calculator": [
-                "calculate"
+                "calculate",
+                "calc",
+                "plus",
+                "minus",
+                "multiply",
+                "multiplied",
+                "times",
+                "divide",
+                "divided",
+                "add",
+                "subtract"
             ],
 
             "time": [
@@ -19,54 +35,92 @@ class Router:
 
             "date": [
                 "date",
-                "day"
+                "day",
+                "today"
             ],
 
             "password": [
                 "password",
-                "generate password"
+                "passcode"
             ],
 
             "random": [
-                "random",
-                "random number"
+                "random"
             ],
 
             "converter": [
                 "convert",
-                "conversion"
+                "conversion",
+                "into",
+                "to"
             ],
 
             "weather": [
                 "weather",
                 "temperature",
-                "forecast"
+                "forecast",
+                "rain",
+                "snow",
+                "humidity",
+                "wind",
+                "climate"
             ],
 
             "translator": [
                 "translate",
-                "translation"
+                "translation",
+                "meaning in"
             ],
 
             "currency": [
                 "currency",
-                "exchange rate"
+                "exchange",
+                "exchange rate",
+                "usd",
+                "eur",
+                "inr",
+                "dollar",
+                "rupee"
             ],
 
-            "skill": [
-                "open"
-            ]
+            "app": [
+
+                 "open",
+
+                 "launch",
+
+                 "start",
+
+                 "run",
+
+                 "refresh apps"
+
+                ]
+            
 
         }
 
     def route(self, text):
 
-        text = text.lower().strip()
+        text = text.lower()
 
+        # Split into actual words only
+        words = re.findall(r"[a-zA-Z']+", text)
+
+        # Check every route
         for route, keywords in self.routes.items():
 
-            if any(text.startswith(word) for word in keywords):
+            for keyword in keywords:
 
-                return route
+                # Multi-word keyword
+                if " " in keyword:
+
+                    if keyword in text:
+                        return route
+
+                # Single-word keyword
+                elif keyword in words:
+                    return route
 
         return "brain"
+    
