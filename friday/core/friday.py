@@ -2,10 +2,12 @@ import datetime
 
 from friday.brain import Brain
 
-from friday.memory import Conversation
-from friday.memory import MemoryManager
-from friday.memory import MemoryAnalyzer
-from friday.memory import MemoryGate
+from friday.memory import (
+    Conversation,
+    MemoryManager,
+    MemoryAnalyzer,
+    MemoryGate,
+)
 
 from friday.core.router import Router
 from friday.core.skill_manager import SkillManager
@@ -26,9 +28,10 @@ class Friday:
         self.memory_analyzer = MemoryAnalyzer()
         self.memory_gate = MemoryGate()
 
-        self.router = Router()
-
         self.skill_manager = SkillManager()
+
+        self.router = Router(self.skill_manager)
+
         self.planner = Planner()
         self.executor = Executor(self.skill_manager)
 
@@ -43,7 +46,7 @@ class Friday:
         self.memory.add_user(prompt)
 
         # -------------------------
-        # Long-term Memory
+        # Long-Term Memory
         # -------------------------
 
         if self.memory_gate.should_analyze(prompt):
@@ -51,94 +54,19 @@ class Friday:
             analysis = self.memory_analyzer.analyze(prompt)
 
             if analysis["remember"]:
+
                 self.memory_manager.remember(
                     analysis["facts"]
                 )
 
-        clean_prompt = prompt.lower().strip()
-
         # -------------------------
-        # Fast Local Routing
+        # Routing
         # -------------------------
 
-        math_words = [
-            "times",
-            "multiplied",
-            "divide",
-            "divided",
-            "plus",
-            "minus",
-            "add",
-            "subtract",
-        ]
-
-        math_symbols = [
-            "+",
-            "-",
-            "*",
-            "/",
-        ]
-
-        has_digits = any(c.isdigit() for c in clean_prompt)
-
-        is_math = (
-            has_digits
-            and (
-                any(w in clean_prompt for w in math_words)
-                or any(s in clean_prompt for s in math_symbols)
-            )
-        )
-
-        live_time = [
-            "what time",
-            "current time",
-            "time now",
-            "what's the time",
-            "tell me the time",
-        ]
-
-        live_date = [
-            "what is the date",
-            "today's date",
-            "current date",
-            "what day is it",
-            "tell me the date",
-        ]
-
-        history_words = [
-            "was",
-            "were",
-            "history",
-            "born",
-            "release",
-            "won",
-            "created",
-            "built",
-        ]
-
-        historical = any(
-            word in clean_prompt
-            for word in history_words
-        )
-
-        if is_math:
-
-            route = "calculator"
-
-        elif any(x in clean_prompt for x in live_time) and not historical:
-
-            route = "time_local"
-
-        elif any(x in clean_prompt for x in live_date) and not historical:
-
-            route = "date_local"
-
-        else:
-
-            route = self.router.route(prompt)
+        route = self.router.route(prompt)
 
         # -------------------------
-        # Execute
+        # Local Responses
         # -------------------------
 
         if route == "time_local":
@@ -155,21 +83,38 @@ class Friday:
                 f"{datetime.datetime.now().strftime('%A, %B %d, %Y')}."
             )
 
+        # -------------------------
+        # Brain Fallback
+        # -------------------------
+
+        elif route == "brain":
+
+            answer = self.brain.ask(
+                self.memory.get_messages()
+            )
+
+        # -------------------------
+        # Skill Execution
+        # -------------------------
+
         else:
 
             execution_prompt = prompt
 
-            # Calculator preprocessing
+            # Temporary calculator preprocessing
+            # (Later this moves into CalculatorSkill)
             if route == "calculator":
 
-                execution_prompt = clean_prompt
+                execution_prompt = prompt.lower()
 
                 execution_prompt = execution_prompt.replace(
                     "multiplied by", "*"
                 )
+
                 execution_prompt = execution_prompt.replace(
                     "multiplied", "*"
                 )
+
                 execution_prompt = execution_prompt.replace(
                     "times", "*"
                 )
@@ -177,9 +122,11 @@ class Friday:
                 execution_prompt = execution_prompt.replace(
                     "divided by", "/"
                 )
+
                 execution_prompt = execution_prompt.replace(
                     "divide by", "/"
                 )
+
                 execution_prompt = execution_prompt.replace(
                     "divide", "/"
                 )
@@ -187,12 +134,15 @@ class Friday:
                 execution_prompt = execution_prompt.replace(
                     "plus", "+"
                 )
+
                 execution_prompt = execution_prompt.replace(
                     "minus", "-"
                 )
+
                 execution_prompt = execution_prompt.replace(
                     "add", "+"
                 )
+
                 execution_prompt = execution_prompt.replace(
                     "subtract", "-"
                 )

@@ -1,131 +1,160 @@
-import re
+from friday.nlp import IntentClassifier
 
 
 class Router:
 
-    def __init__(self):
+    def __init__(self, skill_manager):
 
-        self.routes = {
+        self.skill_manager = skill_manager
+        self.classifier = IntentClassifier()
 
-            "memory": [
-                "remember",
-                "memorize",
-                "store",
-                "save"
-            ],
+    def route(self, prompt: str) -> str:
 
-            "calculator": [
-                "calculate",
-                "calc",
-                "plus",
-                "minus",
-                "multiply",
-                "multiplied",
-                "times",
-                "divide",
-                "divided",
-                "add",
-                "subtract"
-            ],
+        prompt = prompt.lower().strip()
 
-            "time": [
-                "time",
-                "clock"
-            ],
+        # ---------- Fast deterministic routes ----------
 
-            "date": [
-                "date",
-                "day",
-                "today"
-            ],
+        if self._is_calculator(prompt):
+            return "calculator"
 
-            "password": [
-                "password",
-                "passcode"
-            ],
+        if self._is_time(prompt):
+            return "time_local"
 
-            "random": [
-                "random"
-            ],
+        if self._is_date(prompt):
+            return "date_local"
 
-            "translator": [
-                "translate",
-                "translation",
-                "meaning in",
-                "how do we say",
-                "how to say",
-                "what do we call",
-                "what is",
-                "what's"
-            ],
+        # Currency MUST come before converter
+        if self._is_currency(prompt):
+            return "currency"
 
-            "currency": [
-                "currency",
-                "exchange",
-                "exchange rate",
-                "usd",
-                "eur",
-                "gbp",
-                "inr",
-                "jpy",
-                "cad",
-                "aud",
-                "cny",
-                "aed",
-                "dollar",
-                "dollars",
-                "rupee",
-                "rupees",
-                "euro",
-                "euros",
-                "pound",
-                "pounds",
-                "yen"
-            ],
+        if self._is_converter(prompt):
+            return "converter"
 
-            "converter": [
-                "convert",
-                "conversion"
-            ],
+        # ---------- AI Intent Classifier ----------
 
-            "weather": [
-                "weather",
-                "temperature",
-                "forecast",
-                "rain",
-                "snow",
-                "humidity",
-                "wind",
-                "climate"
-            ],
+        prediction = self.classifier.classify(
+            prompt,
+            self.skill_manager.list_skills(),
+        ).strip().lower()
 
-            "app": [
-                "open",
-                "launch",
-                "start",
-                "run",
-                "refresh apps"
-            ]
-
-        }
-
-    def route(self, text):
-
-        text = text.lower().strip()
-
-        words = re.findall(r"[a-zA-Z']+", text)
-
-        for route, keywords in self.routes.items():
-
-            for keyword in keywords:
-
-                if " " in keyword:
-
-                    if keyword in text:
-                        return route
-
-                elif keyword in words:
-                    return route
+        if self.skill_manager.has_skill(prediction):
+            return prediction
 
         return "brain"
+
+    # ------------------------------------------------
+
+    def _is_calculator(self, prompt):
+
+        math_words = (
+            "plus",
+            "minus",
+            "times",
+            "multiplied",
+            "divide",
+            "divided",
+            "add",
+            "subtract",
+        )
+
+        if not any(ch.isdigit() for ch in prompt):
+            return False
+
+        return (
+            any(word in prompt for word in math_words)
+            or any(symbol in prompt for symbol in "+-*/")
+        )
+
+    def _is_time(self, prompt):
+
+        queries = (
+            "what time",
+            "current time",
+            "time now",
+            "what's the time",
+            "tell me the time",
+        )
+
+        return any(q in prompt for q in queries)
+
+    def _is_date(self, prompt):
+
+        queries = (
+            "what is the date",
+            "today's date",
+            "current date",
+            "what day is it",
+            "tell me the date",
+        )
+
+        return any(q in prompt for q in queries)
+
+    def _is_currency(self, prompt):
+
+        currency_words = (
+
+            "usd", "eur", "gbp", "jpy", "inr",
+
+            "aud", "cad", "chf", "cny",
+
+            "dollar", "dollars",
+
+            "rupee", "rupees",
+
+            "euro", "euros",
+
+            "pound", "pounds",
+
+            "yen",
+
+            "currency",
+
+            "exchange rate",
+
+        )
+
+        return any(word in prompt for word in currency_words)
+
+    def _is_converter(self, prompt):
+
+    # Never treat currency conversions as generic conversions
+     if self._is_currency(prompt):
+        return False
+
+     units = (
+
+        "km", "kilometer", "kilometers",
+
+        "mile", "miles",
+
+        "meter", "meters",
+
+        "cm", "mm",
+
+        "inch", "inches",
+
+        "foot", "feet",
+
+        "kg", "kilogram", "kilograms",
+
+        "gram", "grams",
+
+        "lb", "lbs",
+
+        "ounce", "ounces",
+
+        "liter", "litre", "liters", "litres",
+
+        "gallon", "gallons",
+
+        "celsius", "fahrenheit",
+
+        "kelvin",
+
+    )
+
+     return (
+        "convert" in prompt
+        or any(unit in prompt for unit in units)
+    )
     
