@@ -48,11 +48,44 @@ class Router:
                 "random"
             ],
 
+            "translator": [
+                "translate",
+                "translation",
+                "meaning in",
+                "how do we say",
+                "how to say",
+                "what do we call",
+                "what is",
+                "what's"
+            ],
+
+            "currency": [
+                "currency",
+                "exchange",
+                "exchange rate",
+                "usd",
+                "eur",
+                "gbp",
+                "inr",
+                "jpy",
+                "cad",
+                "aud",
+                "cny",
+                "aed",
+                "dollar",
+                "dollars",
+                "rupee",
+                "rupees",
+                "euro",
+                "euros",
+                "pound",
+                "pounds",
+                "yen"
+            ],
+
             "converter": [
                 "convert",
-                "conversion",
-                "into",
-                "to"
+                "conversion"
             ],
 
             "weather": [
@@ -66,59 +99,31 @@ class Router:
                 "climate"
             ],
 
-            "translator": [
-                "translate",
-                "translation",
-                "meaning in"
-            ],
-
-            "currency": [
-                "currency",
-                "exchange",
-                "exchange rate",
-                "usd",
-                "eur",
-                "inr",
-                "dollar",
-                "rupee"
-            ],
-
             "app": [
-
-                 "open",
-
-                 "launch",
-
-                 "start",
-
-                 "run",
-
-                 "refresh apps"
-
-                ]
-            
+                "open",
+                "launch",
+                "start",
+                "run",
+                "refresh apps"
+            ]
 
         }
 
     def route(self, text):
 
-        text = text.lower()
+        text = text.lower().strip()
 
-        # Split into actual words only
         words = re.findall(r"[a-zA-Z']+", text)
 
-        # Check every route
         for route, keywords in self.routes.items():
 
             for keyword in keywords:
 
-                # Multi-word keyword
                 if " " in keyword:
 
                     if keyword in text:
                         return route
 
-                # Single-word keyword
                 elif keyword in words:
                     return route
 

@@ -1,7 +1,11 @@
-from datetime import datetime
+from friday.skills.base import BaseSkill
 
 
-class TimeSkill:
+class TimeSkill(BaseSkill):
+
+    @property
+    def name(self):
+        return "time"
 
     def execute(self, prompt):
 

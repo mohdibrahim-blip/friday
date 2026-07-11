@@ -1,25 +1,15 @@
 """
 core/skill_manager.py
 
-Registers skills under a route name and executes them on demand.
-
-Two failure modes are handled deliberately differently:
-
-    - A skill registered without the right interface is a *code* bug.
-      It should fail loudly and immediately, at startup (register()),
-      instead of silently surfacing as an AttributeError the first
-      time a user happens to trigger that route.
-
-    - A skill raising an exception *during* execution is a *runtime*
-      hiccup — a bad launch target, a network timeout, whatever.
-      One broken skill should never be able to take down the whole
-      assistant. execute() catches, logs, and returns None instead
-      of propagating.
+Registers and executes FRIDAY skills.
+Every skill must inherit BaseSkill.
 """
 
 from __future__ import annotations
 
 import logging
+
+from friday.skills.base import BaseSkill
 
 logger = logging.getLogger(__name__)
 
@@ -29,51 +19,80 @@ class SkillManager:
     def __init__(self):
         self.skills = {}
 
-    def register(self, name, skill):
+    def register(self, skill: BaseSkill):
         """
-        Register a skill under a route name.
+        Register a skill.
 
-        Raises TypeError immediately if `skill` doesn't implement
-        execute(prompt) — this is what catches an interface mismatch
-        at boot, rather than at the moment a user happens to trigger
-        that route.
+        Example:
+            self.skill_manager.register(CalculatorSkill())
         """
-        if not callable(getattr(skill, "execute", None)):
+
+        if not isinstance(skill, BaseSkill):
             raise TypeError(
-                f"Skill '{name}' ({type(skill).__name__}) must implement "
-                f"an execute(prompt) method to be registered."
+                f"{type(skill).__name__} must inherit BaseSkill."
             )
 
-        if name in self.skills:
+        if skill.name in self.skills:
             logger.warning(
-                "Route '%s' was already registered to %s — overwriting with %s.",
-                name, type(self.skills[name]).__name__, type(skill).__name__,
+                "Skill '%s' already registered. Overwriting.",
+                skill.name,
             )
 
-        self.skills[name] = skill
-        logger.debug("Registered skill '%s' -> %s", name, type(skill).__name__)
+        self.skills[skill.name] = skill
 
-    def execute(self, name, prompt):
-        """
-        Run the skill registered under `name` with `prompt`.
+        logger.info(
+            "Loaded Skill -> %s",
+            skill.name,
+        )
 
-        Returns None if no skill is registered for `name` (same as
-        before), or if the skill raises during execution (new — the
-        error is logged, never allowed to propagate to the caller).
+    def execute(self, name: str, prompt: str):
         """
+        Execute a registered skill.
+        Returns None if the skill doesn't exist
+        or fails during execution.
+        """
+
         skill = self.skills.get(name)
 
         if skill is None:
-            logger.warning("No skill registered for route '%s'.", name)
+            logger.warning(
+                "No skill registered for '%s'.",
+                name,
+            )
             return None
 
         try:
             return skill.execute(prompt)
+
         except Exception:
-            logger.exception("Skill '%s' raised while handling: %r", name, prompt)
+            logger.exception(
+                "Skill '%s' crashed while handling '%s'.",
+                name,
+                prompt,
+            )
             return None
 
+    def has_skill(self, name: str) -> bool:
+        """Check if a skill exists."""
+        return name in self.skills
+
+    def get_skill(self, name: str):
+        """Return a skill object."""
+        return self.skills.get(name)
+
+    def unregister(self, name: str):
+        """Remove a registered skill."""
+        self.skills.pop(name, None)
+
+    def clear(self):
+        """Remove every registered skill."""
+        self.skills.clear()
+
     def list_skills(self):
-        """Currently registered route names — useful for debugging, and
-        a small head start toward the auto-discovery item on your roadmap."""
+        """Return all registered skill names."""
         return sorted(self.skills.keys())
+
+    def count(self):
+        """Return total registered skills."""
+        return len(self.skills)
+    

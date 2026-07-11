@@ -1,4 +1,11 @@
-class ConverterSkill:
+from friday.skills.base import BaseSkill
+
+
+class ConverterSkill(BaseSkill):
+
+    @property
+    def name(self):
+        return "converter"
 
     def __init__(self):
 

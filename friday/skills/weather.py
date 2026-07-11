@@ -1,13 +1,17 @@
 from friday.services import WeatherService
 from friday.nlp import EntityExtractor
+from friday.skills.base import BaseSkill
 
 
-class WeatherSkill:
+class WeatherSkill(BaseSkill):
 
     def __init__(self):
-
         self.service = WeatherService()
         self.extractor = EntityExtractor()
+
+    @property
+    def name(self):
+        return "weather"
 
     def execute(self, prompt):
 
@@ -32,7 +36,7 @@ class WeatherSkill:
             "brazil",
             "mexico",
             "uk",
-            "united kingdom"
+            "united kingdom",
         }
 
         if city.lower() in countries:
@@ -67,12 +71,12 @@ class WeatherSkill:
             82: "Heavy Rain Showers",
             95: "Thunderstorm",
             96: "Thunderstorm with Hail",
-            99: "Severe Thunderstorm with Hail"
+            99: "Severe Thunderstorm with Hail",
         }
 
         condition = weather_map.get(
             data["weather_code"],
-            "Unknown"
+            "Unknown",
         )
 
         return (
@@ -80,4 +84,3 @@ class WeatherSkill:
             f"{condition} with a temperature of "
             f"{data['temperature']}°C."
         )
-    

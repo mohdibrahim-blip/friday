@@ -1,23 +1,24 @@
 import datetime
+
 from friday.brain import Brain
+
 from friday.memory import Conversation
 from friday.memory import MemoryManager
 from friday.memory import MemoryAnalyzer
 from friday.memory import MemoryGate
+
 from friday.core.router import Router
 from friday.core.skill_manager import SkillManager
-from friday.skills import (
-    CalculatorSkill,
-    TimeSkill,
-    DateSkill,
-    ConverterSkill,
-    WeatherSkill,
-    AppLauncherSkill
-)
+from friday.core.skill_loader import SkillLoader
+
+from friday.planner import Planner
+from friday.executor import Executor
+
 
 class Friday:
 
     def __init__(self):
+
         self.brain = Brain()
 
         self.memory = Conversation()
@@ -26,107 +27,204 @@ class Friday:
         self.memory_gate = MemoryGate()
 
         self.router = Router()
-        self.skill_manager = SkillManager()
 
-        # Register Skills
-        self.skill_manager.register("calculator", CalculatorSkill())
-        self.skill_manager.register("time", TimeSkill())
-        self.skill_manager.register("date", DateSkill())
-        self.skill_manager.register("converter", ConverterSkill())
-        self.skill_manager.register("weather", WeatherSkill())
-        self.skill_manager.register("app", AppLauncherSkill())
-        
+        self.skill_manager = SkillManager()
+        self.planner = Planner()
+        self.executor = Executor(self.skill_manager)
+
+        # Automatically load every skill
+        loader = SkillLoader()
+
+        for skill in loader.load():
+            self.skill_manager.register(skill)
 
     def ask(self, prompt):
+
         self.memory.add_user(prompt)
 
-        # Analyze long-term memory only when needed
-        if self.memory_gate.should_analyze(prompt):
-            analysis = self.memory_analyzer.analyze(prompt)
-            if analysis["remember"]:
-                self.memory_manager.remember(analysis["facts"])
+        # -------------------------
+        # Long-term Memory
+        # -------------------------
 
-        # Clean up input for local rule parsing
+        if self.memory_gate.should_analyze(prompt):
+
+            analysis = self.memory_analyzer.analyze(prompt)
+
+            if analysis["remember"]:
+                self.memory_manager.remember(
+                    analysis["facts"]
+                )
+
         clean_prompt = prompt.lower().strip()
 
-        # ------------------------------------------------------------------
-        # 1. LOCAL GUARD RAILS (Bypasses LLM Router to save 100% VRAM)
-        # ------------------------------------------------------------------
-        
-        # Math detection structural markers
-        math_words = ["times", "multiplied", "divided", "divide", "plus", "minus", "add", "subtract"]
-        math_symbols = ["+", "-", "*", "/"]
-        has_digits = any(char.isdigit() for char in clean_prompt)
-        is_math_query = has_digits and (any(w in clean_prompt for w in math_words) or any(s in clean_prompt for s in math_symbols))
+        # -------------------------
+        # Fast Local Routing
+        # -------------------------
 
-        # Clock / Calendar structural markers
-        live_time_phrases = ["what time", "current time", "time now", "time is it", "what's the time", "tell me the time"]
-        live_date_phrases = ["what is the date", "today's date", "current date", "what's the date", "what day is it", "tell me the date"]
-        past_keywords = ["was", "were", "history", "born", "happen", "release", "last time", "did", "won", "built", "create", "started"]
-        
-        is_historical = any(pk in clean_prompt for pk in past_keywords)
+        math_words = [
+            "times",
+            "multiplied",
+            "divide",
+            "divided",
+            "plus",
+            "minus",
+            "add",
+            "subtract",
+        ]
 
-        # Force routes locally before invoking the main router
-        if is_math_query:
+        math_symbols = [
+            "+",
+            "-",
+            "*",
+            "/",
+        ]
+
+        has_digits = any(c.isdigit() for c in clean_prompt)
+
+        is_math = (
+            has_digits
+            and (
+                any(w in clean_prompt for w in math_words)
+                or any(s in clean_prompt for s in math_symbols)
+            )
+        )
+
+        live_time = [
+            "what time",
+            "current time",
+            "time now",
+            "what's the time",
+            "tell me the time",
+        ]
+
+        live_date = [
+            "what is the date",
+            "today's date",
+            "current date",
+            "what day is it",
+            "tell me the date",
+        ]
+
+        history_words = [
+            "was",
+            "were",
+            "history",
+            "born",
+            "release",
+            "won",
+            "created",
+            "built",
+        ]
+
+        historical = any(
+            word in clean_prompt
+            for word in history_words
+        )
+
+        if is_math:
+
             route = "calculator"
-        elif any(kw in clean_prompt for kw in live_time_phrases) and not is_historical:
+
+        elif any(x in clean_prompt for x in live_time) and not historical:
+
             route = "time_local"
-        elif any(kw in clean_prompt for kw in live_date_phrases) and not is_historical:
+
+        elif any(x in clean_prompt for x in live_date) and not historical:
+
             route = "date_local"
+
         else:
-            # Fall back to standard router only for complex language mapping
+
             route = self.router.route(prompt)
 
-        # ------------------------------------------------------------------
-        # 2. ROUTE EXECUTION MATRIX
-        # ------------------------------------------------------------------
-        
-        # Local Time Direct Return
-        if route == "time_local" or (route == "time" and not is_historical):
-            answer = f"Sir, the current time is {datetime.datetime.now().strftime('%I:%M %p')}."
+        # -------------------------
+        # Execute
+        # -------------------------
 
-        # Local Date Direct Return
-        elif route == "date_local" or (route == "date" and not is_historical):
-            answer = f"Sir, today's date is {datetime.datetime.now().strftime('%A, %B %d, %Y')}."
+        if route == "time_local":
 
-        # Calculator Routing with built-in text-to-symbol conversion layer
-        elif route == "calculator":
-            # Translate verbal math operations into syntax standard computers read
-            expr = clean_prompt
-            expr = expr.replace("times", "*").replace("multiplied by", "*").replace("multiplied", "*")
-            expr = expr.replace("divided by", "/").replace("divide by", "/").replace("divide", "/")
-            expr = expr.replace("plus", "+").replace("add", "+")
-            expr = expr.replace("minus", "-").replace("subtract", "-")
-            
-            # Send the optimized math expression directly to the calculator skill execution file
-            answer = self.skill_manager.execute("calculator", expr)
-            
-            # Safety fallback loop
-            if answer is None:
-                answer = self.brain.ask(self.memory.get_messages())
+            answer = (
+                f"Sir, the current time is "
+                f"{datetime.datetime.now().strftime('%I:%M %p')}."
+            )
 
-        # Core Conversational Interceptor (Skips math/time fallbacks completely)
-        elif route in ["brain", "memory", "skill"]:
-            answer = self.brain.ask(self.memory.get_messages())
+        elif route == "date_local":
 
-        # Generic Skill Manager Blocks (Converter, etc.)
+            answer = (
+                f"Sir, today's date is "
+                f"{datetime.datetime.now().strftime('%A, %B %d, %Y')}."
+            )
+
         else:
-            answer = self.skill_manager.execute(route, prompt)
 
-            # System-wide LLM fallback backup
+            execution_prompt = prompt
+
+            # Calculator preprocessing
+            if route == "calculator":
+
+                execution_prompt = clean_prompt
+
+                execution_prompt = execution_prompt.replace(
+                    "multiplied by", "*"
+                )
+                execution_prompt = execution_prompt.replace(
+                    "multiplied", "*"
+                )
+                execution_prompt = execution_prompt.replace(
+                    "times", "*"
+                )
+
+                execution_prompt = execution_prompt.replace(
+                    "divided by", "/"
+                )
+                execution_prompt = execution_prompt.replace(
+                    "divide by", "/"
+                )
+                execution_prompt = execution_prompt.replace(
+                    "divide", "/"
+                )
+
+                execution_prompt = execution_prompt.replace(
+                    "plus", "+"
+                )
+                execution_prompt = execution_prompt.replace(
+                    "minus", "-"
+                )
+                execution_prompt = execution_prompt.replace(
+                    "add", "+"
+                )
+                execution_prompt = execution_prompt.replace(
+                    "subtract", "-"
+                )
+
+            plan = self.planner.plan(
+                route,
+                execution_prompt
+            )
+
+            answer = self.executor.execute(plan)
+
             if answer is None:
-                answer = self.brain.ask(self.memory.get_messages())
+
+                answer = self.brain.ask(
+                    self.memory.get_messages()
+                )
 
         self.memory.add_assistant(answer)
+
         return answer
 
     def remember(self, key, value):
+
         facts = self.memory_manager.load_facts()
+
         facts[key] = value
+
         self.memory_manager.save_facts(facts)
 
     def recall(self, key):
+
         facts = self.memory_manager.load_facts()
+
         return facts.get(key)
-    
     
