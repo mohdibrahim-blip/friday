@@ -29,15 +29,15 @@ class Friday:
         self.memory_gate = MemoryGate()
 
         self.skill_manager = SkillManager()
-
-        self.router = Router(self.skill_manager)
-
+        # Router now receives the same Brain instance Friday already
+        # built, instead of IntentClassifier constructing its own
+        # separate one internally.
+        self.router = Router(self.skill_manager, self.brain)
         self.planner = Planner()
         self.executor = Executor(self.skill_manager)
 
         # Automatically load every skill
         loader = SkillLoader()
-
         for skill in loader.load():
             self.skill_manager.register(skill)
 
@@ -48,13 +48,9 @@ class Friday:
         # -------------------------
         # Long-Term Memory
         # -------------------------
-
         if self.memory_gate.should_analyze(prompt):
-
             analysis = self.memory_analyzer.analyze(prompt)
-
             if analysis["remember"]:
-
                 self.memory_manager.remember(
                     analysis["facts"]
                 )
@@ -62,22 +58,18 @@ class Friday:
         # -------------------------
         # Routing
         # -------------------------
-
         route = self.router.route(prompt)
 
         # -------------------------
         # Local Responses
         # -------------------------
-
         if route == "time_local":
-
             answer = (
                 f"Sir, the current time is "
                 f"{datetime.datetime.now().strftime('%I:%M %p')}."
             )
 
         elif route == "date_local":
-
             answer = (
                 f"Sir, today's date is "
                 f"{datetime.datetime.now().strftime('%A, %B %d, %Y')}."
@@ -86,9 +78,7 @@ class Friday:
         # -------------------------
         # Brain Fallback
         # -------------------------
-
         elif route == "brain":
-
             answer = self.brain.ask(
                 self.memory.get_messages()
             )
@@ -96,85 +86,28 @@ class Friday:
         # -------------------------
         # Skill Execution
         # -------------------------
-
         else:
-
-            execution_prompt = prompt
-
-            # Temporary calculator preprocessing
-            # (Later this moves into CalculatorSkill)
-            if route == "calculator":
-
-                execution_prompt = prompt.lower()
-
-                execution_prompt = execution_prompt.replace(
-                    "multiplied by", "*"
-                )
-
-                execution_prompt = execution_prompt.replace(
-                    "multiplied", "*"
-                )
-
-                execution_prompt = execution_prompt.replace(
-                    "times", "*"
-                )
-
-                execution_prompt = execution_prompt.replace(
-                    "divided by", "/"
-                )
-
-                execution_prompt = execution_prompt.replace(
-                    "divide by", "/"
-                )
-
-                execution_prompt = execution_prompt.replace(
-                    "divide", "/"
-                )
-
-                execution_prompt = execution_prompt.replace(
-                    "plus", "+"
-                )
-
-                execution_prompt = execution_prompt.replace(
-                    "minus", "-"
-                )
-
-                execution_prompt = execution_prompt.replace(
-                    "add", "+"
-                )
-
-                execution_prompt = execution_prompt.replace(
-                    "subtract", "-"
-                )
-
-            plan = self.planner.plan(
-                route,
-                execution_prompt
-            )
-
+            # Calculator's word-to-symbol conversion ("plus" -> "+")
+            # now lives inside CalculatorSkill itself, not here -
+            # friday.py stays a pure orchestrator, per your own rule
+            # that business logic shouldn't live in this file.
+            plan = self.planner.plan(route, prompt)
             answer = self.executor.execute(plan)
 
             if answer is None:
-
                 answer = self.brain.ask(
                     self.memory.get_messages()
                 )
 
         self.memory.add_assistant(answer)
-
         return answer
 
     def remember(self, key, value):
-
         facts = self.memory_manager.load_facts()
-
         facts[key] = value
-
         self.memory_manager.save_facts(facts)
 
     def recall(self, key):
-
         facts = self.memory_manager.load_facts()
-
         return facts.get(key)
     

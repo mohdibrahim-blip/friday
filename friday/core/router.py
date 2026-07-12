@@ -1,33 +1,42 @@
+"""
+core/router.py
+
+Fast deterministic routing first, then the AI Intent Classifier as a
+fallback, then Brain as the last resort.
+"""
+
+import re
+
 from friday.nlp import IntentClassifier
 
 
 class Router:
 
-    def __init__(self, skill_manager):
-
+    def __init__(self, skill_manager, brain):
         self.skill_manager = skill_manager
-        self.classifier = IntentClassifier()
+        self.classifier = IntentClassifier(brain)
 
     def route(self, prompt: str) -> str:
 
         prompt = prompt.lower().strip()
+        words = set(re.findall(r"[a-zA-Z']+", prompt))
 
         # ---------- Fast deterministic routes ----------
 
-        if self._is_calculator(prompt):
+        if self._is_calculator(prompt, words):
             return "calculator"
 
-        if self._is_time(prompt):
+        if self._is_time(prompt, words):
             return "time_local"
 
-        if self._is_date(prompt):
+        if self._is_date(prompt, words):
             return "date_local"
 
         # Currency MUST come before converter
-        if self._is_currency(prompt):
+        if self._is_currency(prompt, words):
             return "currency"
 
-        if self._is_converter(prompt):
+        if self._is_converter(prompt, words):
             return "converter"
 
         # ---------- AI Intent Classifier ----------
@@ -43,118 +52,71 @@ class Router:
         return "brain"
 
     # ------------------------------------------------
+    # Every check below matches against the tokenized `words` set for
+    # single-word triggers, not raw substring containment. That's the
+    # fix: short trigger words like "cad", "eur", "aud", "pound",
+    # "gram", "foot", "mm", "add", "plus" were previously matching as
+    # substrings of unrelated words - "decade" (cad), "neuron" (eur),
+    # "audio"/"fraud" (aud), "compound"/"telegram"/"instagram"/
+    # "grammar"/"program" (pound/gram), "football" (foot), "yummy"
+    # (mm), "surplus" (plus), "address" (add).
+    # ------------------------------------------------
 
-    def _is_calculator(self, prompt):
-
-        math_words = (
-            "plus",
-            "minus",
-            "times",
-            "multiplied",
-            "divide",
-            "divided",
-            "add",
-            "subtract",
-        )
-
+    def _is_calculator(self, prompt, words):
+        math_words = {
+            "plus", "minus", "times", "multiplied",
+            "divide", "divided", "add", "subtract",
+        }
         if not any(ch.isdigit() for ch in prompt):
             return False
+        return bool(words & math_words) or any(s in prompt for s in "+-*/")
 
-        return (
-            any(word in prompt for word in math_words)
-            or any(symbol in prompt for symbol in "+-*/")
-        )
-
-    def _is_time(self, prompt):
-
+    def _is_time(self, prompt, words):
         queries = (
-            "what time",
-            "current time",
-            "time now",
-            "what's the time",
-            "tell me the time",
+            "what time", "current time", "time now",
+            "what's the time", "tell me the time",
         )
+        return any(q in prompt for q in queries) or "clock" in words
 
+    def _is_date(self, prompt, words):
+        queries = (
+            "what is the date", "today's date", "current date",
+            "what day is it", "tell me the date",
+        )
         return any(q in prompt for q in queries)
 
-    def _is_date(self, prompt):
-
-        queries = (
-            "what is the date",
-            "today's date",
-            "current date",
-            "what day is it",
-            "tell me the date",
-        )
-
-        return any(q in prompt for q in queries)
-
-    def _is_currency(self, prompt):
-
-        currency_words = (
-
+    def _is_currency(self, prompt, words):
+        currency_words = {
             "usd", "eur", "gbp", "jpy", "inr",
-
             "aud", "cad", "chf", "cny",
-
             "dollar", "dollars",
-
             "rupee", "rupees",
-
             "euro", "euros",
-
             "pound", "pounds",
-
             "yen",
-
             "currency",
+        }
+        return bool(words & currency_words) or "exchange rate" in prompt
 
-            "exchange rate",
+    def _is_converter(self, prompt, words):
+        # Never treat currency conversions as generic conversions
+        if self._is_currency(prompt, words):
+            return False
 
-        )
-
-        return any(word in prompt for word in currency_words)
-
-    def _is_converter(self, prompt):
-
-    # Never treat currency conversions as generic conversions
-     if self._is_currency(prompt):
-        return False
-
-     units = (
-
-        "km", "kilometer", "kilometers",
-
-        "mile", "miles",
-
-        "meter", "meters",
-
-        "cm", "mm",
-
-        "inch", "inches",
-
-        "foot", "feet",
-
-        "kg", "kilogram", "kilograms",
-
-        "gram", "grams",
-
-        "lb", "lbs",
-
-        "ounce", "ounces",
-
-        "liter", "litre", "liters", "litres",
-
-        "gallon", "gallons",
-
-        "celsius", "fahrenheit",
-
-        "kelvin",
-
-    )
-
-     return (
-        "convert" in prompt
-        or any(unit in prompt for unit in units)
-    )
-    
+        units = {
+            "km", "kilometer", "kilometers",
+            "mile", "miles",
+            "meter", "meters",
+            "cm", "mm",
+            "inch", "inches",
+            "foot", "feet",
+            "kg", "kilogram", "kilograms",
+            "gram", "grams",
+            "lb", "lbs",
+            "ounce", "ounces",
+            "liter", "litre", "liters", "litres",
+            "gallon", "gallons",
+            "celsius", "fahrenheit",
+            "kelvin",
+        }
+        return "convert" in prompt or bool(words & units)

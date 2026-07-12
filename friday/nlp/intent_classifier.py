@@ -18,14 +18,17 @@ Future Versions:
 - Context-aware routing
 """
 
-from friday.brain import Brain
-
 
 class IntentClassifier:
 
-    def __init__(self):
-
-        self.brain = Brain()
+    def __init__(self, brain):
+        # Reuses Friday's existing Brain instance instead of
+        # constructing a separate one. The old version did
+        # `self.brain = Brain()` here, which loaded a second
+        # independent copy of the model on every startup - wasteful
+        # on any machine, and a real problem on a VRAM-constrained
+        # laptop GPU.
+        self.brain = brain
 
     def classify(self, prompt: str, available_skills: list[str]) -> str:
 
@@ -35,32 +38,37 @@ class IntentClassifier:
 You are FRIDAY's Intent Classifier.
 
 Available Skills:
-
 {skill_list}
 
 Rules:
-
 - Choose EXACTLY ONE skill.
 - Return ONLY the skill name.
 - No explanation.
 - No punctuation.
 - If no skill matches, return:
-
 brain
 
 User Request:
-
 {prompt}
 """
 
-        response = self.brain.ask(
-            [
-                {
-                    "role": "user",
-                    "content": system_prompt
-                }
-            ]
-        )
+        try:
+            response = self.brain.ask(
+                [
+                    {
+                        "role": "user",
+                        "content": system_prompt
+                    }
+                ]
+            )
+        except Exception:
+            # If the LLM is unreachable, slow, or errors, routing
+            # should degrade to the same "no match" signal the router
+            # already handles - not crash the whole conversation turn.
+            return "brain"
+
+        if not response:
+            return "brain"
 
         return response.strip().lower()
     
