@@ -1,33 +1,16 @@
-"""
-planner/planner.py
-
-FRIDAY Planner.
-
-Current Version:
-Produces an ExecutionPlan from a routed request.
-
-Future Version:
-Will use the LLM to decompose complex tasks.
-"""
-
-from friday.planner.models import Task, ExecutionPlan
+from friday.planner.parser import PlanParser
 
 
 class Planner:
 
-    def plan(self, route: str, prompt: str) -> ExecutionPlan:
+    def __init__(self, brain):
 
-        plan = ExecutionPlan()
+        self.brain = brain
+        self.parser = PlanParser()
 
-        plan.add(
-            Task(
-                skill=route,
-                action="execute",
-                args={
-                    "prompt": prompt
-                }
-            )
-        )
+    def plan(self, prompt):
 
-        return plan
+        raw_plan = self.brain.plan(prompt)
+
+        return self.parser.parse(raw_plan)
     

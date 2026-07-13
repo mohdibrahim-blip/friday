@@ -1,15 +1,3 @@
-"""
-executor/executor.py
-
-FRIDAY Executor.
-
-Receives an ExecutionPlan and executes every task
-through the SkillManager.
-
-The Executor never performs work itself.
-It simply dispatches tasks to the appropriate skill.
-"""
-
 from friday.planner.models import ExecutionPlan
 
 
@@ -21,26 +9,28 @@ class Executor:
 
     def execute(self, plan: ExecutionPlan):
 
-        results = []
+        last_result = None
 
         for task in plan:
 
-            result = self.skill_manager.execute(
+            skill = self.skill_manager.get_skill(task.skill)
 
-                task.skill,
+            if skill is None:
 
-                task.args.get("prompt", "")
+                print(f"Unknown skill: {task.skill}")
+
+                continue
+
+            last_result = skill.execute(
+
+                {
+
+                    "action": task.action,
+
+                    "args": task.args
+
+                }
 
             )
 
-            results.append(result)
-
-        # Current version:
-        # return first result (single-task plans)
-
-        if not results:
-
-            return None
-
-        return results[0]
-    
+        return last_result

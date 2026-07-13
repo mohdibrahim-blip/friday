@@ -9,7 +9,7 @@ from selenium.webdriver.common.by import By
 from selenium.webdriver.common.keys import Keys
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
-
+from selenium.webdriver.common.action_chains import ActionChains
 from webdriver_manager.chrome import ChromeDriverManager
 
 
@@ -117,9 +117,76 @@ class BrowserService:
         self._driver.execute_script(
         "arguments[0].click();",
         element)
+    def all_inputs(self):
+
+        self._ensure_driver()
+
+        return self._driver.find_elements(
+
+        By.CSS_SELECTOR,
+
+        """
+        input,
+        textarea,
+        [contenteditable='true']
+        """
+
+        )
+    def all_buttons(self):
+
+      self._ensure_driver()
+
+      return self._driver.find_elements(
+
+        By.CSS_SELECTOR,
+
+        """
+        button,
+        input[type='submit'],
+        input[type='button'],
+        [role='button']
+        """
+
+      )
+    def all_links(self):
+
+      self._ensure_driver()
+
+      return self._driver.find_elements(
+
+        By.TAG_NAME,
+
+        "a"
+
+      )  
+    def visible_text(self, element):
+ 
+      try:
+
+        return element.text.strip()
+
+      except:
+
+        return ""
     # ==================================================
     # Browser
     # ==================================================
+    def current_url(self):
+
+      self._ensure_driver()
+
+      return self._driver.current_url.lower()
+
+
+    def current_domain(self):
+
+        url = self.current_url()
+
+        url = url.replace("https://", "")
+        url = url.replace("http://", "")
+        url = url.replace("www.", "")
+
+        return url.split("/")[0]
 
     def open(self, url: Optional[str] = None):
 
@@ -175,18 +242,60 @@ class BrowserService:
 
         except Exception as exc:
 
-         return False, f"Couldn't switch tabs: {exc}"           
-    # ==================================================
-    # Search
-    # ==================================================
+         return False, f"Couldn't switch tabs: {exc}"    
+    def next_tab(self):
+        self._ensure_driver()
+        try:
 
-    def search(self, query: str):
+            handles = self._driver.window_handles
+ 
+            current = self._driver.current_window_handle
+
+            index = handles.index(current)
+
+            index = (index + 1) % len(handles)
+
+            self._driver.switch_to.window(handles[index])
+
+            return True, "Switched to next tab."
+
+        except Exception as exc:
+
+         return False, f"Next tab failed: {exc}"    
+    def previous_tab(self):
+
+        self._ensure_driver()
 
         try:
 
-            self.open("google")
+            handles = self._driver.window_handles
 
-            box = self._find(By.NAME, "q")
+            current = self._driver.current_window_handle
+
+            index = handles.index(current)
+
+            index = (index - 1) % len(handles)
+
+            self._driver.switch_to.window(handles[index])
+
+            return True, "Switched to previous tab."
+
+        except Exception as exc:
+
+         return False, f"Previous tab failed: {exc}"           
+       #==================================================
+       #Search
+       #==================================================
+
+    def search(self, query: str):
+
+      self._ensure_driver()
+
+      try:
+
+        box = self.best_search_box()
+
+        if box:
 
             box.clear()
 
@@ -196,9 +305,21 @@ class BrowserService:
 
             return True, f"Searched '{query}'."
 
-        except Exception as exc:
+        self.open("google")
 
-            return False, f"Search failed: {exc}"
+        box = self.best_search_box()
+
+        box.clear()
+
+        box.send_keys(query)
+
+        box.send_keys(Keys.ENTER)
+
+        return True, f"Searched '{query}'."
+
+      except Exception as exc:
+
+        return False, f"Search failed: {exc}"
 
     # ==================================================
     # Click
@@ -352,6 +473,107 @@ class BrowserService:
      except Exception as exc:
 
         return False, f"Refresh failed: {exc}"
+    def find_inputs(self):
+
+       self._ensure_driver()
+
+       return self._driver.find_elements(
+
+        By.XPATH,
+
+        """
+        //input[
+            @type='text'
+            or @type='search'
+            or not(@type)
+        ]
+        |
+        //textarea
+        """
+
+        )
+    def best_search_box(self):
+
+      inputs = self.find_inputs()
+
+      if not inputs:
+        return None
+
+      priorities = (
+
+        "search",
+
+        "q",
+
+        "search_query",
+
+        "query",
+
+      )
+
+      for word in priorities:
+
+        for element in inputs:
+
+            attrs = " ".join(
+
+                str(
+
+                    element.get_attribute(attr) or ""
+
+                ).lower()
+
+                for attr in (
+
+                    "name",
+
+                    "id",
+
+                    "placeholder",
+
+                    "aria-label",
+
+                    "type"
+
+                )
+
+            )
+
+            if word in attrs:
+
+                return element
+
+      return inputs[0]
+    def find_buttons(self):
+
+     self._ensure_driver()
+
+     return self._driver.find_elements(
+
+        By.XPATH,
+
+        """
+        //button
+        |
+        //input[@type='submit']
+        |
+        //*[@role='button']
+        |
+        //a[@role='button']
+        """
+
+     )
+    def find_links(self):
+
+     self._ensure_driver()
+
+     return self._driver.find_elements(
+
+        By.TAG_NAME,
+
+        "a"
+
+     )
 
     def close(self):
 

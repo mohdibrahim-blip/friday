@@ -33,7 +33,7 @@ class Friday:
         # built, instead of IntentClassifier constructing its own
         # separate one internally.
         self.router = Router(self.skill_manager, self.brain)
-        self.planner = Planner()
+        self.planner = Planner(self.brain)
         self.executor = Executor(self.skill_manager)
 
         # Automatically load every skill
@@ -78,6 +78,11 @@ class Friday:
         # -------------------------
         # Brain Fallback
         # -------------------------
+        elif route == "planner":
+
+         plan = self.planner.plan(prompt)
+
+         answer = self.executor.execute(plan)
         elif route == "brain":
             answer = self.brain.ask(
                 self.memory.get_messages()
@@ -86,21 +91,20 @@ class Friday:
         # -------------------------
         # Skill Execution
         # -------------------------
-        else:
+       
             # Calculator's word-to-symbol conversion ("plus" -> "+")
             # now lives inside CalculatorSkill itself, not here -
             # friday.py stays a pure orchestrator, per your own rule
             # that business logic shouldn't live in this file.
-            plan = self.planner.plan(route, prompt)
-            answer = self.executor.execute(plan)
+        else:
 
-            if answer is None:
-                answer = self.brain.ask(
-                    self.memory.get_messages()
-                )
+          answer = self.skill_manager.execute(route, prompt)
 
-        self.memory.add_assistant(answer)
-        return answer
+          if answer is None:
+
+           answer = self.brain.ask(
+            self.memory.get_messages()
+         )
 
     def remember(self, key, value):
         facts = self.memory_manager.load_facts()

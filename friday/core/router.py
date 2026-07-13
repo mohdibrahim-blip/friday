@@ -20,6 +20,8 @@ class Router:
 
         prompt = prompt.lower().strip()
         words = set(re.findall(r"[a-zA-Z']+", prompt))
+        if self._needs_planner(prompt):
+         return "planner"
 
         # ---------- Fast deterministic routes ----------
 
@@ -140,4 +142,17 @@ class Router:
             ("go to ", "navigate to ", "open browser", "close browser",
              "scroll up", "scroll down")
         )
+    def _needs_planner(self, prompt: str) -> bool:
+
+        prompt = prompt.lower()
+
+        connectors = (
+        " and ",
+        " then ",
+        " after ",
+        " before ",
+        " followed by ",
+        " next ",)
+
+        return any(c in prompt for c in connectors)
     

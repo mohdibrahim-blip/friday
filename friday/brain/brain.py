@@ -5,6 +5,15 @@ from friday.memory import MemoryManager
 from friday.memory import MemoryRetriever
 
 
+from friday.brain.llm import LLM
+from friday.brain.prompt_builder import PromptBuilder
+
+from friday.memory import MemoryManager
+from friday.memory import MemoryRetriever
+from friday.planner.planner_prompt import PLANNER_PROMPT
+
+
+
 class Brain:
 
     def __init__(self):
@@ -17,21 +26,44 @@ class Brain:
 
         self.memory_retriever = MemoryRetriever()
 
+    # -----------------------------------
+    # Normal Conversation
+    # -----------------------------------
+
     def ask(self, conversation):
 
-        facts = self.memory_manager.load_facts()
+      facts = self.memory_manager.load_facts()
 
-        current_prompt = conversation[-1]["content"]
+      current_prompt = conversation[-1]["content"]
 
-        relevant_facts = self.memory_retriever.retrieve(
-            current_prompt,
-            facts
-        )
+      plan = self.plan(current_prompt)
 
-        messages = self.prompt_builder.build(
-            conversation,
-            relevant_facts
-        )
+      print("\n========== AI PLAN ==========")
+      print(plan)
 
-        return self.llm.generate(messages)
-    
+      relevant_facts = self.memory_retriever.retrieve(current_prompt,facts)
+
+      messages = self.prompt_builder.build_chat(conversation,relevant_facts)
+      return self.llm.generate(messages)
+
+    # -----------------------------------
+    # Planning Mode
+    # -----------------------------------
+
+    def plan(self, prompt: str):
+
+       messages = [
+
+        {
+            "role": "system",
+            "content": PLANNER_PROMPT
+        },
+
+        {
+            "role": "user",
+            "content": prompt
+        }
+
+    ]
+
+       return self.llm.generate(messages)
