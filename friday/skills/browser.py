@@ -25,8 +25,18 @@ _SEARCH_PATTERN = re.compile(r"^search\s+(?:for\s+)?(.+)$", re.IGNORECASE)
 _SCROLL_PATTERN = re.compile(r"^scroll\s+(up|down)$", re.IGNORECASE)
 _CLICK_PATTERN = re.compile(r"^click\s+(?:on\s+)?(?:the\s+)?(.+)$", re.IGNORECASE)
 _TYPE_PATTERN = re.compile(r"^type\s+(.+)$", re.IGNORECASE)
-_OPEN_PATTERN = re.compile(
-    r"^(?:open\s+browser(?:\s+and\s+go\s+to)?|go\s+to|navigate\s+to|open)\s*(.*)$",
+_OPEN_PATTERN = re.compile(r"^(?:open\s+browser(?:\s+and\s+go\s+to)?|go\s+to|navigate\s+to|open)\s*(.*)$",re.IGNORECASE)
+_BACK_PATTERN = re.compile(r"^(go )?back$", re.IGNORECASE)
+
+_FORWARD_PATTERN = re.compile(r"^(go )?forward$", re.IGNORECASE)
+
+_REFRESH_PATTERN = re.compile(r"^(refresh|reload)( page)?$", re.IGNORECASE)
+_NEW_TAB_PATTERN = re.compile(
+    r"^(new tab|open new tab)$",
+    re.IGNORECASE
+)
+_SWITCH_TAB_PATTERN = re.compile(
+    r"^(switch to|go to)\s+tab\s+(\d+)$",
     re.IGNORECASE,
 )
 
@@ -46,7 +56,21 @@ class BrowserSkill(BaseSkill):
         if _CLOSE_PATTERN.match(text):
             _, msg = self.browser_service.close()
             return msg
+        match = _BACK_PATTERN.match(text)
 
+        if match:
+            _, msg = self.browser_service.back()
+            return msg
+        match = _FORWARD_PATTERN.match(text)
+
+        if match:
+         _, msg = self.browser_service.forward()
+         return msg
+        match = _REFRESH_PATTERN.match(text)
+
+        if match:
+          _, msg = self.browser_service.refresh()
+          return msg
         match = _SEARCH_PATTERN.match(text)
         if match:
             _, msg = self.browser_service.search(match.group(1).strip())
@@ -66,6 +90,22 @@ class BrowserSkill(BaseSkill):
         if match:
             _, msg = self.browser_service.type_text(match.group(1).strip())
             return msg
+        match = _NEW_TAB_PATTERN.match(text)
+
+        if match:
+
+           _, msg = self.browser_service.new_tab()
+
+           return msg
+        match = _SWITCH_TAB_PATTERN.match(text)
+
+        if match:
+
+           _, msg = self.browser_service.switch_tab(
+            int(match.group(2))
+            )
+
+           return msg
 
         match = _OPEN_PATTERN.match(text)
         if match:

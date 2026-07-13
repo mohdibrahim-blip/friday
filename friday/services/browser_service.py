@@ -1,145 +1,272 @@
-"""
-services/browser_service.py
-
-Thin wrapper around Playwright for stateful browser control.
-
-Unlike every other service in this project, this one is stateful on
-purpose: browser actions are inherently sequential (open, then click,
-then type - not independent one-off requests like a weather lookup),
-so the browser/page is held open across calls instead of being
-recreated each time.
-"""
-
 from __future__ import annotations
 
 import os
-import urllib.parse
 from typing import Optional
 
-from playwright.sync_api import (
-    sync_playwright,
-    TimeoutError as PlaywrightTimeoutError,
-)
+from selenium import webdriver
+from selenium.webdriver.chrome.service import Service
+from selenium.webdriver.common.by import By
+from selenium.webdriver.common.keys import Keys
+from selenium.webdriver.support.ui import WebDriverWait
+from selenium.webdriver.support import expected_conditions as EC
+
+from webdriver_manager.chrome import ChromeDriverManager
 
 
 class BrowserService:
 
-    def __init__(self, headless: bool = False):
+    def __init__(self):
 
-        self.headless = headless
+        self._driver = None
 
-        self._playwright = None
-        self._browser = None
-        self._page = None
+    # ==================================================
+    # Driver
+    # ==================================================
 
-    def _ensure_page(self):
+    def _ensure_driver(self):
 
-        if self._page is not None:
+        if self._driver is not None:
             return
 
-        profile_path = r"C:\Users\mohdi\FRIDAY\OperaProfile"
+        profile = r"C:\Users\mohdi\FRIDAY\ChromeProfile"
 
-        os.makedirs(profile_path, exist_ok=True)
+        os.makedirs(profile, exist_ok=True)
 
-        self._playwright = sync_playwright().start()
+        options = webdriver.ChromeOptions()
 
-        context = self._playwright.chromium.launch_persistent_context(
+        options.add_argument(f"--user-data-dir={profile}")
+        options.add_argument("--start-maximized")
+        options.add_argument("--disable-notifications")
+        options.add_argument("--no-first-run")
+        options.add_experimental_option(
+            "excludeSwitches",
+            ["enable-automation"]
+        )
+        options.add_experimental_option(
+            "useAutomationExtension",
+            False
+        )
 
-            user_data_dir=profile_path,
+        self._driver = webdriver.Chrome(
+            service=Service(
+                ChromeDriverManager().install()
+            ),
+            options=options
+        )
 
-            executable_path=r"C:\Users\mohdi\AppData\Local\Programs\Opera GX\opera.exe",
+        self._driver.execute_script(
+            """
+            Object.defineProperty(
+                navigator,
+                'webdriver',
+                {
+                    get: () => undefined
+                }
+            );
+            """
+        )
 
-            headless=self.headless,
+    # ==================================================
+    # Helpers
+    # ==================================================
 
-            args=[
-                "--no-first-run",
-                "--no-default-browser-check",
-            ],
+    def _wait(self, timeout: int = 10):
+
+        self._ensure_driver()
+
+        return WebDriverWait(
+            self._driver,
+            timeout
+        )
+
+    def _find(self, by, value, timeout: int = 10):
+
+        return self._wait(timeout).until(
+
+            EC.presence_of_element_located(
+                (by, value)
+            )
 
         )
 
-        self._browser = context
+    def _click_element(self, element):
 
-        if context.pages:
+        try:
+            element.click()
+            return
 
-            self._page = context.pages[0]
+        except Exception:
 
-        else:
-
-            self._page = context.new_page()
-
-    def open(self, url: Optional[str] = None) -> tuple[bool, str]:
-
-        self._ensure_page()
-
-        target = (url or "").strip() or "https://www.google.com"
-
-        if not target.startswith(("http://", "https://")):
-            target = "https://" + target
+          pass
 
         try:
 
-            self._page.goto(
-                target,
-                wait_until="domcontentloaded",
-                timeout=15000,
+            self._driver.execute_script("arguments[0].scrollIntoView({block:'center'});",)
+            element
+            element.click()
+            return
+
+        except Exception:
+
+         pass
+
+        self._driver.execute_script(
+        "arguments[0].scrollIntoView({block:'center'});",
+        element)
+
+        self._driver.execute_script(
+        "arguments[0].click();",
+        element)
+    # ==================================================
+    # Browser
+    # ==================================================
+
+    def open(self, url: Optional[str] = None):
+
+        self._ensure_driver()
+
+        target = (url or "").strip()
+
+        if not target:
+
+            target = "https://www.google.com"
+
+        elif not target.startswith(("http://", "https://")):
+
+            if "." not in target:
+
+                target = f"https://www.{target}.com"
+
+            else:
+
+                target = "https://" + target
+
+        self._driver.get(target)
+
+        return True, f"Opened {target}"
+    def new_tab(self):
+        self._ensure_driver()
+
+        try:
+         self._driver.switch_to.new_window("tab")
+         self._driver.get("https://www.google.com")
+         return True, "Opened a new tab."
+
+        except Exception as exc:
+         return False, f"Couldn't open a new tab: {exc}"
+        
+    def switch_tab(self, index: int):
+
+        self._ensure_driver()
+
+        try:
+
+            handles = self._driver.window_handles
+
+            if index < 1 or index > len(handles):
+
+             return False, f"There are only {len(handles)} tab(s)."
+
+            self._driver.switch_to.window(
+            handles[index - 1]
             )
 
-            return True, f"Opened {target}"
-
-        except PlaywrightTimeoutError:
-
-            return False, f"Timed out trying to open {target}."
+            return True, f"Switched to tab {index}."
 
         except Exception as exc:
 
-            return False, f"Couldn't open {target}: {exc}"
+         return False, f"Couldn't switch tabs: {exc}"           
+    # ==================================================
+    # Search
+    # ==================================================
 
-    def search(self, query: str) -> tuple[bool, str]:
-
-        url = (
-            f"https://www.google.com/search?q="
-            f"{urllib.parse.quote(query)}"
-        )
-
-        success, _ = self.open(url)
-
-        if success:
-            return True, f"Searched for '{query}'."
-
-        return False, f"Couldn't search for '{query}'."
-
-    def click(self, target_text: str) -> tuple[bool, str]:
-
-        self._ensure_page()
+    def search(self, query: str):
 
         try:
 
-            self._page.get_by_text(
-                target_text,
-                exact=False,
-            ).first.click(timeout=5000)
+            self.open("google")
 
-            return True, f"Clicked '{target_text}'."
+            box = self._find(By.NAME, "q")
 
-        except PlaywrightTimeoutError:
+            box.clear()
 
-            return False, (
-                f"Couldn't find anything matching "
-                f"'{target_text}'."
-            )
+            box.send_keys(query)
+
+            box.send_keys(Keys.ENTER)
+
+            return True, f"Searched '{query}'."
 
         except Exception as exc:
 
-            return False, f"Click failed: {exc}"
+            return False, f"Search failed: {exc}"
 
-    def type_text(self, text: str) -> tuple[bool, str]:
+    # ==================================================
+    # Click
+    # ==================================================
 
-        self._ensure_page()
+    def click(self, text: str):
 
         try:
 
-            self._page.keyboard.type(text)
+            element = self._wait().until(
+
+                EC.element_to_be_clickable(
+
+                    (
+                        By.PARTIAL_LINK_TEXT,
+                        text
+                    )
+
+                )
+
+            )
+
+            self._click_element(element)
+
+            return True, f"Clicked '{text}'."
+
+        except Exception:
+
+            try:
+
+                element = self._wait().until(
+
+                    EC.element_to_be_clickable(
+
+                        (
+                            By.XPATH,
+                            f"//*[contains(normalize-space(), '{text}')]"
+                        )
+
+                    )
+
+                )
+
+                self._click_element(element)
+
+                return True, f"Clicked '{text}'."
+
+            except Exception as exc:
+
+                return False, f"Click failed: {exc}"
+
+    # ==================================================
+    # Typing
+    # ==================================================
+
+    def type_into(self, locator, text: str):
+
+        try:
+
+            element = self._wait().until(
+
+                EC.element_to_be_clickable(locator)
+
+            )
+
+            element.clear()
+
+            element.send_keys(text)
 
             return True, f"Typed '{text}'."
 
@@ -147,41 +274,94 @@ class BrowserService:
 
             return False, f"Typing failed: {exc}"
 
-    def scroll(
-        self,
-        direction: str = "down",
-        amount: int = 600,
-    ) -> tuple[bool, str]:
+    def type_search_box(self, text: str):
 
-        self._ensure_page()
+        return self.type_into(
 
-        delta = amount if direction == "down" else -amount
+            (By.NAME, "q"),
+
+            text
+
+        )
+
+    def type_active(self, text: str):
 
         try:
 
-            self._page.evaluate(
-                f"window.scrollBy(0, {delta})"
-            )
+            active = self._driver.switch_to.active_element
 
-            return True, f"Scrolled {direction}."
+            active.send_keys(text)
+
+            return True, f"Typed '{text}'."
 
         except Exception as exc:
 
-            return False, f"Scroll failed: {exc}"
+            return False, f"Typing failed: {exc}"
+
+    # ==================================================
+    # Navigation
+    # ==================================================
+    def back(self):
+
+     self._ensure_driver()
+
+     try:
+
+        old = self._driver.current_url
+
+        self._driver.back()
+
+        self._wait(5).until(
+            lambda d: d.current_url != old
+        )
+
+        return True, "Went back."
+
+     except Exception as exc:
+ 
+        return False, f"Back failed: {exc}"
+    def forward(self):
+
+     self._ensure_driver()
+
+     try:
+        old = self._driver.current_url
+
+        self._driver.forward()
+
+        self._wait(5).until(
+            lambda d: d.current_url != old
+        )
+
+
+        return True, "Went forward."
+
+     except Exception as exc:
+
+        return False, f"Forward failed: {exc}"
+    def refresh(self):
+
+     self._ensure_driver()
+
+     try:
+
+        self._driver.refresh()
+
+        return True, "Page refreshed."
+
+     except Exception as exc:
+
+        return False, f"Refresh failed: {exc}"
 
     def close(self):
 
-        if self._browser:
+        if self._driver:
 
-            self._browser.close()
+            self._driver.quit()
 
-            self._playwright.stop()
-
-            self._browser = None
-            self._page = None
-            self._playwright = None
+            self._driver = None
 
             return True, "Browser closed."
 
-        return True, "No browser was open."
+        return True, "No browser is open."
     
