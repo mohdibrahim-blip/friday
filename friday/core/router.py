@@ -39,6 +39,9 @@ class Router:
         if self._is_converter(prompt, words):
             return "converter"
 
+        if self._is_browser(prompt, words):
+            return "browser"
+
         # ---------- AI Intent Classifier ----------
 
         prediction = self.classifier.classify(
@@ -120,3 +123,21 @@ class Router:
             "kelvin",
         }
         return "convert" in prompt or bool(words & units)
+
+    def _is_browser(self, prompt, words):
+        # "search" is deliberately NOT included here - it's ambiguous
+        # with the planned File Search skill ("search for my resume.pdf"
+        # vs "search for cats"), and that's a distinction the AI
+        # classifier can make from context far better than a keyword
+        # check can. Also deliberately NOT matching bare "open X" -
+        # "open chrome" vs "open reddit.com" needs the same judgment
+        # call as "app" vs "browser", which is exactly what the
+        # classifier is for.
+        if prompt.startswith(("click ", "type ")):
+            return True
+        return any(
+            p in prompt for p in
+            ("go to ", "navigate to ", "open browser", "close browser",
+             "scroll up", "scroll down")
+        )
+    
