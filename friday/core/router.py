@@ -15,13 +15,12 @@ class Router:
     def __init__(self, skill_manager, brain):
         self.skill_manager = skill_manager
         self.classifier = IntentClassifier(brain)
+        self.web_enabled = True  # Offline mode toggle
 
     def route(self, prompt: str) -> str:
 
         prompt = prompt.lower().strip()
         words = set(re.findall(r"[a-zA-Z']+", prompt))
-        if self._needs_planner(prompt):
-         return "planner"
 
         # ---------- Fast deterministic routes ----------
 
@@ -34,6 +33,10 @@ class Router:
         if self._is_date(prompt, words):
             return "date_local"
 
+        # Weather MUST come before web (specific weather triggers)
+        if self._is_weather(prompt):
+            return "weather"
+
         # Currency MUST come before converter
         if self._is_currency(prompt, words):
             return "currency"
@@ -41,14 +44,34 @@ class Router:
         if self._is_converter(prompt, words):
             return "converter"
 
+        # Web skill check (before planner and browser) - explicit web triggers
+        if self._is_web(prompt, words):
+            if self.web_enabled:
+                return "web"
+            else:
+                # Web explicitly requested but disabled - fall back to brain
+                return "brain"
+
+        # App skill check (before planner) - "open <app>" for local apps
+        if self._is_app(prompt):
+            return "app"
+
+        if self._needs_planner(prompt):
+            return "planner"
+
         if self._is_browser(prompt, words):
             return "browser"
 
         # ---------- AI Intent Classifier ----------
 
+        # Only include web skill in classification if web is enabled
+        available_skills = self.skill_manager.list_skills()
+        if not self.web_enabled and "web" in available_skills:
+            available_skills = [s for s in available_skills if s != "web"]
+
         prediction = self.classifier.classify(
             prompt,
-            self.skill_manager.list_skills(),
+            available_skills,
         ).strip().lower()
 
         if self.skill_manager.has_skill(prediction):
@@ -128,6 +151,64 @@ class Router:
         }
         return "convert" in prompt or bool(words & units)
 
+    def _is_weather(self, prompt: str) -> bool:
+        """Check if prompt explicitly requests weather info (rule-based, no LLM)."""
+        weather_triggers = (
+            "weather in ",
+            "weather for ",
+            "temperature in ",
+            "is it raining in ",
+        )
+        return any(prompt.startswith(trigger) or f" {trigger}" in f" {prompt}" for trigger in weather_triggers)
+
+    def _is_web(self, prompt, words):
+        """Check if prompt explicitly requests web search."""
+        # Explicit trigger phrases that ONLY route to web skill
+        web_triggers = (
+            "search the web for",
+            "search online for",
+            "search for",
+            "look up",
+            "go online and search for",
+            "what's the latest",
+            "whats the latest",
+            "what is the latest",
+            "news about",
+        )
+
+        for trigger in web_triggers:
+            if prompt.startswith(trigger):
+                return True
+            # Also check for trigger preceded by space (in middle of sentence)
+            if f" {trigger}" in f" {prompt}":
+                return True
+
+        # "google" as a standalone verb - "google cats" not "go to google.com"
+        # Only match if it's at the start or preceded by space and not part of a URL
+        if prompt.startswith("google "):
+            return True
+        if " google " in f" {prompt}":
+            return True
+
+        return False
+
+    def _is_app(self, prompt: str) -> bool:
+        """Check if prompt requests opening a local application."""
+        # "open <app>" at start - for local apps (not known web sites)
+        known_sites = {
+            "youtube", "google", "github", "reddit", "gmail",
+            "wikipedia", "twitter", "x", "facebook",
+            "linkedin", "stackoverflow",
+        }
+        if prompt.startswith("open "):
+            target = prompt[5:].strip()
+            # If target is a known web site, it's NOT an app (let browser handle it)
+            if target in known_sites:
+                return False
+            # Otherwise treat as local app
+            return True
+        return False
+
     def _is_browser(self, prompt, words):
         # "search" is deliberately NOT included here - it's ambiguous
         # with the planned File Search skill ("search for my resume.pdf"
@@ -163,22 +244,41 @@ class Router:
             first_token = target.split()[0] if target.split() else ""
             return "." in first_token or first_token in known_sites
 
+        # "open <known_site>" at start - only for known web sites
+        known_sites = {
+            "youtube", "google", "github", "reddit", "gmail",
+            "wikipedia", "twitter", "x", "facebook",
+            "linkedin", "stackoverflow",
+        }
+        if prompt.startswith("open "):
+            target = prompt[5:].strip()
+            if target in known_sites:
+                return True
+
         return any(
             p in prompt for p in
             ("navigate to ", "open browser", "close browser",
              "scroll up", "scroll down")
         )
+
     def _needs_planner(self, prompt: str) -> bool:
 
         prompt = prompt.lower()
 
         connectors = (
-        " and ",
-        " then ",
-        " after ",
-        " before ",
-        " followed by ",
-        " next ",)
+            " and ",
+            " then ",
+            " after ",
+            " before ",
+            " followed by ",
+            " next ",)
 
         return any(c in prompt for c in connectors)
-    
+
+    # Offline mode controls
+    def set_web_enabled(self, enabled: bool):
+        """Enable or disable web skill for this session."""
+        self.web_enabled = enabled
+
+    def is_web_enabled(self) -> bool:
+        return self.web_enabled

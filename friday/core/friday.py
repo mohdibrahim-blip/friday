@@ -1,5 +1,7 @@
 import datetime
 import time
+import os
+import re
 
 from friday.brain import Brain
 
@@ -16,6 +18,7 @@ from friday.core.skill_loader import SkillLoader
 
 from friday.planner import Planner
 from friday.executor import Executor
+from friday.tasks import TaskManager
 
 
 class Friday:
@@ -36,16 +39,43 @@ class Friday:
         self.router = Router(self.skill_manager, self.brain)
         self.planner = Planner(self.brain)
         self.executor = Executor(self.skill_manager)
+        self.task_manager = TaskManager(executor=self.executor, skill_manager=self.skill_manager)
+        self.task_manager.start()
 
         # Automatically load every skill
         loader = SkillLoader()
         for skill in loader.load():
+            # Inject brain into WebSkill for summarization
+            if hasattr(skill, 'name') and skill.name == "web":
+                from friday.services.web_search_service import WebSearchService
+                skill.__init__(self.brain, WebSearchService())
             self.skill_manager.register(skill)
+
+        # Web request log file
+        self._web_log_path = os.path.join(os.path.dirname(__file__), "..", "..", "web_requests.log")
+
+    def _log_web_request(self, query: str):
+        """Log outbound web request (query only) to local file."""
+        try:
+            with open(self._web_log_path, "a", encoding="utf-8") as f:
+                timestamp = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+                f.write(f"[{timestamp}] {query}\n")
+        except Exception:
+            pass  # Never fail the main flow for logging
 
     def ask(self, prompt, voice_mode=False):
         # Empty/whitespace input - early return, no LLM call
         if not prompt or not prompt.strip():
             return "Sir, I didn't catch that."
+
+        # Handle offline/online voice commands
+        prompt_lower = prompt.lower().strip()
+        if prompt_lower in ("go offline", "go off line"):
+            self.router.set_web_enabled(False)
+            return "Sir, web lookup disabled. I'm offline."
+        if prompt_lower in ("go online",):
+            self.router.set_web_enabled(True)
+            return "Sir, web lookup enabled. I'm online."
 
         start_total = time.perf_counter()
         self.memory.add_user(prompt)
@@ -69,6 +99,10 @@ class Friday:
         route_time = time.perf_counter() - start_route
         print(f"[TIMING] Router.route took {route_time:.3f}s (route={route})")
 
+        # Log web requests
+        if route == "web":
+            self._log_web_request(prompt)
+
         # -------------------------
         # Local Responses
         # -------------------------
@@ -89,7 +123,7 @@ class Friday:
         # -------------------------
         elif route == "planner":
             plan = self.planner.plan(prompt)
-            answer = self.executor.execute(plan)
+            answer = self.task_manager.execute_plan(plan)
 
         elif route == "brain":
             # Run retriever ONCE and cache for answer generation
@@ -111,11 +145,25 @@ class Friday:
                 )
                 answer = self.brain.ask(self.memory.get_messages(), voice_mode=voice_mode, cached_facts=cached_facts)
 
+        # Cap voice-mode answers at ~4 sentences
+        if voice_mode:
+            answer = self._cap_sentences(answer, max_sentences=4)
+
         # Add assistant response to conversation history and return
         self.memory.add_assistant(answer)
         total_time = time.perf_counter() - start_total
         print(f"[TIMING] Friday.ask total took {total_time:.3f}s")
         return answer
+
+    def _cap_sentences(self, text: str, max_sentences: int = 4) -> str:
+        """Truncate text at sentence boundary to max_sentences."""
+        if not text:
+            return text
+        # Split on sentence boundaries (., !, ? followed by space or end)
+        sentences = re.split(r'(?<=[.!?])\s+', text.strip())
+        if len(sentences) <= max_sentences:
+            return text
+        return " ".join(sentences[:max_sentences])
 
     def remember(self, key, value):
         facts = self.memory_manager.load_facts()
@@ -125,4 +173,3 @@ class Friday:
     def recall(self, key):
         facts = self.memory_manager.load_facts()
         return facts.get(key)
-    

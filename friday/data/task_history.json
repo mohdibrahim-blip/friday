@@ -1,0 +1,658 @@
+[
+  {
+    "id": "e3e9396b",
+    "skill": "browser",
+    "action": "open",
+    "args": {
+      "url": "youtube"
+    },
+    "status": "done",
+    "priority": 1,
+    "depends_on": [],
+    "created_at": 1797250596.8732786,
+    "started_at": 1797250596.8733256,
+    "completed_at": 1797250596.8733408,
+    "result": "mock result",
+    "error": null
+  },
+  {
+    "id": "299fd7da",
+    "skill": "browser",
+    "action": "search",
+    "args": {
+      "query": "cats"
+    },
+    "status": "done",
+    "priority": 1,
+    "depends_on": [],
+    "created_at": 1797250596.873296,
+    "started_at": 1797250596.874176,
+    "completed_at": 1797250596.8741984,
+    "result": "mock result",
+    "error": null
+  },
+  {
+    "id": "2196e815",
+    "skill": "browser",
+    "action": "open",
+    "args": {
+      "url": "youtube"
+    },
+    "status": "done",
+    "priority": 1,
+    "depends_on": [],
+    "created_at": 1797250634.7242782,
+    "started_at": 1797250634.724325,
+    "completed_at": 1797250634.7243404,
+    "result": "mock result",
+    "error": null
+  },
+  {
+    "id": "6a997216",
+    "skill": "browser",
+    "action": "search",
+    "args": {
+      "query": "cats"
+    },
+    "status": "done",
+    "priority": 1,
+    "depends_on": [],
+    "created_at": 1797250634.7242992,
+    "started_at": 1797250634.7259874,
+    "completed_at": 1797250634.7260003,
+    "result": "mock result",
+    "error": null
+  },
+  {
+    "id": "b9f0b2b0",
+    "skill": "browser",
+    "action": "open",
+    "args": {
+      "url": "youtube"
+    },
+    "status": "done",
+    "priority": 1,
+    "depends_on": [],
+    "created_at": 1797250709.6193762,
+    "started_at": 1797250709.6194198,
+    "completed_at": 1797250709.6194322,
+    "result": "mock result",
+    "error": null
+  },
+  {
+    "id": "c0a8df0c",
+    "skill": "browser",
+    "action": "search",
+    "args": {
+      "query": "cats"
+    },
+    "status": "done",
+    "priority": 1,
+    "depends_on": [],
+    "created_at": 1797250709.6193943,
+    "started_at": 1797250709.6202195,
+    "completed_at": 1797250709.6202266,
+    "result": "mock result",
+    "error": null
+  },
+  {
+    "id": "b886fade",
+    "skill": "browser",
+    "action": "open",
+    "args": {
+      "url": "youtube"
+    },
+    "status": "done",
+    "priority": 1,
+    "depends_on": [],
+    "created_at": 1797251139.784579,
+    "started_at": 1797251139.784623,
+    "completed_at": 1797251139.7846284,
+    "result": "mock result",
+    "error": null
+  },
+  {
+    "id": "556af922",
+    "skill": "browser",
+    "action": "search",
+    "args": {
+      "query": "cats"
+    },
+    "status": "done",
+    "priority": 1,
+    "depends_on": [],
+    "created_at": 1797251139.7845988,
+    "started_at": 1797251139.785307,
+    "completed_at": 1797251139.7853138,
+    "result": "mock result",
+    "error": null
+  },
+  {
+    "id": "a6aaee55",
+    "skill": "browser",
+    "action": "open",
+    "args": {
+      "url": "youtube"
+    },
+    "status": "done",
+    "priority": 1,
+    "depends_on": [],
+    "created_at": 1797252155.7388442,
+    "started_at": 1797252155.7388844,
+    "completed_at": 1797252155.7388995,
+    "result": "mock result",
+    "error": null
+  },
+  {
+    "id": "df965c71",
+    "skill": "browser",
+    "action": "search",
+    "args": {
+      "query": "cats"
+    },
+    "status": "done",
+    "priority": 1,
+    "depends_on": [],
+    "created_at": 1797252155.738857,
+    "started_at": 1797252155.7405474,
+    "completed_at": 1797252155.7405558,
+    "result": "mock result",
+    "error": null
+  },
+  {
+    "id": "47fb4ed3",
+    "skill": "browser",
+    "action": "open",
+    "args": {
+      "url": "youtube.com"
+    },
+    "status": "done",
+    "priority": 1,
+    "depends_on": [],
+    "created_at": 1797252562.2064168,
+    "started_at": null,
+    "completed_at": null,
+    "result": "Opened YouTube",
+    "error": null
+  },
+  {
+    "id": "6210b392",
+    "skill": "browser",
+    "action": "open",
+    "args": {
+      "url": "youtube"
+    },
+    "status": "done",
+    "priority": 1,
+    "depends_on": [],
+    "created_at": 1797252884.120411,
+    "started_at": 1797252884.1205006,
+    "completed_at": 1797252884.1205995,
+    "result": "mock result",
+    "error": null
+  },
+  {
+    "id": "91fcbfba",
+    "skill": "browser",
+    "action": "search",
+    "args": {
+      "query": "cats"
+    },
+    "status": "done",
+    "priority": 1,
+    "depends_on": [],
+    "created_at": 1797252884.1204472,
+    "started_at": 1797252884.1222842,
+    "completed_at": 1797252884.1222978,
+    "result": "mock result",
+    "error": null
+  },
+  {
+    "id": "c091ff10",
+    "skill": "browser",
+    "action": "open",
+    "args": {
+      "url": "youtube"
+    },
+    "status": "done",
+    "priority": 1,
+    "depends_on": [],
+    "created_at": 1797254178.1646833,
+    "started_at": 1797254178.1647213,
+    "completed_at": 1797254178.1647255,
+    "result": "mock result",
+    "error": null
+  },
+  {
+    "id": "0fc1080a",
+    "skill": "browser",
+    "action": "search",
+    "args": {
+      "query": "cats"
+    },
+    "status": "done",
+    "priority": 1,
+    "depends_on": [],
+    "created_at": 1797254178.1646998,
+    "started_at": 1797254178.1654541,
+    "completed_at": 1797254178.1654599,
+    "result": "mock result",
+    "error": null
+  },
+  {
+    "id": "5aac6fcb",
+    "skill": "browser",
+    "action": "open",
+    "args": {
+      "url": "youtube"
+    },
+    "status": "done",
+    "priority": 1,
+    "depends_on": [],
+    "created_at": 1797254663.8305044,
+    "started_at": 1797254663.8305407,
+    "completed_at": 1797254663.8305516,
+    "result": "mock result",
+    "error": null
+  },
+  {
+    "id": "84fe9e76",
+    "skill": "browser",
+    "action": "search",
+    "args": {
+      "query": "cats"
+    },
+    "status": "done",
+    "priority": 1,
+    "depends_on": [],
+    "created_at": 1797254663.830518,
+    "started_at": 1797254663.8313005,
+    "completed_at": 1797254663.8313062,
+    "result": "mock result",
+    "error": null
+  },
+  {
+    "id": "c41e2ecc",
+    "skill": "browser",
+    "action": "open",
+    "args": {
+      "url": "youtube"
+    },
+    "status": "done",
+    "priority": 1,
+    "depends_on": [],
+    "created_at": 1797254850.5968118,
+    "started_at": 1797254850.596905,
+    "completed_at": 1797254850.5969133,
+    "result": "mock result",
+    "error": null
+  },
+  {
+    "id": "e1d69b66",
+    "skill": "browser",
+    "action": "search",
+    "args": {
+      "query": "cats"
+    },
+    "status": "done",
+    "priority": 1,
+    "depends_on": [],
+    "created_at": 1797254850.596858,
+    "started_at": 1797254850.597604,
+    "completed_at": 1797254850.5976088,
+    "result": "mock result",
+    "error": null
+  },
+  {
+    "id": "fa42fb2f",
+    "skill": "browser",
+    "action": "open",
+    "args": {
+      "url": "youtube"
+    },
+    "status": "done",
+    "priority": 1,
+    "depends_on": [],
+    "created_at": 1797256019.6728997,
+    "started_at": 1797256019.6729457,
+    "completed_at": 1797256019.6729527,
+    "result": "mock result",
+    "error": null
+  },
+  {
+    "id": "3f25bedc",
+    "skill": "browser",
+    "action": "search",
+    "args": {
+      "query": "cats"
+    },
+    "status": "done",
+    "priority": 1,
+    "depends_on": [],
+    "created_at": 1797256019.6729147,
+    "started_at": 1797256019.6737065,
+    "completed_at": 1797256019.6737115,
+    "result": "mock result",
+    "error": null
+  },
+  {
+    "id": "44b6f826",
+    "skill": "browser",
+    "action": "open",
+    "args": {
+      "url": "youtube"
+    },
+    "status": "done",
+    "priority": 1,
+    "depends_on": [],
+    "created_at": 1797256386.355236,
+    "started_at": 1797256386.355267,
+    "completed_at": 1797256386.3552723,
+    "result": "mock result",
+    "error": null
+  },
+  {
+    "id": "286320d6",
+    "skill": "browser",
+    "action": "search",
+    "args": {
+      "query": "cats"
+    },
+    "status": "done",
+    "priority": 1,
+    "depends_on": [],
+    "created_at": 1797256386.3552494,
+    "started_at": 1797256386.3561006,
+    "completed_at": 1797256386.3561077,
+    "result": "mock result",
+    "error": null
+  },
+  {
+    "id": "6c18b122",
+    "skill": "browser",
+    "action": "open",
+    "args": {
+      "url": "youtube"
+    },
+    "status": "done",
+    "priority": 1,
+    "depends_on": [],
+    "created_at": 1797256538.127638,
+    "started_at": 1797256538.1276684,
+    "completed_at": 1797256538.1276798,
+    "result": "mock result",
+    "error": null
+  },
+  {
+    "id": "566adeb6",
+    "skill": "browser",
+    "action": "search",
+    "args": {
+      "query": "cats"
+    },
+    "status": "done",
+    "priority": 1,
+    "depends_on": [],
+    "created_at": 1797256538.1276512,
+    "started_at": 1797256538.1285737,
+    "completed_at": 1797256538.1285799,
+    "result": "mock result",
+    "error": null
+  },
+  {
+    "id": "f767b0d0",
+    "skill": "browser",
+    "action": "open",
+    "args": {
+      "url": "youtube"
+    },
+    "status": "done",
+    "priority": 1,
+    "depends_on": [],
+    "created_at": 1797257805.2185705,
+    "started_at": 1797257805.2186198,
+    "completed_at": 1797257805.2186303,
+    "result": "mock result",
+    "error": null
+  },
+  {
+    "id": "335df19a",
+    "skill": "browser",
+    "action": "search",
+    "args": {
+      "query": "cats"
+    },
+    "status": "done",
+    "priority": 1,
+    "depends_on": [],
+    "created_at": 1797257805.2185903,
+    "started_at": 1797257805.2196634,
+    "completed_at": 1797257805.2196705,
+    "result": "mock result",
+    "error": null
+  },
+  {
+    "id": "a003f06e",
+    "skill": "browser",
+    "action": "open",
+    "args": {
+      "url": "youtube"
+    },
+    "status": "done",
+    "priority": 1,
+    "depends_on": [],
+    "created_at": 1797257936.3740933,
+    "started_at": 1797257936.3741264,
+    "completed_at": 1797257936.3741343,
+    "result": "mock result",
+    "error": null
+  },
+  {
+    "id": "d0691cf1",
+    "skill": "browser",
+    "action": "search",
+    "args": {
+      "query": "cats"
+    },
+    "status": "done",
+    "priority": 1,
+    "depends_on": [],
+    "created_at": 1797257936.374105,
+    "started_at": 1797257936.3750644,
+    "completed_at": 1797257936.3750708,
+    "result": "mock result",
+    "error": null
+  },
+  {
+    "id": "da445db9",
+    "skill": "browser",
+    "action": "open",
+    "args": {
+      "url": "youtube"
+    },
+    "status": "done",
+    "priority": 1,
+    "depends_on": [],
+    "created_at": 1797258314.5554183,
+    "started_at": 1797258314.5554507,
+    "completed_at": 1797258314.5554583,
+    "result": "mock result",
+    "error": null
+  },
+  {
+    "id": "83a1fa19",
+    "skill": "browser",
+    "action": "search",
+    "args": {
+      "query": "cats"
+    },
+    "status": "done",
+    "priority": 1,
+    "depends_on": [],
+    "created_at": 1797258314.5554302,
+    "started_at": 1797258314.5564003,
+    "completed_at": 1797258314.5564082,
+    "result": "mock result",
+    "error": null
+  },
+  {
+    "id": "f977bcda",
+    "skill": "browser",
+    "action": "open",
+    "args": {
+      "url": "youtube"
+    },
+    "status": "done",
+    "priority": 1,
+    "depends_on": [],
+    "created_at": 1797258829.8568704,
+    "started_at": 1797258829.8569014,
+    "completed_at": 1797258829.8569062,
+    "result": "mock result",
+    "error": null
+  },
+  {
+    "id": "947c2dce",
+    "skill": "browser",
+    "action": "search",
+    "args": {
+      "query": "cats"
+    },
+    "status": "done",
+    "priority": 1,
+    "depends_on": [],
+    "created_at": 1797258829.8568847,
+    "started_at": 1797258829.85785,
+    "completed_at": 1797258829.8578691,
+    "result": "mock result",
+    "error": null
+  },
+  {
+    "id": "705e084f",
+    "skill": "browser",
+    "action": "open",
+    "args": {
+      "url": "youtube"
+    },
+    "status": "done",
+    "priority": 1,
+    "depends_on": [],
+    "created_at": 1797259428.4843493,
+    "started_at": 1797259428.484395,
+    "completed_at": 1797259428.4844012,
+    "result": "mock result",
+    "error": null
+  },
+  {
+    "id": "11e7f05a",
+    "skill": "browser",
+    "action": "search",
+    "args": {
+      "query": "cats"
+    },
+    "status": "done",
+    "priority": 1,
+    "depends_on": [],
+    "created_at": 1797259428.4843688,
+    "started_at": 1797259428.485596,
+    "completed_at": 1797259428.4856036,
+    "result": "mock result",
+    "error": null
+  },
+  {
+    "id": "05a09794",
+    "skill": "browser",
+    "action": "open",
+    "args": {
+      "url": "youtube"
+    },
+    "status": "done",
+    "priority": 1,
+    "depends_on": [],
+    "created_at": 1797261074.6999645,
+    "started_at": 1797261074.6999998,
+    "completed_at": 1797261074.7000046,
+    "result": "mock result",
+    "error": null
+  },
+  {
+    "id": "936dbd09",
+    "skill": "browser",
+    "action": "search",
+    "args": {
+      "query": "cats"
+    },
+    "status": "done",
+    "priority": 1,
+    "depends_on": [],
+    "created_at": 1797261074.6999786,
+    "started_at": 1797261074.7009647,
+    "completed_at": 1797261074.70097,
+    "result": "mock result",
+    "error": null
+  },
+  {
+    "id": "45e7113c",
+    "skill": "browser",
+    "action": "open",
+    "args": {
+      "url": "youtube"
+    },
+    "status": "done",
+    "priority": 1,
+    "depends_on": [],
+    "created_at": 1797261474.3148808,
+    "started_at": 1797261474.3149164,
+    "completed_at": 1797261474.314922,
+    "result": "mock result",
+    "error": null
+  },
+  {
+    "id": "a980eb19",
+    "skill": "browser",
+    "action": "search",
+    "args": {
+      "query": "cats"
+    },
+    "status": "done",
+    "priority": 1,
+    "depends_on": [],
+    "created_at": 1797261474.314897,
+    "started_at": 1797261474.3161118,
+    "completed_at": 1797261474.31612,
+    "result": "mock result",
+    "error": null
+  },
+  {
+    "id": "b2ebaad6",
+    "skill": "browser",
+    "action": "open",
+    "args": {
+      "url": "youtube"
+    },
+    "status": "done",
+    "priority": 1,
+    "depends_on": [],
+    "created_at": 1797262054.17946,
+    "started_at": 1797262054.180326,
+    "completed_at": 1797262054.1803644,
+    "result": "mock result",
+    "error": null
+  },
+  {
+    "id": "d1eeda87",
+    "skill": "browser",
+    "action": "search",
+    "args": {
+      "query": "cats"
+    },
+    "status": "done",
+    "priority": 1,
+    "depends_on": [],
+    "created_at": 1797262054.1798668,
+    "started_at": 1797262054.1824005,
+    "completed_at": 1797262054.1824105,
+    "result": "mock result",
+    "error": null
+  }
+]

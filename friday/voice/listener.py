@@ -558,6 +558,83 @@ class VoicePipeline:
                     self._report_state(self.STATE_LISTENING)
                     continue
 
+                # Step 5b: Check for control phrases BEFORE Friday.ask()
+                # "cancel that" - cancel current task/plan
+                # "what's the status" / "what is the status" - get task status
+                control_phrases = {
+                    "cancel that": "cancel",
+                    "cancel": "cancel",
+                    "stop that": "cancel",
+                    "what's the status": "status",
+                    "what is the status": "status",
+                    "status": "status",
+                }
+
+                # Check exact match or starts with for control phrases
+                control_action = None
+                for phrase, action in control_phrases.items():
+                    if normalized_text == phrase or normalized_text.startswith(phrase + " "):
+                        control_action = action
+                        break
+
+                if control_action:
+                    from friday.core.friday import Friday
+                    friday = Friday()
+                    if control_action == "cancel":
+                        # Cancel any running task in TaskManager
+                        friday.task_manager.cancel_all()
+                        answer = "Task cancelled, sir."
+                        print("Control phrase: cancel task")
+                    elif control_action == "status":
+                        # Get task status from TaskManager
+                        stats = friday.task_manager.get_stats()
+                        if stats["running"]:
+                            current = stats["running"][0]
+                            answer = f"Currently running: {current['skill']} {current['action']} ({current['progress']})"
+                        elif stats["queued"] > 0:
+                            answer = f"{stats['queued']} tasks queued, sir."
+                        elif stats["completed"] > 0 or stats["failed"] > 0:
+                            answer = f"Last session: {stats['completed']} completed, {stats['failed']} failed."
+                        else:
+                            answer = "No active tasks, sir."
+                        print(f"Control phrase: status - {answer}")
+
+                    # Speak the response and continue to next iteration
+                    if answer and isinstance(answer, str) and answer.strip():
+                        synth_start = time.time()
+                        self._report_state(self.STATE_SPEAKING)
+                        self._pipeline_speaking = True
+                        self._set_mode("none", True)
+                        playback_complete = self.speaker.speak(answer.strip())
+
+                        word_count = len(answer.strip().split())
+                        estimated_audio_duration = max(word_count / 2.5, 1.0)
+                        timeout = min(estimated_audio_duration + 2.0, 30.0)
+
+                        playback_finished = playback_complete.wait(timeout=timeout)
+                        synth_duration = time.time() - synth_start
+
+                        if not playback_finished:
+                            print(f"WARNING: TTS playback timeout after {timeout:.1f}s")
+                        self._pipeline_speaking = False
+
+                        # Log timing
+                        transcript_log = text[:80].replace('\n', ' ') if text else ""
+                        answer_log = answer[:80].replace('\n', ' ') if answer else ""
+                        print(
+                            f"[TIMING] record={record_duration:.2f}s "
+                            f"transcribe={transcribe_duration:.2f}s "
+                            f"ask=0.00s "
+                            f"synth={synth_duration:.2f}s "
+                            f"e2e_to_first_audio={transcribe_duration:.2f}s "
+                            f"transcript='{transcript_log}' answer='{answer_log}'"
+                        )
+
+                    # Clear queues and continue to next loop iteration
+                    self.mic_service._clear_queues()
+                    time.sleep(0.3)
+                    continue
+
                 # Step 6: Pass to Friday.ask() — but FIRST check
                 # that the assistant is NOT currently speaking Piper.
                 # If it IS speaking, ignore this transcription to avoid
@@ -592,6 +669,36 @@ class VoicePipeline:
                     from friday.core.friday import Friday
                     friday = Friday()
                     answer = friday.ask(text)
+                except Exception as e:
+                    # Crash guard: catch any exception from Friday.ask(), log it,
+                    # speak error message, and keep pipeline alive
+                    ask_duration = time.time() - ask_start
+                    import traceback
+                    print(f"ERROR in Friday.ask(): {e}")
+                    traceback.print_exc()
+                    if self.speaker.is_available():
+                        self.speaker.speak("Sorry, I couldn't do that.", blocking=True)
+                    # Log timing and continue pipeline
+                    transcript_log = text[:80].replace('\n', ' ') if text else ""
+                    print(
+                        f"[TIMING] record={record_duration:.2f}s "
+                        f"transcribe={transcribe_duration:.2f}s "
+                        f"ask={ask_duration:.2f}s "
+                        f"synth=0.00s "
+                        f"e2e_to_first_audio={transcribe_duration + ask_duration:.2f}s "
+                        f"transcript='{transcript_log}' answer='ERROR'"
+                    )
+                    # After error, clear queues and continue
+                    self.mic_service._clear_queues()
+                    self._pipeline_speaking = False
+                    if self._conversation_mode:
+                        self._set_mode("recording", True)
+                        self._report_state(self.STATE_LISTENING_CONVERSATION)
+                    else:
+                        self._set_mode("wakeword", False)
+                        self._report_state(self.STATE_LISTENING)
+                    time.sleep(0.3)
+                    continue
                 ask_duration = time.time() - ask_start
 
                 # Check for shutdown after Friday.ask()

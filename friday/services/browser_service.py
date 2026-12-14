@@ -1,6 +1,8 @@
 from __future__ import annotations
 
 import os
+import urllib.parse
+import webbrowser
 from typing import Optional
 
 from selenium import webdriver
@@ -186,28 +188,71 @@ class BrowserService:
         return url.split("/")[0]
 
     def open(self, url: Optional[str] = None):
+        """
+        Open a URL or search query.
 
-        self._ensure_driver()
-
+        Uses webbrowser (default browser) for simple opens and searches.
+        Uses Selenium only when needed for interactive commands (click/type/scroll).
+        """
         target = (url or "").strip()
 
         if not target:
-
             target = "https://www.google.com"
 
         elif not target.startswith(("http://", "https://")):
+            # Known site name mapping
+            known_sites = {
+                "youtube": "https://www.youtube.com",
+                "google": "https://www.google.com",
+                "github": "https://github.com",
+                "reddit": "https://www.reddit.com",
+                "gmail": "https://mail.google.com",
+                "wikipedia": "https://www.wikipedia.org",
+                "twitter": "https://x.com",
+                "x": "https://x.com",
+                "facebook": "https://www.facebook.com",
+                "linkedin": "https://www.linkedin.com",
+                "stackoverflow": "https://stackoverflow.com",
+            }
 
-            if "." not in target:
+            target_lower = target.lower().strip()
 
-                target = f"https://www.{target}.com"
+            # Check if it's a known site name (exact match)
+            if target_lower in known_sites:
+                target = known_sites[target_lower]
 
-            else:
-
+            # Check if it looks like a domain (contains dot, no spaces)
+            elif "." in target and " " not in target:
                 target = "https://" + target
 
-        self._driver.get(target)
+            # Otherwise treat as search query
+            else:
+                query = target_lower
 
-        return True, f"Opened {target}"
+                # Remove leading search phrases
+                search_phrases = [
+                    "search the web for",
+                    "search online for",
+                    "search for",
+                    "look up",
+                    "google",
+                    "go online and search for",
+                    "search",
+                ]
+                for phrase in search_phrases:
+                    if query.startswith(phrase):
+                        query = query[len(phrase):].strip()
+                        break
+
+                target = f"https://www.google.com/search?q={urllib.parse.quote(query)}"
+
+        # For simple navigation and searches, use webbrowser (user's default browser)
+        # Only use Selenium for interactive commands that need it
+        try:
+            webbrowser.open(target)
+            return True, f"Opened {target}"
+        except Exception as e:
+            return False, f"Failed to open {target}: {e}"
     def new_tab(self):
         self._ensure_driver()
 

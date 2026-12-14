@@ -13,8 +13,7 @@ class WeatherSkill(BaseSkill):
     def name(self):
         return "weather"
 
-    def execute(self, prompt):
-
+    def execute(self, prompt, voice_mode=False):
         city = self.extractor.extract_location(prompt)
 
         if city is None:
@@ -48,39 +47,41 @@ class WeatherSkill(BaseSkill):
         data = self.service.get_weather(city)
 
         if data is None:
-            return "Sir, I couldn't find that location."
+            return "Sir, I couldn't find that location or connect to the weather service."
 
-        weather_map = {
-            0: "Clear Sky",
-            1: "Mainly Clear",
-            2: "Partly Cloudy",
-            3: "Overcast",
-            45: "Fog",
-            48: "Fog",
-            51: "Light Drizzle",
-            53: "Moderate Drizzle",
-            55: "Heavy Drizzle",
-            61: "Light Rain",
-            63: "Rain",
-            65: "Heavy Rain",
-            71: "Snow",
-            73: "Snow",
-            75: "Heavy Snow",
-            80: "Rain Showers",
-            81: "Rain Showers",
-            82: "Heavy Rain Showers",
-            95: "Thunderstorm",
-            96: "Thunderstorm with Hail",
-            99: "Severe Thunderstorm with Hail",
-        }
+        temp = data.get("temperature")
+        condition = data.get("condition", "unknown")
+        city_name = data.get("city", city)
+        wind = data.get("wind_speed")
 
-        condition = weather_map.get(
-            data["weather_code"],
-            "Unknown",
-        )
+        # Format temperature nicely (avoid decimal split issues in sentence counter)
+        temp_str = f"{int(round(temp))}" if temp is not None else "unknown"
+        wind_str = f"{int(round(wind))}" if wind is not None else None
 
-        return (
-            f"Sir, the weather in {data['city']} is "
-            f"{condition} with a temperature of "
-            f"{data['temperature']}°C."
-        )
+        # Build response: 1-2 sentences, mention Open-Meteo
+        if voice_mode:
+            # Shorter for voice
+            if wind_str is not None:
+                answer = (
+                    f"It's {temp_str} degrees and {condition} in {city_name}, "
+                    f"with wind at {wind_str} km/h. Source: Open-Meteo."
+                )
+            else:
+                answer = (
+                    f"It's {temp_str} degrees and {condition} in {city_name}. "
+                    f"Source: Open-Meteo."
+                )
+        else:
+            # Text mode - slightly more detail
+            if wind_str is not None:
+                answer = (
+                    f"The weather in {city_name} is {condition} with a temperature of "
+                    f"{temp_str}°C and wind at {wind_str} km/h. Source: Open-Meteo."
+                )
+            else:
+                answer = (
+                    f"The weather in {city_name} is {condition} with a temperature of "
+                    f"{temp_str}°C. Source: Open-Meteo."
+                )
+
+        return answer

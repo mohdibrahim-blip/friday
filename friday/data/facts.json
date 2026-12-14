@@ -1,7 +1,10 @@
 {
     "favorite_club": "real madrid",
     "test_key": "test_value",
-    "favorite color": "blue",
+    "favorite color": "red",
     "test_persist": "hello world",
-    "occupation": "programmer"
+    "occupation": "programmer",
+    "name": "Tony",
+    "Occupation": "Stark Industries",
+    "vehicle": "Audi R8"
 }

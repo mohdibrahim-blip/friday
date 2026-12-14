@@ -225,6 +225,9 @@ class PiperTTSService:
                     all_audio = np.concatenate([all_audio, trailing_silence])
 
                     # Play through default device using sounddevice
+                    # Ensure audio is 2-D (N, 1) to avoid sounddevice deprecation warning
+                    if all_audio.ndim == 1:
+                        all_audio = all_audio.reshape(-1, 1)
                     sd.play(
                         all_audio,
                         samplerate=self._sample_rate,
