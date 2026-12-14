@@ -1,4 +1,34 @@
 {
+  "discord": {
+    "name": "Discord",
+    "exe": "shell:AppsFolder\\com.squirrel.Discord.Discord",
+    "source": "uwp",
+    "is_uwp": true,
+    "aliases": [
+      "discord"
+    ]
+  },
+  "epic games launcher": {
+    "name": "Epic Games Launcher",
+    "exe": "shell:AppsFolder\\C:\\Users\\mohdi\\AppData\\Local\\Epic Games\\Launcher\\EpicGamesLauncher.exe",
+    "source": "uwp",
+    "is_uwp": true,
+    "aliases": [
+      "egl",
+      "epic",
+      "epic games launcher",
+      "epicgameslauncher"
+    ]
+  },
+  "freellmapi": {
+    "name": "FreeLLMAPI",
+    "exe": "shell:AppsFolder\\com.freellmapi.desktop",
+    "source": "uwp",
+    "is_uwp": true,
+    "aliases": [
+      "freellmapi"
+    ]
+  },
   "ollama": {
     "name": "Ollama",
     "exe": "shell:AppsFolder\\C:\\Users\\mohdi\\AppData\\Local\\Programs\\Ollama\\ollama app.exe",
@@ -19,7 +49,7 @@
   },
   "opera gx browser": {
     "name": "Opera GX Browser",
-    "exe": "shell:AppsFolder\\OperaSoftware.OperaGXWebBrowser.1771685653",
+    "exe": "shell:AppsFolder\\OperaSoftware.OperaGXWebBrowser.1796106464",
     "source": "uwp",
     "is_uwp": true,
     "aliases": [
@@ -29,43 +59,25 @@
       "operagxbrowser"
     ]
   },
-  "discord": {
-    "name": "Discord",
-    "exe": "shell:AppsFolder\\com.squirrel.Discord.Discord",
+  "wand (wemod)": {
+    "name": "Wand (WeMod)",
+    "exe": "shell:AppsFolder\\com.squirrel.WeMod.WeMod",
     "source": "uwp",
     "is_uwp": true,
     "aliases": [
-      "discord"
+      "w(",
+      "wand",
+      "wand (wemod)",
+      "wand(wemod)"
     ]
   },
-  "roblox studio": {
-    "name": "Roblox Studio",
-    "exe": "shell:AppsFolder\\C:\\Users\\mohdi\\AppData\\Local\\Roblox\\Versions\\version-4e426689616b482d\\RobloxStudioBeta.exe",
-    "source": "uwp",
-    "is_uwp": true,
+  "wand": {
+    "name": "Wand",
+    "exe": "C:\\Users\\mohdi\\AppData\\Local\\Wand\\Wand.exe",
+    "source": "start_menu",
+    "is_uwp": false,
     "aliases": [
-      "roblox",
-      "roblox studio",
-      "robloxstudio",
-      "rs"
-    ]
-  },
-  "steam": {
-    "name": "Steam",
-    "exe": "shell:AppsFolder\\{7C5A40EF-A0FB-4BFC-874A-C0F2E0B9FA8E}\\Steam\\Steam.exe",
-    "source": "uwp",
-    "is_uwp": true,
-    "aliases": [
-      "steam"
-    ]
-  },
-  "turbovpn": {
-    "name": "TurboVPN",
-    "exe": "shell:AppsFolder\\{7C5A40EF-A0FB-4BFC-874A-C0F2E0B9FA8E}\\TurboVPN\\TurboVPN.exe",
-    "source": "uwp",
-    "is_uwp": true,
-    "aliases": [
-      "turbovpn"
+      "wand"
     ]
   },
   "visual studio code": {
@@ -81,27 +93,6 @@
       "vs code",
       "vsc",
       "vscode"
-    ]
-  },
-  "winrar": {
-    "name": "WinRAR",
-    "exe": "C:\\Program Files\\WinRAR\\WinRAR.exe",
-    "source": "registry",
-    "is_uwp": false,
-    "aliases": [
-      "winrar"
-    ]
-  },
-  "wondershare filmora 15": {
-    "name": "Wondershare Filmora 15",
-    "exe": "shell:AppsFolder\\C:\\Users\\mohdi\\AppData\\Local\\Wondershare\\Wondershare Filmora\\Wondershare Filmora Launcher.exe",
-    "source": "uwp",
-    "is_uwp": true,
-    "aliases": [
-      "wf1",
-      "wondershare",
-      "wondershare filmora 15",
-      "wondersharefilmora15"
     ]
   },
   "idle (python 3.14)": {
@@ -149,33 +140,11 @@
       "access"
     ]
   },
-  "app explorer": {
-    "name": "App Explorer",
-    "exe": "shell:AppsFolder\\SweetLabs.Pokki.4efc125e5bdfe64bf86cc73a85a9d56ebf10231c",
-    "source": "uwp",
-    "is_uwp": true,
-    "aliases": [
-      "app explorer",
-      "explorer"
-    ]
-  },
-  "epic games launcher": {
-    "name": "Epic Games Launcher",
-    "exe": "shell:AppsFolder\\{6D809377-6AF0-444B-8957-A3773F02200E}\\Epic Games\\Launcher\\Portal\\Binaries\\Win64\\EpicGamesLauncher.exe",
-    "source": "uwp",
-    "is_uwp": true,
-    "aliases": [
-      "egl",
-      "epic",
-      "epic games launcher",
-      "epicgameslauncher"
-    ]
-  },
   "excel": {
-    "name": "excel",
-    "exe": "C:\\Program Files\\Microsoft Office\\Root\\Office16\\EXCEL.EXE",
-    "source": "registry",
-    "is_uwp": false,
+    "name": "Excel",
+    "exe": "shell:AppsFolder\\Microsoft.Office.EXCEL.EXE.15",
+    "source": "uwp",
+    "is_uwp": true,
     "aliases": [
       "excel"
     ]
@@ -220,9 +189,9 @@
   },
   "onenote": {
     "name": "OneNote",
-    "exe": "C:\\Program Files\\Microsoft Office\\Root\\Office16\\ONENOTE.EXE",
-    "source": "registry",
-    "is_uwp": false,
+    "exe": "shell:AppsFolder\\Microsoft.Office.ONENOTE.EXE.15",
+    "source": "uwp",
+    "is_uwp": true,
     "aliases": [
       "onenote"
     ]
@@ -245,15 +214,6 @@
       "powerpoint"
     ]
   },
-  "publisher": {
-    "name": "Publisher",
-    "exe": "shell:AppsFolder\\Microsoft.Office.MSPUB.EXE.15",
-    "source": "uwp",
-    "is_uwp": true,
-    "aliases": [
-      "publisher"
-    ]
-  },
   "sticky notes (new)": {
     "name": "Sticky Notes (new)",
     "exe": "shell:AppsFolder\\Microsoft.Office.OneNote.MemoryPreview",
@@ -264,6 +224,19 @@
       "sticky",
       "sticky notes (new)",
       "stickynotes(new)"
+    ]
+  },
+  "visual studio": {
+    "name": "Visual Studio",
+    "exe": "shell:AppsFolder\\VisualStudio.28b8ed4b",
+    "source": "uwp",
+    "is_uwp": true,
+    "aliases": [
+      "devenv",
+      "visual",
+      "visual studio",
+      "visualstudio",
+      "vs"
     ]
   },
   "word": {
@@ -323,52 +296,16 @@
       "gitgui"
     ]
   },
-  "play god of war": {
-    "name": "Play God of War",
-    "exe": "shell:AppsFolder\\{7C5A40EF-A0FB-4BFC-874A-C0F2E0B9FA8E}\\DODI-Repacks\\God of War\\GoW.exe",
-    "source": "uwp",
-    "is_uwp": true,
-    "aliases": [
-      "pgow",
-      "play",
-      "play god of war",
-      "playgodofwar"
-    ]
-  },
-  "google play games": {
-    "name": "Google Play Games",
+  "google play games beta": {
+    "name": "Google Play Games beta",
     "exe": "shell:AppsFolder\\{6D809377-6AF0-444B-8957-A3773F02200E}\\Google\\Play Games\\Bootstrapper.exe",
     "source": "uwp",
     "is_uwp": true,
     "aliases": [
       "google",
-      "google play games",
-      "googleplaygames",
-      "gpg"
-    ]
-  },
-  "hwinfo\u00ae 64": {
-    "name": "HWiNFO\u00ae 64",
-    "exe": "C:\\Program Files\\HWiNFO64\\HWiNFO64.EXE",
-    "source": "start_menu",
-    "is_uwp": false,
-    "aliases": [
-      "h6",
-      "hwinfo\u00ae",
-      "hwinfo\u00ae 64",
-      "hwinfo\u00ae64"
-    ]
-  },
-  "play marvels spiderman 2": {
-    "name": "Play Marvels SpiderMan 2",
-    "exe": "shell:AppsFolder\\{7C5A40EF-A0FB-4BFC-874A-C0F2E0B9FA8E}\\DODI-Repacks\\Marvels SpiderMan 2\\Spider-Man2.exe",
-    "source": "uwp",
-    "is_uwp": true,
-    "aliases": [
-      "play",
-      "play marvels spiderman 2",
-      "playmarvelsspiderman2",
-      "pms2"
+      "google play games beta",
+      "googleplaygamesbeta",
+      "gpgb"
     ]
   },
   "office language preferences": {
@@ -391,6 +328,81 @@
     "aliases": [
       "nvidia",
       "nvidia app"
+    ]
+  },
+  "riot client": {
+    "name": "Riot Client",
+    "exe": "shell:AppsFolder\\C:\\Riot Games\\Riot Client\\RiotClientServices.exe",
+    "source": "uwp",
+    "is_uwp": true,
+    "aliases": [
+      "rc",
+      "riot",
+      "riot client",
+      "riotclient"
+    ]
+  },
+  "valorant": {
+    "name": "VALORANT",
+    "exe": "shell:AppsFolder\\Microsoft.AutoGenerated.{B90C4CF3-5116-AEB7-2542-2440C94B666D}",
+    "source": "uwp",
+    "is_uwp": true,
+    "aliases": [
+      "valorant"
+    ]
+  },
+  "steam": {
+    "name": "Steam",
+    "exe": "shell:AppsFolder\\{7C5A40EF-A0FB-4BFC-874A-C0F2E0B9FA8E}\\Steam\\Steam.exe",
+    "source": "uwp",
+    "is_uwp": true,
+    "aliases": [
+      "steam"
+    ]
+  },
+  "windows app cert kit": {
+    "name": "Windows App Cert Kit",
+    "exe": "shell:AppsFolder\\{7C5A40EF-A0FB-4BFC-874A-C0F2E0B9FA8E}\\Windows Kits\\10\\App Certification Kit\\appcertui.exe",
+    "source": "uwp",
+    "is_uwp": true,
+    "aliases": [
+      "wck",
+      "windows",
+      "windows app cert kit",
+      "windowscertkit"
+    ]
+  },
+  "gpuview": {
+    "name": "GPUView",
+    "exe": "shell:AppsFolder\\{7C5A40EF-A0FB-4BFC-874A-C0F2E0B9FA8E}\\Windows Kits\\10\\Windows Performance Toolkit\\gpuview\\GPUView.exe",
+    "source": "uwp",
+    "is_uwp": true,
+    "aliases": [
+      "gpuview"
+    ]
+  },
+  "windows performance analyzer": {
+    "name": "Windows Performance Analyzer",
+    "exe": "shell:AppsFolder\\{7C5A40EF-A0FB-4BFC-874A-C0F2E0B9FA8E}\\Windows Kits\\10\\Windows Performance Toolkit\\wpa.exe",
+    "source": "uwp",
+    "is_uwp": true,
+    "aliases": [
+      "windows",
+      "windows performance analyzer",
+      "windowsperformanceanalyzer",
+      "wpa"
+    ]
+  },
+  "windows performance recorder": {
+    "name": "Windows Performance Recorder",
+    "exe": "shell:AppsFolder\\{7C5A40EF-A0FB-4BFC-874A-C0F2E0B9FA8E}\\Windows Kits\\10\\Windows Performance Toolkit\\WPRUI.exe",
+    "source": "uwp",
+    "is_uwp": true,
+    "aliases": [
+      "windows",
+      "windows performance recorder",
+      "windowsperformancerecorder",
+      "wpr"
     ]
   },
   "intel\u00ae graphics software": {
@@ -417,16 +429,2635 @@
       "ds"
     ]
   },
-  "fifa 16": {
-    "name": "FIFA 16",
-    "exe": "C:\\Games\\FIFA 16\\fifasetup\\fifaconfig.exe",
+  "need for speed heat": {
+    "name": "Need for Speed Heat",
+    "exe": "C:\\Games\\Need for Speed Heat\\NeedForSpeedHeat.exe",
     "source": "desktop",
     "is_uwp": false,
     "aliases": [
-      "f1",
-      "fifa",
-      "fifa 16",
-      "fifa16"
+      "need",
+      "need for speed heat",
+      "needspeedheat",
+      "nsh"
+    ]
+  },
+  "adig": {
+    "name": "adig",
+    "exe": "C:\\Program Files\\Git\\ucrt64\\bin\\adig.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "adig"
+    ]
+  },
+  "antiword": {
+    "name": "antiword",
+    "exe": "C:\\Program Files\\Git\\ucrt64\\bin\\antiword.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "antiword"
+    ]
+  },
+  "blocked-file-util": {
+    "name": "blocked-file-util",
+    "exe": "C:\\Program Files\\Git\\ucrt64\\bin\\blocked-file-util.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "bfu",
+      "blocked",
+      "blocked-file-util",
+      "blockedfileutil"
+    ]
+  },
+  "brotli": {
+    "name": "brotli",
+    "exe": "C:\\Program Files\\Git\\ucrt64\\bin\\brotli.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "brotli"
+    ]
+  },
+  "bunzip2": {
+    "name": "bunzip2",
+    "exe": "C:\\Program Files\\Git\\ucrt64\\bin\\bunzip2.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "bunzip2"
+    ]
+  },
+  "bzcat": {
+    "name": "bzcat",
+    "exe": "C:\\Program Files\\Git\\ucrt64\\bin\\bzcat.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "bzcat"
+    ]
+  },
+  "bzip2": {
+    "name": "bzip2",
+    "exe": "C:\\Program Files\\Git\\ucrt64\\bin\\bzip2.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "bzip2"
+    ]
+  },
+  "bzip2recover": {
+    "name": "bzip2recover",
+    "exe": "C:\\Program Files\\Git\\ucrt64\\bin\\bzip2recover.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "bzip2recover"
+    ]
+  },
+  "connect": {
+    "name": "connect",
+    "exe": "C:\\Program Files\\Git\\ucrt64\\bin\\connect.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "connect"
+    ]
+  },
+  "create-shortcut": {
+    "name": "create-shortcut",
+    "exe": "C:\\Program Files\\Git\\ucrt64\\bin\\create-shortcut.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "create",
+      "create-shortcut",
+      "createshortcut",
+      "cs"
+    ]
+  },
+  "curl": {
+    "name": "curl",
+    "exe": "C:\\Program Files\\Git\\ucrt64\\bin\\curl.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "curl"
+    ]
+  },
+  "docx-strip-pii": {
+    "name": "docx-strip-pii",
+    "exe": "C:\\Program Files\\Git\\ucrt64\\bin\\docx-strip-pii.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "docx",
+      "docx-strip-pii",
+      "docxstrippii",
+      "dsp"
+    ]
+  },
+  "docx2txt": {
+    "name": "docx2txt",
+    "exe": "C:\\Program Files\\Git\\ucrt64\\bin\\docx2txt.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "docx2txt"
+    ]
+  },
+  "edit_test": {
+    "name": "edit_test",
+    "exe": "C:\\Program Files\\Git\\ucrt64\\bin\\edit_test.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "edit",
+      "edit_test",
+      "edittest",
+      "et"
+    ]
+  },
+  "edit_test_dll": {
+    "name": "edit_test_dll",
+    "exe": "C:\\Program Files\\Git\\ucrt64\\bin\\edit_test_dll.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "edit",
+      "edit_test_dll",
+      "edittestdll",
+      "etd"
+    ]
+  },
+  "envsubst": {
+    "name": "envsubst",
+    "exe": "C:\\Program Files\\Git\\ucrt64\\bin\\envsubst.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "envsubst"
+    ]
+  },
+  "gettext": {
+    "name": "gettext",
+    "exe": "C:\\Program Files\\Git\\ucrt64\\bin\\gettext.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "gettext"
+    ]
+  },
+  "git-askpass": {
+    "name": "git-askpass",
+    "exe": "C:\\Program Files\\Git\\ucrt64\\bin\\git-askpass.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "ga",
+      "git",
+      "git-askpass",
+      "gitaskpass"
+    ]
+  },
+  "git-askyesno": {
+    "name": "git-askyesno",
+    "exe": "C:\\Program Files\\Git\\ucrt64\\bin\\git-askyesno.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "ga",
+      "git",
+      "git-askyesno",
+      "gitaskyesno"
+    ]
+  },
+  "git-credential-manager": {
+    "name": "git-credential-manager",
+    "exe": "C:\\Program Files\\Git\\ucrt64\\bin\\git-credential-manager.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "gcm",
+      "git",
+      "git-credential-manager",
+      "gitcredentialmanager"
+    ]
+  },
+  "git-lfs": {
+    "name": "git-lfs",
+    "exe": "C:\\Program Files\\Git\\ucrt64\\bin\\git-lfs.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "git",
+      "git-lfs",
+      "gitlfs",
+      "gl"
+    ]
+  },
+  "git-receive-pack": {
+    "name": "git-receive-pack",
+    "exe": "C:\\Program Files\\Git\\ucrt64\\bin\\git-receive-pack.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "git",
+      "git-receive-pack",
+      "gitreceivepack",
+      "grp"
+    ]
+  },
+  "git-upload-archive": {
+    "name": "git-upload-archive",
+    "exe": "C:\\Program Files\\Git\\ucrt64\\bin\\git-upload-archive.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "git",
+      "git-upload-archive",
+      "gituploadarchive",
+      "gua"
+    ]
+  },
+  "git-upload-pack": {
+    "name": "git-upload-pack",
+    "exe": "C:\\Program Files\\Git\\ucrt64\\bin\\git-upload-pack.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "git",
+      "git-upload-pack",
+      "gituploadpack",
+      "gup"
+    ]
+  },
+  "git": {
+    "name": "Git",
+    "exe": "C:\\Program Files\\Git\\git-bash.exe",
+    "source": "program_files",
+    "is_uwp": false,
+    "aliases": [
+      "git"
+    ]
+  },
+  "lzmadec": {
+    "name": "lzmadec",
+    "exe": "C:\\Program Files\\Git\\ucrt64\\bin\\lzmadec.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "lzmadec"
+    ]
+  },
+  "lzmainfo": {
+    "name": "lzmainfo",
+    "exe": "C:\\Program Files\\Git\\ucrt64\\bin\\lzmainfo.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "lzmainfo"
+    ]
+  },
+  "odt2txt": {
+    "name": "odt2txt",
+    "exe": "C:\\Program Files\\Git\\ucrt64\\bin\\odt2txt.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "odt2txt"
+    ]
+  },
+  "openssl": {
+    "name": "openssl",
+    "exe": "C:\\Program Files\\Git\\ucrt64\\bin\\openssl.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "openssl"
+    ]
+  },
+  "p11-kit": {
+    "name": "p11-kit",
+    "exe": "C:\\Program Files\\Git\\ucrt64\\bin\\p11-kit.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "p11",
+      "p11-kit",
+      "p11kit",
+      "pk"
+    ]
+  },
+  "pdftotext": {
+    "name": "pdftotext",
+    "exe": "C:\\Program Files\\Git\\ucrt64\\bin\\pdftotext.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "pdftotext"
+    ]
+  },
+  "pkcs1-conv": {
+    "name": "pkcs1-conv",
+    "exe": "C:\\Program Files\\Git\\ucrt64\\bin\\pkcs1-conv.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "pc",
+      "pkcs1",
+      "pkcs1-conv",
+      "pkcs1conv"
+    ]
+  },
+  "printf_gettext": {
+    "name": "printf_gettext",
+    "exe": "C:\\Program Files\\Git\\ucrt64\\bin\\printf_gettext.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "pg",
+      "printf",
+      "printf_gettext",
+      "printfgettext"
+    ]
+  },
+  "printf_ngettext": {
+    "name": "printf_ngettext",
+    "exe": "C:\\Program Files\\Git\\ucrt64\\bin\\printf_ngettext.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "pn",
+      "printf",
+      "printf_ngettext",
+      "printfngettext"
+    ]
+  },
+  "proxy-lookup": {
+    "name": "proxy-lookup",
+    "exe": "C:\\Program Files\\Git\\ucrt64\\bin\\proxy-lookup.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "pl",
+      "proxy",
+      "proxy-lookup",
+      "proxylookup"
+    ]
+  },
+  "psl": {
+    "name": "psl",
+    "exe": "C:\\Program Files\\Git\\ucrt64\\bin\\psl.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "psl"
+    ]
+  },
+  "scalar": {
+    "name": "scalar",
+    "exe": "C:\\Program Files\\Git\\ucrt64\\bin\\scalar.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "scalar"
+    ]
+  },
+  "sexp-conv": {
+    "name": "sexp-conv",
+    "exe": "C:\\Program Files\\Git\\ucrt64\\bin\\sexp-conv.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "sc",
+      "sexp",
+      "sexp-conv",
+      "sexpconv"
+    ]
+  },
+  "tclsh": {
+    "name": "tclsh",
+    "exe": "C:\\Program Files\\Git\\ucrt64\\bin\\tclsh.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "tclsh"
+    ]
+  },
+  "tclsh86": {
+    "name": "tclsh86",
+    "exe": "C:\\Program Files\\Git\\ucrt64\\bin\\tclsh86.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "tclsh86"
+    ]
+  },
+  "trust": {
+    "name": "trust",
+    "exe": "C:\\Program Files\\Git\\ucrt64\\bin\\trust.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "trust"
+    ]
+  },
+  "unxz": {
+    "name": "unxz",
+    "exe": "C:\\Program Files\\Git\\ucrt64\\bin\\unxz.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "unxz"
+    ]
+  },
+  "whouses": {
+    "name": "WhoUses",
+    "exe": "C:\\Program Files\\Git\\ucrt64\\bin\\WhoUses.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "whouses"
+    ]
+  },
+  "wintoast": {
+    "name": "wintoast",
+    "exe": "C:\\Program Files\\Git\\ucrt64\\bin\\wintoast.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "wintoast"
+    ]
+  },
+  "wish": {
+    "name": "wish",
+    "exe": "C:\\Program Files\\Git\\ucrt64\\bin\\wish.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "wish"
+    ]
+  },
+  "wish86": {
+    "name": "wish86",
+    "exe": "C:\\Program Files\\Git\\ucrt64\\bin\\wish86.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "wish86"
+    ]
+  },
+  "xmlwf": {
+    "name": "xmlwf",
+    "exe": "C:\\Program Files\\Git\\ucrt64\\bin\\xmlwf.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "xmlwf"
+    ]
+  },
+  "xz": {
+    "name": "xz",
+    "exe": "C:\\Program Files\\Git\\ucrt64\\bin\\xz.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "xz"
+    ]
+  },
+  "xzcat": {
+    "name": "xzcat",
+    "exe": "C:\\Program Files\\Git\\ucrt64\\bin\\xzcat.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "xzcat"
+    ]
+  },
+  "xzdec": {
+    "name": "xzdec",
+    "exe": "C:\\Program Files\\Git\\ucrt64\\bin\\xzdec.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "xzdec"
+    ]
+  },
+  "arch": {
+    "name": "arch",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\arch.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "arch"
+    ]
+  },
+  "awk": {
+    "name": "awk",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\awk.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "awk"
+    ]
+  },
+  "b2sum": {
+    "name": "b2sum",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\b2sum.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "b2sum"
+    ]
+  },
+  "base32": {
+    "name": "base32",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\base32.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "base32"
+    ]
+  },
+  "base64": {
+    "name": "base64",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\base64.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "base64"
+    ]
+  },
+  "basename": {
+    "name": "basename",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\basename.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "basename"
+    ]
+  },
+  "basenc": {
+    "name": "basenc",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\basenc.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "basenc"
+    ]
+  },
+  "bash": {
+    "name": "bash",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\bash.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "bash"
+    ]
+  },
+  "captoinfo": {
+    "name": "captoinfo",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\captoinfo.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "captoinfo"
+    ]
+  },
+  "cat": {
+    "name": "cat",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\cat.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "cat"
+    ]
+  },
+  "chattr": {
+    "name": "chattr",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\chattr.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "chattr"
+    ]
+  },
+  "chcon": {
+    "name": "chcon",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\chcon.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "chcon"
+    ]
+  },
+  "chgrp": {
+    "name": "chgrp",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\chgrp.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "chgrp"
+    ]
+  },
+  "chmod": {
+    "name": "chmod",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\chmod.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "chmod"
+    ]
+  },
+  "chown": {
+    "name": "chown",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\chown.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "chown"
+    ]
+  },
+  "chroot": {
+    "name": "chroot",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\chroot.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "chroot"
+    ]
+  },
+  "cksum": {
+    "name": "cksum",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\cksum.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "cksum"
+    ]
+  },
+  "clear": {
+    "name": "clear",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\clear.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "clear"
+    ]
+  },
+  "cmp": {
+    "name": "cmp",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\cmp.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "cmp"
+    ]
+  },
+  "column": {
+    "name": "column",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\column.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "column"
+    ]
+  },
+  "comm": {
+    "name": "comm",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\comm.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "comm"
+    ]
+  },
+  "cp": {
+    "name": "cp",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\cp.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "cp"
+    ]
+  },
+  "csplit": {
+    "name": "csplit",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\csplit.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "csplit"
+    ]
+  },
+  "cut": {
+    "name": "cut",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\cut.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "cut"
+    ]
+  },
+  "cygcheck": {
+    "name": "cygcheck",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\cygcheck.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "cygcheck"
+    ]
+  },
+  "cygpath": {
+    "name": "cygpath",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\cygpath.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "cygpath"
+    ]
+  },
+  "d2u": {
+    "name": "d2u",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\d2u.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "d2u"
+    ]
+  },
+  "dash": {
+    "name": "dash",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\dash.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "dash"
+    ]
+  },
+  "date": {
+    "name": "date",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\date.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "date"
+    ]
+  },
+  "dd": {
+    "name": "dd",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\dd.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "dd"
+    ]
+  },
+  "df": {
+    "name": "df",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\df.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "df"
+    ]
+  },
+  "diff": {
+    "name": "diff",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\diff.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "diff"
+    ]
+  },
+  "diff3": {
+    "name": "diff3",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\diff3.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "diff3"
+    ]
+  },
+  "dir": {
+    "name": "dir",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\dir.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "dir"
+    ]
+  },
+  "dircolors": {
+    "name": "dircolors",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\dircolors.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "dircolors"
+    ]
+  },
+  "dirmngr-client": {
+    "name": "dirmngr-client",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\dirmngr-client.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "dc",
+      "dirmngr",
+      "dirmngr-client",
+      "dirmngrclient"
+    ]
+  },
+  "dirmngr": {
+    "name": "dirmngr",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\dirmngr.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "dirmngr"
+    ]
+  },
+  "dirname": {
+    "name": "dirname",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\dirname.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "dirname"
+    ]
+  },
+  "dos2unix": {
+    "name": "dos2unix",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\dos2unix.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "dos2unix"
+    ]
+  },
+  "du": {
+    "name": "du",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\du.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "du"
+    ]
+  },
+  "dumpsexp": {
+    "name": "dumpsexp",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\dumpsexp.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "dumpsexp"
+    ]
+  },
+  "echo": {
+    "name": "echo",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\echo.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "echo"
+    ]
+  },
+  "env": {
+    "name": "env",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\env.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "env"
+    ]
+  },
+  "ex": {
+    "name": "ex",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\ex.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "ex"
+    ]
+  },
+  "expand": {
+    "name": "expand",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\expand.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "expand"
+    ]
+  },
+  "expr": {
+    "name": "expr",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\expr.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "expr"
+    ]
+  },
+  "factor": {
+    "name": "factor",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\factor.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "factor"
+    ]
+  },
+  "false": {
+    "name": "false",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\false.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "false"
+    ]
+  },
+  "file": {
+    "name": "file",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\file.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "file"
+    ]
+  },
+  "find": {
+    "name": "find",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\find.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "find"
+    ]
+  },
+  "fmt": {
+    "name": "fmt",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\fmt.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "fmt"
+    ]
+  },
+  "fold": {
+    "name": "fold",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\fold.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "fold"
+    ]
+  },
+  "gawk-5.4.2": {
+    "name": "gawk-5.4.2",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\gawk-5.4.2.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "g5",
+      "gawk",
+      "gawk-5.4.2",
+      "gawk5.4.2"
+    ]
+  },
+  "gawk": {
+    "name": "gawk",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\gawk.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "gawk"
+    ]
+  },
+  "gencat": {
+    "name": "gencat",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\gencat.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "gencat"
+    ]
+  },
+  "getconf": {
+    "name": "getconf",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\getconf.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "getconf"
+    ]
+  },
+  "getfacl": {
+    "name": "getfacl",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\getfacl.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "getfacl"
+    ]
+  },
+  "getopt": {
+    "name": "getopt",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\getopt.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "getopt"
+    ]
+  },
+  "gkill": {
+    "name": "gkill",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\gkill.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "gkill"
+    ]
+  },
+  "gmondump": {
+    "name": "gmondump",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\gmondump.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "gmondump"
+    ]
+  },
+  "gpg-card": {
+    "name": "gpg-card",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\gpg-card.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "gc",
+      "gpg",
+      "gpg-card",
+      "gpgcard"
+    ]
+  },
+  "gpg-error": {
+    "name": "gpg-error",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\gpg-error.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "ge",
+      "gpg",
+      "gpg-error",
+      "gpgerror"
+    ]
+  },
+  "gpg-mail-tube": {
+    "name": "gpg-mail-tube",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\gpg-mail-tube.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "gmt",
+      "gpg",
+      "gpg-mail-tube",
+      "gpgmailtube"
+    ]
+  },
+  "gpg-wks-client": {
+    "name": "gpg-wks-client",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\gpg-wks-client.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "gpg",
+      "gpg-wks-client",
+      "gpgwksclient",
+      "gwc"
+    ]
+  },
+  "gpg-wks-server": {
+    "name": "gpg-wks-server",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\gpg-wks-server.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "gpg",
+      "gpg-wks-server",
+      "gpgwksserver",
+      "gws"
+    ]
+  },
+  "gpg": {
+    "name": "gpg",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\gpg.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "gpg"
+    ]
+  },
+  "gpgconf": {
+    "name": "gpgconf",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\gpgconf.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "gpgconf"
+    ]
+  },
+  "gpgparsemail": {
+    "name": "gpgparsemail",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\gpgparsemail.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "gpgparsemail"
+    ]
+  },
+  "gpgscm": {
+    "name": "gpgscm",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\gpgscm.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "gpgscm"
+    ]
+  },
+  "gpgsm": {
+    "name": "gpgsm",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\gpgsm.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "gpgsm"
+    ]
+  },
+  "gpgsplit": {
+    "name": "gpgsplit",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\gpgsplit.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "gpgsplit"
+    ]
+  },
+  "gpgtar": {
+    "name": "gpgtar",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\gpgtar.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "gpgtar"
+    ]
+  },
+  "gpgv": {
+    "name": "gpgv",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\gpgv.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "gpgv"
+    ]
+  },
+  "grep": {
+    "name": "grep",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\grep.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "grep"
+    ]
+  },
+  "groups": {
+    "name": "groups",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\groups.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "groups"
+    ]
+  },
+  "gzip": {
+    "name": "gzip",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\gzip.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "gzip"
+    ]
+  },
+  "head": {
+    "name": "head",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\head.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "head"
+    ]
+  },
+  "hmac256": {
+    "name": "hmac256",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\hmac256.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "hmac256"
+    ]
+  },
+  "iconv": {
+    "name": "iconv",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\iconv.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "iconv"
+    ]
+  },
+  "id": {
+    "name": "id",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\id.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "id"
+    ]
+  },
+  "infocmp": {
+    "name": "infocmp",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\infocmp.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "infocmp"
+    ]
+  },
+  "infotocap": {
+    "name": "infotocap",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\infotocap.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "infotocap"
+    ]
+  },
+  "install": {
+    "name": "install",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\install.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "install"
+    ]
+  },
+  "join": {
+    "name": "join",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\join.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "join"
+    ]
+  },
+  "kbxutil": {
+    "name": "kbxutil",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\kbxutil.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "kbxutil"
+    ]
+  },
+  "kill": {
+    "name": "kill",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\kill.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "kill"
+    ]
+  },
+  "ldd": {
+    "name": "ldd",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\ldd.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "ldd"
+    ]
+  },
+  "ldh": {
+    "name": "ldh",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\ldh.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "ldh"
+    ]
+  },
+  "less": {
+    "name": "less",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\less.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "less"
+    ]
+  },
+  "link": {
+    "name": "link",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\link.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "link"
+    ]
+  },
+  "ln": {
+    "name": "ln",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\ln.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "ln"
+    ]
+  },
+  "locale": {
+    "name": "locale",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\locale.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "locale"
+    ]
+  },
+  "locate": {
+    "name": "locate",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\locate.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "locate"
+    ]
+  },
+  "logname": {
+    "name": "logname",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\logname.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "logname"
+    ]
+  },
+  "ls": {
+    "name": "ls",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\ls.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "ls"
+    ]
+  },
+  "lsattr": {
+    "name": "lsattr",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\lsattr.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "lsattr"
+    ]
+  },
+  "mac2unix": {
+    "name": "mac2unix",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\mac2unix.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "mac2unix"
+    ]
+  },
+  "md5sum": {
+    "name": "md5sum",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\md5sum.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "md5sum"
+    ]
+  },
+  "minidumper": {
+    "name": "minidumper",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\minidumper.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "minidumper"
+    ]
+  },
+  "mintty": {
+    "name": "mintty",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\mintty.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "mintty"
+    ]
+  },
+  "mkdir": {
+    "name": "mkdir",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\mkdir.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "mkdir"
+    ]
+  },
+  "mkfifo": {
+    "name": "mkfifo",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\mkfifo.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "mkfifo"
+    ]
+  },
+  "mkgroup": {
+    "name": "mkgroup",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\mkgroup.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "mkgroup"
+    ]
+  },
+  "mknod": {
+    "name": "mknod",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\mknod.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "mknod"
+    ]
+  },
+  "mkpasswd": {
+    "name": "mkpasswd",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\mkpasswd.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "mkpasswd"
+    ]
+  },
+  "mktemp": {
+    "name": "mktemp",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\mktemp.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "mktemp"
+    ]
+  },
+  "mount": {
+    "name": "mount",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\mount.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "mount"
+    ]
+  },
+  "mpicalc": {
+    "name": "mpicalc",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\mpicalc.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "mpicalc"
+    ]
+  },
+  "mv": {
+    "name": "mv",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\mv.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "mv"
+    ]
+  },
+  "nano": {
+    "name": "nano",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\nano.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "nano"
+    ]
+  },
+  "nettle-hash": {
+    "name": "nettle-hash",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\nettle-hash.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "nettle",
+      "nettle-hash",
+      "nettlehash",
+      "nh"
+    ]
+  },
+  "nettle-lfib-stream": {
+    "name": "nettle-lfib-stream",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\nettle-lfib-stream.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "nettle",
+      "nettle-lfib-stream",
+      "nettlelfibstream",
+      "nls"
+    ]
+  },
+  "nettle-pbkdf2": {
+    "name": "nettle-pbkdf2",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\nettle-pbkdf2.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "nettle",
+      "nettle-pbkdf2",
+      "nettlepbkdf2",
+      "np"
+    ]
+  },
+  "newgrp": {
+    "name": "newgrp",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\newgrp.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "newgrp"
+    ]
+  },
+  "nice": {
+    "name": "nice",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\nice.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "nice"
+    ]
+  },
+  "nl": {
+    "name": "nl",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\nl.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "nl"
+    ]
+  },
+  "nohup": {
+    "name": "nohup",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\nohup.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "nohup"
+    ]
+  },
+  "nproc": {
+    "name": "nproc",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\nproc.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "nproc"
+    ]
+  },
+  "numfmt": {
+    "name": "numfmt",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\numfmt.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "numfmt"
+    ]
+  },
+  "od": {
+    "name": "od",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\od.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "od"
+    ]
+  },
+  "passwd": {
+    "name": "passwd",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\passwd.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "passwd"
+    ]
+  },
+  "paste": {
+    "name": "paste",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\paste.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "paste"
+    ]
+  },
+  "patch": {
+    "name": "patch",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\patch.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "patch"
+    ]
+  },
+  "pathchk": {
+    "name": "pathchk",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\pathchk.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "pathchk"
+    ]
+  },
+  "perl": {
+    "name": "perl",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\perl.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "perl"
+    ]
+  },
+  "perl5.44.0": {
+    "name": "perl5.44.0",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\perl5.44.0.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "perl5.44.0"
+    ]
+  },
+  "pinentry-w32": {
+    "name": "pinentry-w32",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\pinentry-w32.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "pinentry",
+      "pinentry-w32",
+      "pinentryw32",
+      "pw"
+    ]
+  },
+  "pinentry": {
+    "name": "pinentry",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\pinentry.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "pinentry"
+    ]
+  },
+  "pinky": {
+    "name": "pinky",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\pinky.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "pinky"
+    ]
+  },
+  "pldd": {
+    "name": "pldd",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\pldd.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "pldd"
+    ]
+  },
+  "pluginviewer": {
+    "name": "pluginviewer",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\pluginviewer.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "pluginviewer"
+    ]
+  },
+  "pr": {
+    "name": "pr",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\pr.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "pr"
+    ]
+  },
+  "printenv": {
+    "name": "printenv",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\printenv.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "printenv"
+    ]
+  },
+  "printf": {
+    "name": "printf",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\printf.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "printf"
+    ]
+  },
+  "profiler": {
+    "name": "profiler",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\profiler.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "profiler"
+    ]
+  },
+  "ps": {
+    "name": "ps",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\ps.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "ps"
+    ]
+  },
+  "ptx": {
+    "name": "ptx",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\ptx.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "ptx"
+    ]
+  },
+  "pwd": {
+    "name": "pwd",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\pwd.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "pwd"
+    ]
+  },
+  "readlink": {
+    "name": "readlink",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\readlink.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "readlink"
+    ]
+  },
+  "realpath": {
+    "name": "realpath",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\realpath.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "realpath"
+    ]
+  },
+  "rebase": {
+    "name": "rebase",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\rebase.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "rebase"
+    ]
+  },
+  "regtool": {
+    "name": "regtool",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\regtool.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "regtool"
+    ]
+  },
+  "reset": {
+    "name": "reset",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\reset.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "reset"
+    ]
+  },
+  "rm": {
+    "name": "rm",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\rm.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "rm"
+    ]
+  },
+  "rmdir": {
+    "name": "rmdir",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\rmdir.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "rmdir"
+    ]
+  },
+  "rnano": {
+    "name": "rnano",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\rnano.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "rnano"
+    ]
+  },
+  "runcon": {
+    "name": "runcon",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\runcon.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "runcon"
+    ]
+  },
+  "rview": {
+    "name": "rview",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\rview.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "rview"
+    ]
+  },
+  "rvim": {
+    "name": "rvim",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\rvim.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "rvim"
+    ]
+  },
+  "scp": {
+    "name": "scp",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\scp.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "scp"
+    ]
+  },
+  "sdiff": {
+    "name": "sdiff",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\sdiff.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "sdiff"
+    ]
+  },
+  "sed": {
+    "name": "sed",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\sed.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "sed"
+    ]
+  },
+  "seq": {
+    "name": "seq",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\seq.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "seq"
+    ]
+  },
+  "setfacl": {
+    "name": "setfacl",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\setfacl.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "setfacl"
+    ]
+  },
+  "setmetamode": {
+    "name": "setmetamode",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\setmetamode.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "setmetamode"
+    ]
+  },
+  "sftp": {
+    "name": "sftp",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\sftp.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "sftp"
+    ]
+  },
+  "sh": {
+    "name": "sh",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\sh.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "sh"
+    ]
+  },
+  "sha1sum": {
+    "name": "sha1sum",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\sha1sum.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "sha1sum"
+    ]
+  },
+  "sha224sum": {
+    "name": "sha224sum",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\sha224sum.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "sha224sum"
+    ]
+  },
+  "sha256sum": {
+    "name": "sha256sum",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\sha256sum.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "sha256sum"
+    ]
+  },
+  "sha384sum": {
+    "name": "sha384sum",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\sha384sum.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "sha384sum"
+    ]
+  },
+  "sha512sum": {
+    "name": "sha512sum",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\sha512sum.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "sha512sum"
+    ]
+  },
+  "shred": {
+    "name": "shred",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\shred.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "shred"
+    ]
+  },
+  "shuf": {
+    "name": "shuf",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\shuf.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "shuf"
+    ]
+  },
+  "sleep": {
+    "name": "sleep",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\sleep.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "sleep"
+    ]
+  },
+  "sort": {
+    "name": "sort",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\sort.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "sort"
+    ]
+  },
+  "split": {
+    "name": "split",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\split.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "split"
+    ]
+  },
+  "ssh-add": {
+    "name": "ssh-add",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\ssh-add.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "sa",
+      "ssh",
+      "ssh-add",
+      "sshadd"
+    ]
+  },
+  "ssh-keygen": {
+    "name": "ssh-keygen",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\ssh-keygen.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "sk",
+      "ssh",
+      "ssh-keygen",
+      "sshkeygen"
+    ]
+  },
+  "ssh-keyscan": {
+    "name": "ssh-keyscan",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\ssh-keyscan.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "sk",
+      "ssh",
+      "ssh-keyscan",
+      "sshkeyscan"
+    ]
+  },
+  "ssh-pageant": {
+    "name": "ssh-pageant",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\ssh-pageant.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "sp",
+      "ssh",
+      "ssh-pageant",
+      "sshpageant"
+    ]
+  },
+  "ssh": {
+    "name": "ssh",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\ssh.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "ssh"
+    ]
+  },
+  "ssp": {
+    "name": "ssp",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\ssp.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "ssp"
+    ]
+  },
+  "stat": {
+    "name": "stat",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\stat.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "stat"
+    ]
+  },
+  "stdbuf": {
+    "name": "stdbuf",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\stdbuf.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "stdbuf"
+    ]
+  },
+  "strace": {
+    "name": "strace",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\strace.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "strace"
+    ]
+  },
+  "stty": {
+    "name": "stty",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\stty.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "stty"
+    ]
+  },
+  "sum": {
+    "name": "sum",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\sum.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "sum"
+    ]
+  },
+  "sync": {
+    "name": "sync",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\sync.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "sync"
+    ]
+  },
+  "tabs": {
+    "name": "tabs",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\tabs.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "tabs"
+    ]
+  },
+  "tac": {
+    "name": "tac",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\tac.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "tac"
+    ]
+  },
+  "tail": {
+    "name": "tail",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\tail.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "tail"
+    ]
+  },
+  "tar": {
+    "name": "tar",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\tar.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "tar"
+    ]
+  },
+  "tee": {
+    "name": "tee",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\tee.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "tee"
+    ]
+  },
+  "test": {
+    "name": "test",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\test.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "test"
+    ]
+  },
+  "tic": {
+    "name": "tic",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\tic.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "tic"
+    ]
+  },
+  "tig": {
+    "name": "tig",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\tig.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "tig"
+    ]
+  },
+  "timeout": {
+    "name": "timeout",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\timeout.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "timeout"
+    ]
+  },
+  "toe": {
+    "name": "toe",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\toe.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "toe"
+    ]
+  },
+  "touch": {
+    "name": "touch",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\touch.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "touch"
+    ]
+  },
+  "tput": {
+    "name": "tput",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\tput.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "tput"
+    ]
+  },
+  "tr": {
+    "name": "tr",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\tr.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "tr"
+    ]
+  },
+  "true": {
+    "name": "true",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\true.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "true"
+    ]
+  },
+  "truncate": {
+    "name": "truncate",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\truncate.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "truncate"
+    ]
+  },
+  "tset": {
+    "name": "tset",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\tset.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "tset"
+    ]
+  },
+  "tsort": {
+    "name": "tsort",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\tsort.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "tsort"
+    ]
+  },
+  "tty": {
+    "name": "tty",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\tty.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "tty"
+    ]
+  },
+  "tzset": {
+    "name": "tzset",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\tzset.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "tzset"
+    ]
+  },
+  "u2d": {
+    "name": "u2d",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\u2d.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "u2d"
+    ]
+  },
+  "umount": {
+    "name": "umount",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\umount.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "umount"
+    ]
+  },
+  "uname": {
+    "name": "uname",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\uname.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "uname"
+    ]
+  },
+  "unexpand": {
+    "name": "unexpand",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\unexpand.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "unexpand"
+    ]
+  },
+  "uniq": {
+    "name": "uniq",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\uniq.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "uniq"
+    ]
+  },
+  "unix2dos": {
+    "name": "unix2dos",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\unix2dos.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "unix2dos"
+    ]
+  },
+  "unix2mac": {
+    "name": "unix2mac",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\unix2mac.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "unix2mac"
+    ]
+  },
+  "unlink": {
+    "name": "unlink",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\unlink.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "unlink"
+    ]
+  },
+  "users": {
+    "name": "users",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\users.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "users"
+    ]
+  },
+  "vdir": {
+    "name": "vdir",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\vdir.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "vdir"
+    ]
+  },
+  "view": {
+    "name": "view",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\view.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "view"
+    ]
+  },
+  "vim": {
+    "name": "vim",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\vim.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "vim"
+    ]
+  },
+  "vimdiff": {
+    "name": "vimdiff",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\vimdiff.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "vimdiff"
+    ]
+  },
+  "watchgnupg": {
+    "name": "watchgnupg",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\watchgnupg.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "watchgnupg"
+    ]
+  },
+  "wc": {
+    "name": "wc",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\wc.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "wc"
+    ]
+  },
+  "which": {
+    "name": "which",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\which.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "which"
+    ]
+  },
+  "who": {
+    "name": "who",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\who.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "who"
+    ]
+  },
+  "whoami": {
+    "name": "whoami",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\whoami.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "whoami"
+    ]
+  },
+  "winpty-debugserver": {
+    "name": "winpty-debugserver",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\winpty-debugserver.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "wd",
+      "winpty",
+      "winpty-debugserver",
+      "winptydebugserver"
+    ]
+  },
+  "winpty": {
+    "name": "winpty",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\winpty.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "winpty"
+    ]
+  },
+  "xargs": {
+    "name": "xargs",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\xargs.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "xargs"
+    ]
+  },
+  "xxd": {
+    "name": "xxd",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\xxd.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "xxd"
+    ]
+  },
+  "yat2m": {
+    "name": "yat2m",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\yat2m.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "yat2m"
+    ]
+  },
+  "yes": {
+    "name": "yes",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\yes.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "yes"
+    ]
+  },
+  "[": {
+    "name": "[",
+    "exe": "C:\\Program Files\\Git\\usr\\bin\\[.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "["
+    ]
+  },
+  "cffi-gen-src": {
+    "name": "cffi-gen-src",
+    "exe": "C:\\Users\\mohdi\\OneDrive\\Desktop\\Friday\\.venv\\Scripts\\cffi-gen-src.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "cffi",
+      "cffi-gen-src",
+      "cffigensrc",
+      "cgs"
+    ]
+  },
+  "deep-translator": {
+    "name": "deep-translator",
+    "exe": "C:\\Users\\mohdi\\OneDrive\\Desktop\\Friday\\.venv\\Scripts\\deep-translator.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "deep",
+      "deep-translator",
+      "deeptranslator",
+      "dt"
+    ]
+  },
+  "dotenv": {
+    "name": "dotenv",
+    "exe": "C:\\Users\\mohdi\\OneDrive\\Desktop\\Friday\\.venv\\Scripts\\dotenv.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "dotenv"
+    ]
+  },
+  "dt": {
+    "name": "dt",
+    "exe": "C:\\Users\\mohdi\\OneDrive\\Desktop\\Friday\\.venv\\Scripts\\dt.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "dt"
+    ]
+  },
+  "f2py": {
+    "name": "f2py",
+    "exe": "C:\\Users\\mohdi\\OneDrive\\Desktop\\Friday\\.venv\\Scripts\\f2py.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "f2py"
+    ]
+  },
+  "hf": {
+    "name": "hf",
+    "exe": "C:\\Users\\mohdi\\OneDrive\\Desktop\\Friday\\.venv\\Scripts\\hf.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "hf"
     ]
   },
   "httpx": {
@@ -438,6 +3069,15 @@
       "httpx"
     ]
   },
+  "httpx2": {
+    "name": "httpx2",
+    "exe": "C:\\Users\\mohdi\\OneDrive\\Desktop\\Friday\\.venv\\Scripts\\httpx2.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "httpx2"
+    ]
+  },
   "idna": {
     "name": "idna",
     "exe": "C:\\Users\\mohdi\\OneDrive\\Desktop\\Friday\\.venv\\Scripts\\idna.exe",
@@ -447,6 +3087,36 @@
       "idna"
     ]
   },
+  "isympy": {
+    "name": "isympy",
+    "exe": "C:\\Users\\mohdi\\OneDrive\\Desktop\\Friday\\.venv\\Scripts\\isympy.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "isympy"
+    ]
+  },
+  "moonshine-voice": {
+    "name": "moonshine-voice",
+    "exe": "C:\\Users\\mohdi\\OneDrive\\Desktop\\Friday\\.venv\\Scripts\\moonshine-voice.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "moonshine",
+      "moonshine-voice",
+      "moonshinevoice",
+      "mv"
+    ]
+  },
+  "moonshine": {
+    "name": "moonshine",
+    "exe": "C:\\Users\\mohdi\\OneDrive\\Desktop\\Friday\\.venv\\Scripts\\moonshine.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "moonshine"
+    ]
+  },
   "normalizer": {
     "name": "normalizer",
     "exe": "C:\\Users\\mohdi\\OneDrive\\Desktop\\Friday\\.venv\\Scripts\\normalizer.exe",
@@ -454,6 +3124,30 @@
     "is_uwp": false,
     "aliases": [
       "normalizer"
+    ]
+  },
+  "numpy-config": {
+    "name": "numpy-config",
+    "exe": "C:\\Users\\mohdi\\OneDrive\\Desktop\\Friday\\.venv\\Scripts\\numpy-config.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "nc",
+      "numpy",
+      "numpy-config",
+      "numpyconfig"
+    ]
+  },
+  "onnxruntime_test": {
+    "name": "onnxruntime_test",
+    "exe": "C:\\Users\\mohdi\\OneDrive\\Desktop\\Friday\\.venv\\Scripts\\onnxruntime_test.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "onnxruntime",
+      "onnxruntime_test",
+      "onnxruntimetest",
+      "ot"
     ]
   },
   "pip": {
@@ -483,9 +3177,57 @@
       "pip3"
     ]
   },
+  "piper-tts": {
+    "name": "piper-tts",
+    "exe": "C:\\Users\\mohdi\\OneDrive\\Desktop\\Friday\\.venv\\Scripts\\piper-tts.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "piper",
+      "piper-tts",
+      "pipertts",
+      "pt"
+    ]
+  },
+  "piper": {
+    "name": "piper",
+    "exe": "C:\\Users\\mohdi\\OneDrive\\Desktop\\Friday\\.venv\\Scripts\\piper.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "piper"
+    ]
+  },
+  "py.test": {
+    "name": "py.test",
+    "exe": "C:\\Users\\mohdi\\OneDrive\\Desktop\\Friday\\.venv\\Scripts\\py.test.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "py.test"
+    ]
+  },
+  "pygmentize": {
+    "name": "pygmentize",
+    "exe": "C:\\Users\\mohdi\\OneDrive\\Desktop\\Friday\\.venv\\Scripts\\pygmentize.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "pygmentize"
+    ]
+  },
+  "pytest": {
+    "name": "pytest",
+    "exe": "C:\\Users\\mohdi\\OneDrive\\Desktop\\Friday\\.venv\\Scripts\\pytest.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "pytest"
+    ]
+  },
   "python": {
     "name": "python",
-    "exe": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.PythonManager_26.3.240.0_x64__3847v3x7pw1km\\python.exe",
+    "exe": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.PythonManager_26.5.240.0_x64__3847v3x7pw1km\\python.exe",
     "source": "registry",
     "is_uwp": false,
     "aliases": [
@@ -494,7 +3236,7 @@
   },
   "pythonw": {
     "name": "pythonw",
-    "exe": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.PythonManager_26.3.240.0_x64__3847v3x7pw1km\\pythonw.exe",
+    "exe": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.PythonManager_26.5.240.0_x64__3847v3x7pw1km\\pythonw.exe",
     "source": "registry",
     "is_uwp": false,
     "aliases": [
@@ -525,6 +3267,42 @@
       "pywin32testall"
     ]
   },
+  "torchfrtrace": {
+    "name": "torchfrtrace",
+    "exe": "C:\\Users\\mohdi\\OneDrive\\Desktop\\Friday\\.venv\\Scripts\\torchfrtrace.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "torchfrtrace"
+    ]
+  },
+  "torchrun": {
+    "name": "torchrun",
+    "exe": "C:\\Users\\mohdi\\OneDrive\\Desktop\\Friday\\.venv\\Scripts\\torchrun.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "torchrun"
+    ]
+  },
+  "tqdm": {
+    "name": "tqdm",
+    "exe": "C:\\Users\\mohdi\\OneDrive\\Desktop\\Friday\\.venv\\Scripts\\tqdm.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "tqdm"
+    ]
+  },
+  "wsdump": {
+    "name": "wsdump",
+    "exe": "C:\\Users\\mohdi\\OneDrive\\Desktop\\Friday\\.venv\\Scripts\\wsdump.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "wsdump"
+    ]
+  },
   "dotnet": {
     "name": "dotnet",
     "exe": "C:\\Program Files\\dotnet\\dotnet.exe",
@@ -546,51 +3324,6 @@
       "gitgui"
     ]
   },
-  "git-lfs": {
-    "name": "git-lfs",
-    "exe": "C:\\Program Files\\Git\\cmd\\git-lfs.exe",
-    "source": "path",
-    "is_uwp": false,
-    "aliases": [
-      "git",
-      "git-lfs",
-      "gitlfs",
-      "gl"
-    ]
-  },
-  "git-receive-pack": {
-    "name": "git-receive-pack",
-    "exe": "C:\\Program Files\\Git\\cmd\\git-receive-pack.exe",
-    "source": "path",
-    "is_uwp": false,
-    "aliases": [
-      "git",
-      "git-receive-pack",
-      "gitreceivepack",
-      "grp"
-    ]
-  },
-  "git-upload-pack": {
-    "name": "git-upload-pack",
-    "exe": "C:\\Program Files\\Git\\cmd\\git-upload-pack.exe",
-    "source": "path",
-    "is_uwp": false,
-    "aliases": [
-      "git",
-      "git-upload-pack",
-      "gituploadpack",
-      "gup"
-    ]
-  },
-  "git": {
-    "name": "Git",
-    "exe": "C:\\Program Files\\Git\\git-bash.exe",
-    "source": "program_files",
-    "is_uwp": false,
-    "aliases": [
-      "git"
-    ]
-  },
   "gitk": {
     "name": "gitk",
     "exe": "C:\\Program Files\\Git\\cmd\\gitk.exe",
@@ -600,58 +3333,97 @@
       "gitk"
     ]
   },
-  "scalar": {
-    "name": "scalar",
-    "exe": "C:\\Program Files\\Git\\cmd\\scalar.exe",
+  "createdump": {
+    "name": "createdump",
+    "exe": "C:\\Program Files (x86)\\Windows Kits\\10\\Windows Performance Toolkit\\createdump.exe",
     "source": "path",
     "is_uwp": false,
     "aliases": [
-      "scalar"
+      "createdump"
     ]
   },
-  "tig": {
-    "name": "tig",
-    "exe": "C:\\Program Files\\Git\\cmd\\tig.exe",
+  "symcachegen": {
+    "name": "symcachegen",
+    "exe": "C:\\Program Files (x86)\\Windows Kits\\10\\Windows Performance Toolkit\\symcachegen.exe",
     "source": "path",
     "is_uwp": false,
     "aliases": [
-      "tig"
+      "symcachegen"
     ]
   },
-  "python3.14": {
-    "name": "python3.14",
-    "exe": "C:\\Users\\mohdi\\.local\\bin\\python3.14.exe",
+  "wpa": {
+    "name": "wpa",
+    "exe": "C:\\Program Files (x86)\\Windows Kits\\10\\Windows Performance Toolkit\\wpa.exe",
     "source": "path",
     "is_uwp": false,
     "aliases": [
-      "python3.14"
+      "wpa"
     ]
   },
-  "uv": {
-    "name": "uv",
-    "exe": "C:\\Users\\mohdi\\.local\\bin\\uv.exe",
+  "wpaexporter": {
+    "name": "wpaexporter",
+    "exe": "C:\\Program Files (x86)\\Windows Kits\\10\\Windows Performance Toolkit\\wpaexporter.exe",
     "source": "path",
     "is_uwp": false,
     "aliases": [
-      "uv"
+      "wpaexporter"
     ]
   },
-  "uvw": {
-    "name": "uvw",
-    "exe": "C:\\Users\\mohdi\\.local\\bin\\uvw.exe",
+  "wpr": {
+    "name": "wpr",
+    "exe": "C:\\Program Files (x86)\\Windows Kits\\10\\Windows Performance Toolkit\\wpr.exe",
     "source": "path",
     "is_uwp": false,
     "aliases": [
-      "uvw"
+      "wpr"
     ]
   },
-  "uvx": {
-    "name": "uvx",
-    "exe": "C:\\Users\\mohdi\\.local\\bin\\uvx.exe",
+  "wprui": {
+    "name": "WPRUI",
+    "exe": "C:\\Program Files (x86)\\Windows Kits\\10\\Windows Performance Toolkit\\WPRUI.exe",
     "source": "path",
     "is_uwp": false,
     "aliases": [
-      "uvx"
+      "wprui"
+    ]
+  },
+  "xbootmgr": {
+    "name": "xbootmgr",
+    "exe": "C:\\Program Files (x86)\\Windows Kits\\10\\Windows Performance Toolkit\\xbootmgr.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "xbootmgr"
+    ]
+  },
+  "xbootmgrsleep": {
+    "name": "xbootmgrsleep",
+    "exe": "C:\\Program Files (x86)\\Windows Kits\\10\\Windows Performance Toolkit\\xbootmgrsleep.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "xbootmgrsleep"
+    ]
+  },
+  "xperf": {
+    "name": "xperf",
+    "exe": "C:\\Program Files (x86)\\Windows Kits\\10\\Windows Performance Toolkit\\xperf.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "xperf"
+    ]
+  },
+  "claude-desktop-msstore": {
+    "name": "claude-desktop-msstore",
+    "exe": "C:\\Users\\mohdi\\AppData\\Local\\Microsoft\\WindowsApps\\claude-desktop-msstore.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "cdm",
+      "claude",
+      "claude-desktop-msstore",
+      "claudedesktopmsstore"
     ]
   },
   "gamebarelevatedft_alias": {
@@ -668,7 +3440,7 @@
   },
   "gethelp": {
     "name": "GetHelp",
-    "exe": "C:\\Program Files\\WindowsApps\\Microsoft.GetHelp_10.2409.41742.0_x64__8wekyb3d8bbwe\\GetHelp.exe",
+    "exe": "C:\\Program Files\\WindowsApps\\Microsoft.GetHelp_10.2409.42652.0_x64__8wekyb3d8bbwe\\GetHelp.exe",
     "source": "registry",
     "is_uwp": false,
     "aliases": [
@@ -704,7 +3476,7 @@
   },
   "ms-teams": {
     "name": "ms-teams",
-    "exe": "C:\\Program Files\\WindowsApps\\MSTeams_26015.1706.4351.4392_x64__8wekyb3d8bbwe\\ms-teams.exe",
+    "exe": "C:\\Program Files\\WindowsApps\\msteams_26015.1706.4351.4392_x64__8wekyb3d8bbwe\\ms-teams.exe",
     "source": "registry",
     "is_uwp": false,
     "aliases": [
@@ -740,7 +3512,7 @@
   },
   "mspaint": {
     "name": "mspaint",
-    "exe": "C:\\Program Files\\WindowsApps\\Microsoft.Paint_11.2603.251.0_x64__8wekyb3d8bbwe\\PaintApp\\mspaint.exe",
+    "exe": "C:\\Program Files\\WindowsApps\\Microsoft.Paint_11.2609.441.0_x64__8wekyb3d8bbwe\\PaintApp\\mspaint.exe",
     "source": "registry",
     "is_uwp": false,
     "aliases": [
@@ -749,25 +3521,25 @@
   },
   "nitrosense": {
     "name": "NitroSense",
-    "exe": "C:\\Program Files\\WindowsApps\\ULICTekInc.NitroSenseforNotebook_5.1.380.0_x64__nt9dgb7efx6bt\\app\\NitroSense.exe",
-    "source": "registry",
-    "is_uwp": false,
+    "exe": "shell:AppsFolder\\ULICTekInc.NitroSenseforNotebook_nt9dgb7efx6bt!NitroSense",
+    "source": "uwp",
+    "is_uwp": true,
     "aliases": [
       "nitrosense"
     ]
   },
   "notepad": {
-    "name": "notepad",
-    "exe": "C:\\Program Files\\WindowsApps\\Microsoft.WindowsNotepad_11.2605.29.0_x64__8wekyb3d8bbwe\\Notepad\\Notepad.exe",
-    "source": "registry",
-    "is_uwp": false,
+    "name": "Notepad",
+    "exe": "shell:AppsFolder\\Microsoft.WindowsNotepad_8wekyb3d8bbwe!App",
+    "source": "uwp",
+    "is_uwp": true,
     "aliases": [
       "notepad"
     ]
   },
   "olk": {
     "name": "olk",
-    "exe": "C:\\Program Files\\WindowsApps\\Microsoft.OutlookForWindows_1.2026.420.300_x64__8wekyb3d8bbwe\\olk.exe",
+    "exe": "C:\\Program Files\\WindowsApps\\microsoft.outlookforwindows_1.2026.818.100_x64__8wekyb3d8bbwe\\olk.exe",
     "source": "registry",
     "is_uwp": false,
     "aliases": [
@@ -785,7 +3557,7 @@
   },
   "py": {
     "name": "py",
-    "exe": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.PythonManager_26.3.240.0_x64__3847v3x7pw1km\\py.exe",
+    "exe": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.PythonManager_26.5.240.0_x64__3847v3x7pw1km\\py.exe",
     "source": "registry",
     "is_uwp": false,
     "aliases": [
@@ -794,7 +3566,7 @@
   },
   "pymanager": {
     "name": "pymanager",
-    "exe": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.PythonManager_26.3.240.0_x64__3847v3x7pw1km\\pymanager.exe",
+    "exe": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.PythonManager_26.5.240.0_x64__3847v3x7pw1km\\pymanager.exe",
     "source": "registry",
     "is_uwp": false,
     "aliases": [
@@ -803,7 +3575,7 @@
   },
   "python3": {
     "name": "python3",
-    "exe": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.PythonManager_26.3.240.0_x64__3847v3x7pw1km\\python3.exe",
+    "exe": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.PythonManager_26.5.240.0_x64__3847v3x7pw1km\\python3.exe",
     "source": "registry",
     "is_uwp": false,
     "aliases": [
@@ -812,7 +3584,7 @@
   },
   "pyw": {
     "name": "pyw",
-    "exe": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.PythonManager_26.3.240.0_x64__3847v3x7pw1km\\pyw.exe",
+    "exe": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.PythonManager_26.5.240.0_x64__3847v3x7pw1km\\pyw.exe",
     "source": "registry",
     "is_uwp": false,
     "aliases": [
@@ -821,7 +3593,7 @@
   },
   "pywmanager": {
     "name": "pywmanager",
-    "exe": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.PythonManager_26.3.240.0_x64__3847v3x7pw1km\\pywmanager.exe",
+    "exe": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.PythonManager_26.5.240.0_x64__3847v3x7pw1km\\pywmanager.exe",
     "source": "registry",
     "is_uwp": false,
     "aliases": [
@@ -830,16 +3602,25 @@
   },
   "quickpanel": {
     "name": "QuickPanel",
-    "exe": "C:\\Program Files\\WindowsApps\\ULICTekInc.AcerQuickPanel_3.0.13.0_x64__nt9dgb7efx6bt\\app\\QuickPanel.exe",
+    "exe": "C:\\Program Files\\WindowsApps\\ulictekinc.acerquickpanel_3.0.13.0_x64__nt9dgb7efx6bt\\app\\QuickPanel.exe",
     "source": "registry",
     "is_uwp": false,
     "aliases": [
       "quickpanel"
     ]
   },
+  "shellmcpservers.packaging": {
+    "name": "ShellMcpServers.Packaging",
+    "exe": "C:\\Users\\mohdi\\AppData\\Local\\Microsoft\\WindowsApps\\ShellMcpServers.Packaging.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "shellmcpservers.packaging"
+    ]
+  },
   "snippingtool": {
     "name": "SnippingTool",
-    "exe": "C:\\Program Files\\WindowsApps\\Microsoft.ScreenSketch_11.2602.49.0_x64__8wekyb3d8bbwe\\SnippingTool\\SnippingTool.exe",
+    "exe": "C:\\Program Files\\WindowsApps\\Microsoft.ScreenSketch_11.2610.23.0_x64__8wekyb3d8bbwe\\SnippingTool\\SnippingTool.exe",
     "source": "registry",
     "is_uwp": false,
     "aliases": [
@@ -857,7 +3638,7 @@
   },
   "spotify_cli": {
     "name": "spotify_cli",
-    "exe": "C:\\Program Files\\WindowsApps\\SpotifyAB.SpotifyMusic_1.293.667.0_x64__zpdnekdrzrea0\\spotify_cli.exe",
+    "exe": "C:\\Program Files\\WindowsApps\\SpotifyAB.SpotifyMusic_1.313.2972.0_x64__zpdnekdrzrea0\\spotify_cli.exe",
     "source": "registry",
     "is_uwp": false,
     "aliases": [
@@ -869,20 +3650,20 @@
   },
   "store": {
     "name": "store",
-    "exe": "C:\\Program Files\\WindowsApps\\Microsoft.WindowsStore_22605.1401.13.0_x64__8wekyb3d8bbwe\\store.exe",
+    "exe": "C:\\Program Files\\WindowsApps\\Microsoft.WindowsStore_22611.1401.8.0_x64__8wekyb3d8bbwe\\store.exe",
     "source": "registry",
     "is_uwp": false,
     "aliases": [
       "store"
     ]
   },
-  "visualassist": {
-    "name": "VisualAssist",
-    "exe": "C:\\Users\\mohdi\\AppData\\Local\\Microsoft\\WindowsApps\\VisualAssist.exe",
+  "ttb": {
+    "name": "ttb",
+    "exe": "C:\\Users\\mohdi\\AppData\\Local\\Microsoft\\WindowsApps\\ttb.exe",
     "source": "path",
     "is_uwp": false,
     "aliases": [
-      "visualassist"
+      "ttb"
     ]
   },
   "windowspackagemanagermcpserver": {
@@ -896,7 +3677,7 @@
   },
   "windowspackagemanagerserver": {
     "name": "WindowsPackageManagerServer",
-    "exe": "C:\\Program Files\\WindowsApps\\Microsoft.DesktopAppInstaller_1.29.280.0_x64__8wekyb3d8bbwe\\WindowsPackageManagerServer.exe",
+    "exe": "C:\\Program Files\\WindowsApps\\Microsoft.DesktopAppInstaller_1.30.320.0_x64__8wekyb3d8bbwe\\WindowsPackageManagerServer.exe",
     "source": "registry",
     "is_uwp": false,
     "aliases": [
@@ -905,7 +3686,7 @@
   },
   "winget": {
     "name": "winget",
-    "exe": "C:\\Program Files\\WindowsApps\\Microsoft.DesktopAppInstaller_1.29.280.0_x64__8wekyb3d8bbwe\\winget.exe",
+    "exe": "C:\\Program Files\\WindowsApps\\Microsoft.DesktopAppInstaller_1.30.320.0_x64__8wekyb3d8bbwe\\winget.exe",
     "source": "registry",
     "is_uwp": false,
     "aliases": [
@@ -914,7 +3695,7 @@
   },
   "wt": {
     "name": "wt",
-    "exe": "C:\\Program Files\\WindowsApps\\Microsoft.WindowsTerminal_1.24.11321.0_x64__8wekyb3d8bbwe\\wt.exe",
+    "exe": "C:\\Program Files\\WindowsApps\\Microsoft.WindowsTerminal_1.25.3131.0_x64__8wekyb3d8bbwe\\wt.exe",
     "source": "registry",
     "is_uwp": false,
     "aliases": [
@@ -923,7 +3704,7 @@
   },
   "xboxpcappadminserver": {
     "name": "XboxPcAppAdminServer",
-    "exe": "C:\\Program Files\\WindowsApps\\Microsoft.GamingApp_2606.1001.29.0_x64__8wekyb3d8bbwe\\XboxPcAppAdminServer.exe",
+    "exe": "C:\\Program Files\\WindowsApps\\Microsoft.GamingApp_2701.1001.36.0_x64__8wekyb3d8bbwe\\XboxPcAppAdminServer.exe",
     "source": "registry",
     "is_uwp": false,
     "aliases": [
@@ -932,7 +3713,7 @@
   },
   "xboxpcappce": {
     "name": "XboxPcAppCE",
-    "exe": "C:\\Program Files\\WindowsApps\\Microsoft.GamingApp_2606.1001.29.0_x64__8wekyb3d8bbwe\\XboxPcAppCE.exe",
+    "exe": "C:\\Program Files\\WindowsApps\\Microsoft.GamingApp_2701.1001.36.0_x64__8wekyb3d8bbwe\\XboxPcAppCE.exe",
     "source": "registry",
     "is_uwp": false,
     "aliases": [
@@ -949,6 +3730,36 @@
       "code-tunnel",
       "codetunnel",
       "ct"
+    ]
+  },
+  "copilot-taskbar-activator": {
+    "name": "copilot-taskbar-activator",
+    "exe": "C:\\Users\\mohdi\\AppData\\Local\\GitHubCopilotCLI\\copilot-taskbar-activator.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "copilot",
+      "copilot-taskbar-activator",
+      "copilottaskbaractivator",
+      "cta"
+    ]
+  },
+  "copilot": {
+    "name": "copilot",
+    "exe": "C:\\Users\\mohdi\\AppData\\Local\\GitHubCopilotCLI\\copilot.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "copilot"
+    ]
+  },
+  "claude": {
+    "name": "Claude",
+    "exe": "shell:AppsFolder\\AnthropicPBC.Claude_fnn82j28hfe8t!Claude",
+    "source": "uwp",
+    "is_uwp": true,
+    "aliases": [
+      "claude"
     ]
   },
   "python3-64": {
@@ -973,6 +3784,15 @@
       "python3.14",
       "python3.14-64",
       "python3.1464"
+    ]
+  },
+  "python3.14": {
+    "name": "python3.14",
+    "exe": "C:\\Users\\mohdi\\AppData\\Local\\Python\\bin\\python3.14.exe",
+    "source": "path",
+    "is_uwp": false,
+    "aliases": [
+      "python3.14"
     ]
   },
   "pythonw3-64": {
@@ -1135,15 +3955,6 @@
       "msoxmled"
     ]
   },
-  "mspub": {
-    "name": "MSPUB",
-    "exe": "C:\\Program Files\\Microsoft Office\\Root\\Office16\\MSPUB.EXE",
-    "source": "registry",
-    "is_uwp": false,
-    "aliases": [
-      "mspub"
-    ]
-  },
   "powerpnt": {
     "name": "powerpnt",
     "exe": "C:\\Program Files\\Microsoft Office\\Root\\Office16\\POWERPNT.EXE",
@@ -1246,39 +4057,18 @@
       "commonfiles"
     ]
   },
-  "epic games": {
-    "name": "Epic Games",
-    "exe": "C:\\Program Files\\Epic Games\\DirectXRedist\\DXSETUP.exe",
-    "source": "program_files",
-    "is_uwp": false,
-    "aliases": [
-      "eg",
-      "epic",
-      "epic games",
-      "epicgames"
-    ]
-  },
   "google": {
     "name": "Google",
-    "exe": "C:\\Program Files\\Google\\Play Games\\Applicator.26.6.693.1.exe",
+    "exe": "C:\\Program Files\\Google\\Play Games\\Bootstrapper.exe",
     "source": "program_files",
     "is_uwp": false,
     "aliases": [
       "google"
     ]
   },
-  "hwinfo64": {
-    "name": "HWiNFO64",
-    "exe": "C:\\Program Files\\HWiNFO64\\HWiNFO64.EXE",
-    "source": "program_files",
-    "is_uwp": false,
-    "aliases": [
-      "hwinfo64"
-    ]
-  },
   "intel": {
     "name": "Intel",
-    "exe": "C:\\Program Files\\Intel\\Intel Graphics Software\\IntelGraphicsSoftware.exe",
+    "exe": "C:\\Program Files\\Intel\\CollectorService\\collector_service.exe",
     "source": "program_files",
     "is_uwp": false,
     "aliases": [
@@ -1299,7 +4089,7 @@
   },
   "killer networking": {
     "name": "Killer Networking",
-    "exe": "C:\\Program Files\\Killer Networking\\Killer Control Center\\CustomizeInstallFirstRun.exe",
+    "exe": "C:\\Program Files\\Killer Networking\\Killer Control Center\\EnableStartService.exe",
     "source": "program_files",
     "is_uwp": false,
     "aliases": [
@@ -1343,6 +4133,18 @@
       "planet9 proclip",
       "planet9proclip",
       "pp"
+    ]
+  },
+  "riot vanguard": {
+    "name": "Riot Vanguard",
+    "exe": "C:\\Program Files\\Riot Vanguard\\log-uploader.exe",
+    "source": "program_files",
+    "is_uwp": false,
+    "aliases": [
+      "riot",
+      "riot vanguard",
+      "riotvanguard",
+      "rv"
     ]
   },
   "windows defender": {
@@ -1393,18 +4195,6 @@
       "wpv"
     ]
   },
-  "dodi-repacks": {
-    "name": "DODI-Repacks",
-    "exe": "C:\\Program Files (x86)\\DODI-Repacks\\God of War\\GoW.exe",
-    "source": "program_files",
-    "is_uwp": false,
-    "aliases": [
-      "dodi",
-      "dodi-repacks",
-      "dodirepacks",
-      "dr"
-    ]
-  },
   "microsoft": {
     "name": "Microsoft",
     "exe": "C:\\Program Files (x86)\\Microsoft\\EdgeUpdate\\CopilotUpdate.exe",
@@ -1412,6 +4202,18 @@
     "is_uwp": false,
     "aliases": [
       "microsoft"
+    ]
+  },
+  "microsoft visual studio": {
+    "name": "Microsoft Visual Studio",
+    "exe": "C:\\Program Files (x86)\\Microsoft Visual Studio\\Installer\\feedback.exe",
+    "source": "program_files",
+    "is_uwp": false,
+    "aliases": [
+      "microsoft",
+      "microsoft visual studio",
+      "microsoftvisualstudio",
+      "mvs"
     ]
   },
   "acer documents": {
@@ -1561,18 +4363,6 @@
       "computermanagement"
     ]
   },
-  "console rar manual": {
-    "name": "Console RAR manual",
-    "exe": "shell:AppsFolder\\{6D809377-6AF0-444B-8957-A3773F02200E}\\WinRAR\\Rar.txt",
-    "source": "uwp",
-    "is_uwp": true,
-    "aliases": [
-      "console",
-      "console rar manual",
-      "consolerarmanual",
-      "crm"
-    ]
-  },
   "control panel": {
     "name": "Control Panel",
     "exe": "shell:AppsFolder\\Microsoft.Windows.ControlPanel",
@@ -1585,13 +4375,16 @@
       "cp"
     ]
   },
-  "copilot": {
-    "name": "Copilot",
-    "exe": "shell:AppsFolder\\Microsoft.Copilot_8wekyb3d8bbwe!App",
+  "debuggable package manager": {
+    "name": "Debuggable Package Manager",
+    "exe": "shell:AppsFolder\\Microsoft.AutoGenerated.{96690F80-0B7F-841E-E0DB-CC38AC5C839F}",
     "source": "uwp",
     "is_uwp": true,
     "aliases": [
-      "copilot"
+      "debuggable",
+      "debuggable package manager",
+      "debuggablepackagemanager",
+      "dpm"
     ]
   },
   "defragment and optimize drives": {
@@ -1618,6 +4411,30 @@
       "dh"
     ]
   },
+  "developer command prompt for vs": {
+    "name": "Developer Command Prompt for VS",
+    "exe": "shell:AppsFolder\\Microsoft.AutoGenerated.{DD0C8265-3625-801F-0053-2D8DB20761F4}",
+    "source": "uwp",
+    "is_uwp": true,
+    "aliases": [
+      "dcpv",
+      "developer",
+      "developer command prompt for vs",
+      "developercommandpromptvs"
+    ]
+  },
+  "developer powershell for vs": {
+    "name": "Developer PowerShell for VS",
+    "exe": "shell:AppsFolder\\Microsoft.AutoGenerated.{3F5A88BA-804D-24A5-96DE-C574DEFA1AF6}",
+    "source": "uwp",
+    "is_uwp": true,
+    "aliases": [
+      "developer",
+      "developer powershell for vs",
+      "developerpowershellvs",
+      "dpv"
+    ]
+  },
   "disk cleanup": {
     "name": "Disk Cleanup",
     "exe": "shell:AppsFolder\\{1AC14E77-02E7-4E5D-B744-2EB1AE5198B7}\\cleanmgr.exe",
@@ -1628,6 +4445,30 @@
       "disk",
       "disk cleanup",
       "diskcleanup"
+    ]
+  },
+  "documentation for desktop apps": {
+    "name": "Documentation for Desktop Apps",
+    "exe": "shell:AppsFolder\\{7C5A40EF-A0FB-4BFC-874A-C0F2E0B9FA8E}\\Windows Kits\\10\\Shortcuts\\DesktopAppsDocumentation.url",
+    "source": "uwp",
+    "is_uwp": true,
+    "aliases": [
+      "dda",
+      "documentation",
+      "documentation for desktop apps",
+      "documentationdesktopapps"
+    ]
+  },
+  "documentation for uwp apps": {
+    "name": "Documentation for UWP Apps",
+    "exe": "shell:AppsFolder\\{7C5A40EF-A0FB-4BFC-874A-C0F2E0B9FA8E}\\Windows Kits\\10\\Shortcuts\\UWPAppsDocumentation.url",
+    "source": "uwp",
+    "is_uwp": true,
+    "aliases": [
+      "documentation",
+      "documentation for uwp apps",
+      "documentationuwpapps",
+      "dua"
     ]
   },
   "dts sound unbound": {
@@ -1652,15 +4493,6 @@
       "dts:x ultra",
       "dts:xultra",
       "du"
-    ]
-  },
-  "elvenar": {
-    "name": "Elvenar",
-    "exe": "shell:AppsFolder\\https://amunds-pub.s3.amazonaws.com/redirect/23/innogames-elvenar.html?utm_source=win32&utm_medium=startmenu",
-    "source": "uwp",
-    "is_uwp": true,
-    "aliases": [
-      "elvenar"
     ]
   },
   "event viewer": {
@@ -1706,18 +4538,6 @@
       "file",
       "file explorer",
       "fileexplorer"
-    ]
-  },
-  "forge of empires": {
-    "name": "Forge of Empires",
-    "exe": "shell:AppsFolder\\https://s3.amazonaws.com/amundsen/redirect/21q2/forge-of-empires.html?utm_source=win32&utm_medium=startmenu",
-    "source": "uwp",
-    "is_uwp": true,
-    "aliases": [
-      "foe",
-      "forge",
-      "forge of empires",
-      "forgeofempires"
     ]
   },
   "game bar": {
@@ -1780,33 +4600,9 @@
       "grn"
     ]
   },
-  "hwinfo manual": {
-    "name": "HWiNFO Manual",
-    "exe": "shell:AppsFolder\\{6D809377-6AF0-444B-8957-A3773F02200E}\\HWiNFO64\\HWiNFO Manual.pdf",
-    "source": "uwp",
-    "is_uwp": true,
-    "aliases": [
-      "hm",
-      "hwinfo",
-      "hwinfo manual",
-      "hwinfomanual"
-    ]
-  },
-  "hwinfor 64": {
-    "name": "HWiNFOr 64",
-    "exe": "shell:AppsFolder\\{6D809377-6AF0-444B-8957-A3773F02200E}\\HWiNFO64\\HWiNFO64.EXE",
-    "source": "uwp",
-    "is_uwp": true,
-    "aliases": [
-      "h6",
-      "hwinfor",
-      "hwinfor 64",
-      "hwinfor64"
-    ]
-  },
   "intelr graphics software": {
     "name": "Intelr Graphics Software",
-    "exe": "shell:AppsFolder\\AppUp.IntelArcSoftware_8j3eq9eme6ctt!INTELGRAPHICSSOFTWARE",
+    "exe": "shell:AppsFolder\\{6D809377-6AF0-444B-8957-A3773F02200E}\\Intel\\Intel Graphics Software\\IntelGraphicsSoftware.exe",
     "source": "uwp",
     "is_uwp": true,
     "aliases": [
@@ -1885,18 +4681,6 @@
       "mp"
     ]
   },
-  "microsoft 365 copilot": {
-    "name": "Microsoft 365 Copilot",
-    "exe": "shell:AppsFolder\\Microsoft.MicrosoftOfficeHub_8wekyb3d8bbwe!Microsoft.MicrosoftOfficeHub",
-    "source": "uwp",
-    "is_uwp": true,
-    "aliases": [
-      "m3c",
-      "microsoft",
-      "microsoft 365 copilot",
-      "microsoft365copilot"
-    ]
-  },
   "microsoft clipchamp": {
     "name": "Microsoft Clipchamp",
     "exe": "shell:AppsFolder\\Clipchamp.Clipchamp_yxz26nhyzhsrt!App",
@@ -1907,6 +4691,18 @@
       "microsoft",
       "microsoft clipchamp",
       "microsoftclipchamp"
+    ]
+  },
+  "microsoft defender": {
+    "name": "Microsoft Defender",
+    "exe": "shell:AppsFolder\\Microsoft.6365217CE6EB4_8wekyb3d8bbwe!App",
+    "source": "uwp",
+    "is_uwp": true,
+    "aliases": [
+      "md",
+      "microsoft",
+      "microsoft defender",
+      "microsoftdefender"
     ]
   },
   "microsoft store": {
@@ -1954,6 +4750,15 @@
       "narrator"
     ]
   },
+  "netflix": {
+    "name": "Netflix",
+    "exe": "shell:AppsFolder\\4DF9E0F8.Netflix_mcm4njqhnhss8!Netflix.App",
+    "source": "uwp",
+    "is_uwp": true,
+    "aliases": [
+      "netflix"
+    ]
+  },
   "news": {
     "name": "News",
     "exe": "shell:AppsFolder\\Microsoft.BingNews_8wekyb3d8bbwe!AppexNews",
@@ -1961,18 +4766,6 @@
     "is_uwp": true,
     "aliases": [
       "news"
-    ]
-  },
-  "nvidia control panel": {
-    "name": "NVIDIA Control Panel",
-    "exe": "shell:AppsFolder\\NVIDIACorp.NVIDIAControlPanel_56jybvy8sckqj!NVIDIACorp.NVIDIAControlPanel",
-    "source": "uwp",
-    "is_uwp": true,
-    "aliases": [
-      "ncp",
-      "nvidia",
-      "nvidia control panel",
-      "nvidiacontrolpanel"
     ]
   },
   "odbc data sources": {
@@ -2043,11 +4836,20 @@
   },
   "photos": {
     "name": "Photos",
-    "exe": "shell:AppsFolder\\Microsoft.Windows.Photos_8wekyb3d8bbwe!App",
+    "exe": "shell:AppsFolder\\Microsoft.OneDrive.Photos_8wekyb3d8bbwe!OneDrive.App",
     "source": "uwp",
     "is_uwp": true,
     "aliases": [
       "photos"
+    ]
+  },
+  "pinterest": {
+    "name": "Pinterest",
+    "exe": "shell:AppsFolder\\1424566A.147190DF3DE79_5byw4zywtsh80!App",
+    "source": "uwp",
+    "is_uwp": true,
+    "aliases": [
+      "pinterest"
     ]
   },
   "power automate": {
@@ -2060,6 +4862,18 @@
       "power",
       "power automate",
       "powerautomate"
+    ]
+  },
+  "power automate troubleshooter": {
+    "name": "Power Automate Troubleshooter",
+    "exe": "shell:AppsFolder\\Microsoft.PowerAutomateDesktop_8wekyb3d8bbwe!PAD.Troubleshooter",
+    "source": "uwp",
+    "is_uwp": true,
+    "aliases": [
+      "pat",
+      "power",
+      "power automate troubleshooter",
+      "powerautomatetroubleshooter"
     ]
   },
   "python 3.14 manuals": {
@@ -2177,6 +4991,30 @@
     "is_uwp": true,
     "aliases": [
       "run"
+    ]
+  },
+  "sample desktop apps": {
+    "name": "Sample Desktop Apps",
+    "exe": "shell:AppsFolder\\{7C5A40EF-A0FB-4BFC-874A-C0F2E0B9FA8E}\\Windows Kits\\10\\Shortcuts\\DesktopAppsSamples.url",
+    "source": "uwp",
+    "is_uwp": true,
+    "aliases": [
+      "sample",
+      "sample desktop apps",
+      "sampledesktopapps",
+      "sda"
+    ]
+  },
+  "sample uwp apps": {
+    "name": "Sample UWP Apps",
+    "exe": "shell:AppsFolder\\{7C5A40EF-A0FB-4BFC-874A-C0F2E0B9FA8E}\\Windows Kits\\10\\Shortcuts\\UWPAppsSamples.url",
+    "source": "uwp",
+    "is_uwp": true,
+    "aliases": [
+      "sample",
+      "sample uwp apps",
+      "sampleuwpapps",
+      "sua"
     ]
   },
   "services": {
@@ -2326,6 +5164,39 @@
       "terminal"
     ]
   },
+  "tools for desktop apps": {
+    "name": "Tools for Desktop Apps",
+    "exe": "shell:AppsFolder\\{7C5A40EF-A0FB-4BFC-874A-C0F2E0B9FA8E}\\Windows Kits\\10\\Shortcuts\\DesktopAppsToolsDocumentation.url",
+    "source": "uwp",
+    "is_uwp": true,
+    "aliases": [
+      "tda",
+      "tools",
+      "tools for desktop apps",
+      "toolsdesktopapps"
+    ]
+  },
+  "tools for uwp apps": {
+    "name": "Tools for UWP Apps",
+    "exe": "shell:AppsFolder\\{7C5A40EF-A0FB-4BFC-874A-C0F2E0B9FA8E}\\Windows Kits\\10\\Shortcuts\\UWPAppsToolsDocumentation.url",
+    "source": "uwp",
+    "is_uwp": true,
+    "aliases": [
+      "tools",
+      "tools for uwp apps",
+      "toolsuwpapps",
+      "tua"
+    ]
+  },
+  "translucenttb": {
+    "name": "TranslucentTB",
+    "exe": "shell:AppsFolder\\28017CharlesMilette.TranslucentTB_v826wp6bftszj!TranslucentTB",
+    "source": "uwp",
+    "is_uwp": true,
+    "aliases": [
+      "translucenttb"
+    ]
+  },
   "user experience improvement program": {
     "name": "User Experience Improvement Program",
     "exe": "shell:AppsFolder\\AcerIncorporated.UserExperienceImprovementProgramV_48frkmn4z8aw4!App",
@@ -2359,17 +5230,6 @@
       "weather"
     ]
   },
-  "what is new in the latest version": {
-    "name": "What is new in the latest version",
-    "exe": "shell:AppsFolder\\{6D809377-6AF0-444B-8957-A3773F02200E}\\WinRAR\\WhatsNew.txt",
-    "source": "uwp",
-    "is_uwp": true,
-    "aliases": [
-      "what",
-      "what is new in the latest version",
-      "whatisnewinlatestversion"
-    ]
-  },
   "windows backup": {
     "name": "Windows Backup",
     "exe": "shell:AppsFolder\\MicrosoftWindows.Client.CBS_cw5n1h2txyewy!WindowsBackup",
@@ -2393,30 +5253,28 @@
       "windowsdefenderfirewallwithadvancedsecurity"
     ]
   },
-  "windows powershell": {
-    "name": "Windows PowerShell",
+  "windows powershell 5.1": {
+    "name": "Windows PowerShell 5.1",
     "exe": "shell:AppsFolder\\{1AC14E77-02E7-4E5D-B744-2EB1AE5198B7}\\WindowsPowerShell\\v1.0\\powershell.exe",
     "source": "uwp",
     "is_uwp": true,
     "aliases": [
-      "powershell",
-      "ps",
       "windows",
-      "windows powershell",
-      "windowspowershell",
-      "wp"
+      "windows powershell 5.1",
+      "windowspowershell5.1",
+      "wp5"
     ]
   },
-  "windows powershell ise": {
-    "name": "Windows PowerShell ISE",
+  "windows powershell ise 5.1": {
+    "name": "Windows PowerShell ISE 5.1",
     "exe": "shell:AppsFolder\\{1AC14E77-02E7-4E5D-B744-2EB1AE5198B7}\\WindowsPowerShell\\v1.0\\PowerShell_ISE.exe",
     "source": "uwp",
     "is_uwp": true,
     "aliases": [
       "windows",
-      "windows powershell ise",
-      "windowspowershellise",
-      "wpi"
+      "windows powershell ise 5.1",
+      "windowspowershellise5.1",
+      "wpi5"
     ]
   },
   "windows security": {
@@ -2431,6 +5289,18 @@
       "ws"
     ]
   },
+  "windows software development kit": {
+    "name": "Windows Software Development Kit",
+    "exe": "shell:AppsFolder\\Microsoft.AutoGenerated.{3B6E7DF3-19A3-70DB-96F6-86E65A17E61C}",
+    "source": "uwp",
+    "is_uwp": true,
+    "aliases": [
+      "windows",
+      "windows software development kit",
+      "windowssoftwaredevelopmentkit",
+      "wsdk"
+    ]
+  },
   "windows tools": {
     "name": "Windows Tools",
     "exe": "shell:AppsFolder\\Microsoft.Windows.AdministrativeTools",
@@ -2443,20 +5313,52 @@
       "wt"
     ]
   },
-  "winrar help": {
-    "name": "WinRAR help",
-    "exe": "shell:AppsFolder\\{6D809377-6AF0-444B-8957-A3773F02200E}\\WinRAR\\WinRAR.chm",
+  "x64 native tools command prompt for vs": {
+    "name": "x64 Native Tools Command Prompt for VS",
+    "exe": "shell:AppsFolder\\Microsoft.AutoGenerated.{746E06C6-1C50-2DA0-6A82-A6B5C664B061}",
     "source": "uwp",
     "is_uwp": true,
     "aliases": [
-      "wh",
-      "winrar",
-      "winrar help",
-      "winrarhelp"
+      "x64",
+      "x64 native tools command prompt for vs",
+      "x64nativetoolscommandpromptvs"
+    ]
+  },
+  "x64_x86 cross tools command prompt for vs": {
+    "name": "x64_x86 Cross Tools Command Prompt for VS",
+    "exe": "shell:AppsFolder\\Microsoft.AutoGenerated.{6EBB5143-8306-729E-FA82-C5289A549FC1}",
+    "source": "uwp",
+    "is_uwp": true,
+    "aliases": [
+      "x64",
+      "x64_x86 cross tools command prompt for vs",
+      "x64x86crosstoolscommandpromptvs"
+    ]
+  },
+  "x86 native tools command prompt for vs": {
+    "name": "x86 Native Tools Command Prompt for VS",
+    "exe": "shell:AppsFolder\\Microsoft.AutoGenerated.{90BEBC66-4F9C-3137-BD40-3DBC18AA43CE}",
+    "source": "uwp",
+    "is_uwp": true,
+    "aliases": [
+      "x86",
+      "x86 native tools command prompt for vs",
+      "x86nativetoolscommandpromptvs"
+    ]
+  },
+  "x86_x64 cross tools command prompt for vs": {
+    "name": "x86_x64 Cross Tools Command Prompt for VS",
+    "exe": "shell:AppsFolder\\Microsoft.AutoGenerated.{70D46EBA-962F-44DF-5882-662114D32F9E}",
+    "source": "uwp",
+    "is_uwp": true,
+    "aliases": [
+      "x86",
+      "x86_x64 cross tools command prompt for vs",
+      "x86x64crosstoolscommandpromptvs"
     ]
   },
   "xbox": {
-    "name": "Xbox",
+    "name": "XBOX",
     "exe": "shell:AppsFolder\\Microsoft.GamingApp_8wekyb3d8bbwe!Microsoft.Xbox.App",
     "source": "uwp",
     "is_uwp": true,

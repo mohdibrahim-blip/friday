@@ -29,3 +29,9 @@ MAX_HISTORY = 20
 ASSISTANT_NAME = "FRIDAY"
 
 USER_TITLE = "Sir"
+
+# ==========================
+# Browser
+# ==========================
+
+BROWSER_PROFILE_DIR = PROJECT_ROOT / "browser_profile"

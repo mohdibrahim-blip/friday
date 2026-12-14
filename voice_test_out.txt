@@ -1,0 +1,408 @@
+============================================================
+FRIDAY Voice Pipeline - Fixed Tests
+============================================================
+
+============================================================
+TEST 3: Stream API compatibility
+============================================================
+  Read returned: type=<class 'numpy.ndarray'>, shape=(256, 1)
+  Flattened audio shape: (256,)
+[PASS] Stream API works correctly
+
+============================================================
+TEST 4: Greeting audio completeness
+============================================================
+Piper voice loaded from: C:\Users\mohdi\OneDrive\Desktop\Friday\en_GB-jenny_dioco-medium.onnx
+  Sample rate: 22050
+  SynthesisConfig fields: length_scale, noise_scale, noise_w_scale, sentence_silence
+  Settings: length_scale=0.9, sentence_silence=0.25, noise_scale=0.667, noise_w=0.8
+  SynthesisConfig: ERROR - 'charmap' codec can't encode character '\u2713' in position 39: character maps to <undefined>
+  Greeting duration: 3.181 seconds
+  Non-zero samples in last 100: 100
+[PASS] Greeting audio appears complete
+[PASS] Greeting test completed
+
+============================================================
+TEST 5: Pipeline status reporting
+============================================================
+Loading FRIDAY embedding-based classifier from: C:\Users\mohdi\OneDrive\Desktop\Friday\training-data\friday_verifier.joblib
+  Custom FRIDAY verifier model loaded successfully!
+Transcriber initialized with model: C:\Users\mohdi\AppData\Local\moonshine_voice\moonshine_voice\Cache\download.moonshine.ai\model\tiny-streaming-en\quantized_26_11_02
+Piper voice loaded from: C:\Users\mohdi\OneDrive\Desktop\Friday\en_GB-jenny_dioco-medium.onnx
+  Sample rate: 22050
+  SynthesisConfig fields: length_scale, noise_scale, noise_w_scale, sentence_silence
+  Settings: length_scale=0.9, sentence_silence=0.25, noise_scale=0.667, noise_w=0.8
+  SynthesisConfig: ERROR - 'charmap' codec can't encode character '\u2713' in position 39: character maps to <undefined>
+VoicePipeline initialized
+  Initial state: {'state': 'disabled', 'voice_enabled': False, 'microphone_enabled': False, 'wake_word_enabled': False, 'tts_available': True, 'stt_available': True, 'conversation_mode': False, 'consecutive_failures': 0}
+=== Enabling voice pipeline ===
+MicrophoneService enabled (callback-based stream)
+Wake-word detection enabled (waiting for frames from MicrophoneService)
+MicrophoneService mode: wakeword
+Wake-word detection resumed
+  After enable: {'state': 'listening_for_wake_word', 'voice_enabled': True, 'microphone_enabled': True, 'wake_word_enabled': True, 'tts_available': True, 'stt_available': True, 'conversation_mode': False, 'consecutive_failures': 0}
+[PASS] Status reporting correct
+=== Disabling voice pipeline ===
+Wake-word detection disabled
+Pipeline state: listening_for_wake_word
+MicrophoneService disabled
+TTS stop requested
+=== Disabling voice pipeline ===
+TTS stop requested
+MicrophoneService mode: none
+Voice pipeline disabled — microphone capture stopped
+Voice pipeline disabled — microphone capture stopped
+
+============================================================
+TEST 1: Basic enable_voice flow
+============================================================
+Loading FRIDAY embedding-based classifier from: C:\Users\mohdi\OneDrive\Desktop\Friday\training-data\friday_verifier.joblib
+  Custom FRIDAY verifier model loaded successfully!
+Transcriber initialized with model: C:\Users\mohdi\AppData\Local\moonshine_voice\moonshine_voice\Cache\download.moonshine.ai\model\tiny-streaming-en\quantized_26_11_02
+Piper voice loaded from: C:\Users\mohdi\OneDrive\Desktop\Friday\en_GB-jenny_dioco-medium.onnx
+  Sample rate: 22050
+  SynthesisConfig fields: length_scale, noise_scale, noise_w_scale, sentence_silence
+  Settings: length_scale=0.9, sentence_silence=0.25, noise_scale=0.667, noise_w=0.8
+  SynthesisConfig: ERROR - 'charmap' codec can't encode character '\u2713' in position 39: character maps to <undefined>
+VoicePipeline initialized
+=== Enabling voice pipeline ===
+MicrophoneService enabled (callback-based stream)
+Wake-word detection enabled (waiting for frames from MicrophoneService)
+Playing startup greeting...
+Played startup greeting
+MicrophoneService mode: wakeword
+Wake-word detection resumed
+[PASS] All basic assertions passed
+=== Disabling voice pipeline ===
+Wake-word detection disabled
+MicrophoneService mode: none
+MicrophoneService disabled
+TTS stop requested
+=== Disabling voice pipeline ===
+Voice pipeline already disabled
+Voice pipeline disabled — microphone capture stopped
+[PASS] Clean shutdown completed
+
+============================================================
+TEST 2: Wake-word thread survival test
+============================================================
+Loading FRIDAY embedding-based classifier from: C:\Users\mohdi\OneDrive\Desktop\Friday\training-data\friday_verifier.joblib
+  Custom FRIDAY verifier model loaded successfully!
+Transcriber initialized with model: C:\Users\mohdi\AppData\Local\moonshine_voice\moonshine_voice\Cache\download.moonshine.ai\model\tiny-streaming-en\quantized_26_11_02
+Piper voice loaded from: C:\Users\mohdi\OneDrive\Desktop\Friday\en_GB-jenny_dioco-medium.onnx
+  Sample rate: 22050
+  SynthesisConfig fields: length_scale, noise_scale, noise_w_scale, sentence_silence
+  Settings: length_scale=0.9, sentence_silence=0.25, noise_scale=0.667, noise_w=0.8
+  SynthesisConfig: ERROR - 'charmap' codec can't encode character '\u2713' in position 39: character maps to <undefined>
+VoicePipeline initialized
+=== Enabling voice pipeline ===
+MicrophoneService enabled (callback-based stream)
+Wake-word detection enabled (waiting for frames from MicrophoneService)
+Playing startup greeting...
+Played startup greeting
+MicrophoneService mode: wakeword
+Wake-word detection resumed
+  0.5s: WW thread alive = True, Mic stream = True
+  1.0s: WW thread alive = True, Mic stream = True
+  1.5s: WW thread alive = True, Mic stream = True
+  2.0s: WW thread alive = True, Mic stream = True
+  2.5s: WW thread alive = True, Mic stream = True
+  3.0s: WW thread alive = True, Mic stream = True
+  3.5s: WW thread alive = True, Mic stream = True
+  4.0s: WW thread alive = True, Mic stream = True
+  4.5s: WW thread alive = True, Mic stream = True
+  5.0s: WW thread alive = True, Mic stream = True
+[PASS] Thread survived monitoring period
+=== Disabling voice pipeline ===
+Wake-word detection disabled
+MicrophoneService disabled
+TTS stop requested
+=== Disabling voice pipeline ===
+Voice pipeline already disabled
+MicrophoneService mode: none
+Voice pipeline disabled — microphone capture stopped
+
+============================================================
+TEST 6: Stream lifecycle regression test
+============================================================
+  Test 6a: Verify stream ownership is correct
+MicrophoneService enabled (callback-based stream)
+MicrophoneService mode: wakeword
+  Got frame from queue: shape=(800,)
+MicrophoneService disabled
+  [PASS] MicService stream works correctly
+  Test 6b: WakeWord stream lifecycle test (no stream created)
+Loading FRIDAY embedding-based classifier from: training-data/friday_verifier.joblib
+  Custom FRIDAY verifier model loaded successfully!
+Wake-word detection enabled (waiting for frames from MicrophoneService)
+  [PASS] WakeWord does NOT create own stream (uses MicService)
+  Test 6c: Full pipeline stream lifecycle (greeting -> listen)
+Loading FRIDAY embedding-based classifier from: C:\Users\mohdi\OneDrive\Desktop\Friday\training-data\friday_verifier.joblib
+  Custom FRIDAY verifier model loaded successfully!
+Transcriber initialized with model: C:\Users\mohdi\AppData\Local\moonshine_voice\moonshine_voice\Cache\download.moonshine.ai\model\tiny-streaming-en\quantized_26_11_02
+Piper voice loaded from: C:\Users\mohdi\OneDrive\Desktop\Friday\en_GB-jenny_dioco-medium.onnx
+  Sample rate: 22050
+  SynthesisConfig fields: length_scale, noise_scale, noise_w_scale, sentence_silence
+  Settings: length_scale=0.9, sentence_silence=0.25, noise_scale=0.667, noise_w=0.8
+  SynthesisConfig: ERROR - 'charmap' codec can't encode character '\u2713' in position 39: character maps to <undefined>
+VoicePipeline initialized
+=== Enabling voice pipeline ===
+MicrophoneService enabled (callback-based stream)
+Wake-word detection enabled (waiting for frames from MicrophoneService)
+Playing startup greeting...
+Played startup greeting
+MicrophoneService mode: wakeword
+Wake-word detection resumed
+  [PASS] All streams active after enable_voice()
+  [PASS] Streams remain active after greeting
+=== Disabling voice pipeline ===
+Wake-word detection disabled
+MicrophoneService disabled
+TTS stop requested
+=== Disabling voice pipeline ===
+Voice pipeline already disabled
+MicrophoneService mode: none
+Voice pipeline disabled — microphone capture stopped
+  [PASS] Streams properly stopped after disable (stream is None)
+[PASS] All regression tests passed
+
+============================================================
+TEST 7: Conversation mode lifecycle test
+============================================================
+Loading FRIDAY embedding-based classifier from: C:\Users\mohdi\OneDrive\Desktop\Friday\training-data\friday_verifier.joblib
+  Custom FRIDAY verifier model loaded successfully!
+Transcriber initialized with model: C:\Users\mohdi\AppData\Local\moonshine_voice\moonshine_voice\Cache\download.moonshine.ai\model\tiny-streaming-en\quantized_26_11_02
+Piper voice loaded from: C:\Users\mohdi\OneDrive\Desktop\Friday\en_GB-jenny_dioco-medium.onnx
+  Sample rate: 22050
+  SynthesisConfig fields: length_scale, noise_scale, noise_w_scale, sentence_silence
+  Settings: length_scale=0.9, sentence_silence=0.25, noise_scale=0.667, noise_w=0.8
+  SynthesisConfig: ERROR - 'charmap' codec can't encode character '\u2713' in position 39: character maps to <undefined>
+VoicePipeline initialized
+=== Enabling voice pipeline ===
+MicrophoneService enabled (callback-based stream)
+Wake-word detection enabled (waiting for frames from MicrophoneService)
+MicrophoneService mode: wakeword
+Wake-word detection resumed
+Pipeline state: wake_word_detected
+Wake-word detection paused
+Pipeline state: acknowledging
+  [PASS] Stream remains active in conversation mode
+=== Disabling voice pipeline ===
+Wake-word detection disabled
+MicrophoneService mode: none
+MicrophoneService disabled
+TTS stop requested
+Pipeline state: recording
+MicrophoneService mode: recording
+Listening for speech...
+Pipeline state: disabled
+Voice pipeline disabled — microphone capture stopped
+MicrophoneService mode: none
+Wake-word detection enabled (waiting for frames from MicrophoneService)
+Wake-word detection resumed
+=== Disabling voice pipeline ===
+Voice pipeline already disabled
+[PASS] Conversation mode test completed
+
+============================================================
+TEST 8: VAD speech-onset regression test
+============================================================
+  [PASS] VAD constants correctly configured
+  [PASS] Speech onset detection works correctly
+  [PASS] Mid-speech pause handled correctly (recording continues)
+  [PASS] Post-speech silence detection works correctly
+  [PASS] Max duration correctly calculated
+[PASS] All VAD speech-onset tests passed
+
+============================================================
+TEST 9: Clean shutdown regression test
+============================================================
+  Test 9a: MicrophoneService clean lifecycle
+MicrophoneService enabled (callback-based stream)
+MicrophoneService mode: wakeword
+  Read 5 frames successfully
+MicrophoneService disabled
+  [PASS] MicrophoneService clean lifecycle
+  Test 9b: Full pipeline clean shutdown
+Loading FRIDAY embedding-based classifier from: C:\Users\mohdi\OneDrive\Desktop\Friday\training-data\friday_verifier.joblib
+  Custom FRIDAY verifier model loaded successfully!
+Transcriber initialized with model: C:\Users\mohdi\AppData\Local\moonshine_voice\moonshine_voice\Cache\download.moonshine.ai\model\tiny-streaming-en\quantized_26_11_02
+Piper voice loaded from: C:\Users\mohdi\OneDrive\Desktop\Friday\en_GB-jenny_dioco-medium.onnx
+  Sample rate: 22050
+  SynthesisConfig fields: length_scale, noise_scale, noise_w_scale, sentence_silence
+  Settings: length_scale=0.9, sentence_silence=0.25, noise_scale=0.667, noise_w=0.8
+  SynthesisConfig: ERROR - 'charmap' codec can't encode character '\u2713' in position 39: character maps to <undefined>
+VoicePipeline initialized
+=== Enabling voice pipeline ===
+MicrophoneService enabled (callback-based stream)
+Wake-word detection enabled (waiting for frames from MicrophoneService)
+MicrophoneService mode: wakeword
+Wake-word detection resumed
+=== Disabling voice pipeline ===
+Wake-word detection disabled
+MicrophoneService disabled
+TTS stop requested
+=== Disabling voice pipeline ===
+Voice pipeline already disabled
+MicrophoneService mode: none
+Voice pipeline disabled — microphone capture stopped
+  Shutdown took 0.098 seconds
+  [PASS] Full pipeline clean shutdown
+  Test 9c: No lingering threads
+  Alive threads after shutdown: []
+  [PASS] No lingering FRIDAY threads
+[PASS] All clean shutdown tests passed
+
+============================================================
+TEST 10: Wake-word pause/resume regression test
+============================================================
+  Test 10a: WakeWord pause/resume API
+Loading FRIDAY embedding-based classifier from: training-data/friday_verifier.joblib
+  Custom FRIDAY verifier model loaded successfully!
+Wake-word detection enabled (waiting for frames from MicrophoneService)
+Wake-word detection resumed
+Wake-word detection paused
+  [PASS] Pause stops scanning
+Wake-word detection resumed
+  [PASS] Resume restarts scanning
+Wake-word detection disabled
+  Test 10b: Pipeline pause/resume integration
+Loading FRIDAY embedding-based classifier from: C:\Users\mohdi\OneDrive\Desktop\Friday\training-data\friday_verifier.joblib
+  Custom FRIDAY verifier model loaded successfully!
+Transcriber initialized with model: C:\Users\mohdi\AppData\Local\moonshine_voice\moonshine_voice\Cache\download.moonshine.ai\model\tiny-streaming-en\quantized_26_11_02
+Piper voice loaded from: C:\Users\mohdi\OneDrive\Desktop\Friday\en_GB-jenny_dioco-medium.onnx
+  Sample rate: 22050
+  SynthesisConfig fields: length_scale, noise_scale, noise_w_scale, sentence_silence
+  Settings: length_scale=0.9, sentence_silence=0.25, noise_scale=0.667, noise_w=0.8
+  SynthesisConfig: ERROR - 'charmap' codec can't encode character '\u2713' in position 39: character maps to <undefined>
+VoicePipeline initialized
+=== Enabling voice pipeline ===
+MicrophoneService enabled (callback-based stream)
+Wake-word detection enabled (waiting for frames from MicrophoneService)
+MicrophoneService mode: wakeword
+Wake-word detection resumed
+  [PASS] WW scanning initially
+Wake-word detection paused
+  [PASS] WW paused during recording
+Wake-word detection resumed
+  [PASS] WW resumed after recording
+  Test 10c: WW paused during TTS
+Wake-word detection paused
+Wake-word detection resumed
+  [PASS] WW correctly paused during TTS
+=== Disabling voice pipeline ===
+Wake-word detection disabled
+MicrophoneService disabled
+TTS stop requested
+=== Disabling voice pipeline ===
+Voice pipeline already disabled
+MicrophoneService mode: none
+Voice pipeline disabled — microphone capture stopped
+[PASS] All wake-word pause/resume tests passed
+
+============================================================
+TEST 11: Mic gating during playback regression test
+============================================================
+Loading FRIDAY embedding-based classifier from: C:\Users\mohdi\OneDrive\Desktop\Friday\training-data\friday_verifier.joblib
+  Custom FRIDAY verifier model loaded successfully!
+Transcriber initialized with model: C:\Users\mohdi\AppData\Local\moonshine_voice\moonshine_voice\Cache\download.moonshine.ai\model\tiny-streaming-en\quantized_26_11_02
+Piper voice loaded from: C:\Users\mohdi\OneDrive\Desktop\Friday\en_GB-jenny_dioco-medium.onnx
+  Sample rate: 22050
+  SynthesisConfig fields: length_scale, noise_scale, noise_w_scale, sentence_silence
+  Settings: length_scale=0.9, sentence_silence=0.25, noise_scale=0.667, noise_w=0.8
+  SynthesisConfig: ERROR - 'charmap' codec can't encode character '\u2713' in position 39: character maps to <undefined>
+VoicePipeline initialized
+=== Enabling voice pipeline ===
+MicrophoneService enabled (callback-based stream)
+Wake-word detection enabled (waiting for frames from MicrophoneService)
+MicrophoneService mode: wakeword
+Wake-word detection resumed
+  Test 11a: Pipeline speaking flag
+  [PASS] Speaking flag works
+  [PASS] Speaking flag resets
+  Test 11b: MicrophoneService mode switching
+MicrophoneService mode: wakeword
+MicrophoneService mode: recording
+MicrophoneService mode: none
+  [PASS] MicrophoneService mode switching works
+=== Disabling voice pipeline ===
+Wake-word detection disabled
+=== Disabling voice pipeline ===
+Voice pipeline already disabled
+MicrophoneService disabled
+TTS stop requested
+MicrophoneService mode: none
+Voice pipeline disabled — microphone capture stopped
+[PASS] All mic gating tests passed
+
+============================================================
+TEST 12: Uncertain speech handling regression test
+============================================================
+Loading FRIDAY embedding-based classifier from: C:\Users\mohdi\OneDrive\Desktop\Friday\training-data\friday_verifier.joblib
+  Custom FRIDAY verifier model loaded successfully!
+Transcriber initialized with model: C:\Users\mohdi\AppData\Local\moonshine_voice\moonshine_voice\Cache\download.moonshine.ai\model\tiny-streaming-en\quantized_26_11_02
+Piper voice loaded from: C:\Users\mohdi\OneDrive\Desktop\Friday\en_GB-jenny_dioco-medium.onnx
+  Sample rate: 22050
+  SynthesisConfig fields: length_scale, noise_scale, noise_w_scale, sentence_silence
+  Settings: length_scale=0.9, sentence_silence=0.25, noise_scale=0.667, noise_w=0.8
+  SynthesisConfig: ERROR - 'charmap' codec can't encode character '\u2713' in position 39: character maps to <undefined>
+VoicePipeline initialized
+=== Enabling voice pipeline ===
+MicrophoneService enabled (callback-based stream)
+Wake-word detection enabled (waiting for frames from MicrophoneService)
+MicrophoneService mode: wakeword
+Wake-word detection resumed
+  Test 12a: First failure triggers retry
+  [PASS] First failure counted
+  Test 12b: Second failure triggers retry
+  [PASS] Second failure counted
+  Test 12c: Third failure - quiet mode, stay in conversation
+  [PASS] Max failures reached - conversation mode preserved
+  [PASS] Max consecutive failures constant correct
+=== Disabling voice pipeline ===
+Wake-word detection disabled
+=== Disabling voice pipeline ===
+Voice pipeline already disabled
+MicrophoneService disabled
+TTS stop requested
+MicrophoneService mode: none
+Voice pipeline disabled — microphone capture stopped
+[PASS] All uncertain speech handling tests passed
+
+============================================================
+TEST 13: Debug WAV saving regression test
+============================================================
+MicrophoneService enabled (callback-based stream)
+  Test 13a: Debug recording creation
+Saved debug recording: debug_recordings\debug_test_0.5s_rms0.1000_1797186732.wav (0.50s, peak RMS: 0.1000)
+  Looking for debug dir: C:\Users\mohdi\OneDrive\Desktop\Friday\debug_recordings
+  [PASS] save_debug_recording executes without error
+MicrophoneService disabled
+  Test 13b: Max files limit logic
+  [PASS] Debug saving logic verified
+[PASS] All debug WAV saving tests passed
+
+============================================================
+TEST 14: Speaker trailing silence regression test
+============================================================
+Piper voice loaded from: C:\Users\mohdi\OneDrive\Desktop\Friday\en_GB-jenny_dioco-medium.onnx
+  Sample rate: 22050
+  SynthesisConfig fields: length_scale, noise_scale, noise_w_scale, sentence_silence
+  Settings: length_scale=0.9, sentence_silence=0.25, noise_scale=0.667, noise_w=0.8
+  SynthesisConfig: ERROR - 'charmap' codec can't encode character '\u2713' in position 39: character maps to <undefined>
+  Test 14a: Trailing silence in audio
+  Audio duration (with trailing silence): 0.869s
+  Expected silence samples: 6615
+  Actual zero samples at end: 6615
+  [PASS] Trailing silence present in output (after speak() adds it)
+  Test 14b: SynthesisConfig field verification
+  length_scale: 0.9
+  noise_scale: 0.667
+  noise_w_scale: 0.8
+  sentence_silence: 0.25
+  [PASS] SynthesisConfig fields accepted
+[PASS] All speaker trailing silence tests passed
+
+============================================================
+ALL TESTS PASSED [OK]
+============================================================

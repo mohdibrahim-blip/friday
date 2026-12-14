@@ -198,8 +198,8 @@ class AppIndexer:
     # sources (a real registry/UWP entry beats a shortcut pointing at an
     # uninstaller stub).
     _SOURCE_PRIORITY = {
-        "registry": 0, "uwp": 0, "start_menu": 1,
-        "program_files": 2, "desktop": 3, "path": 4,
+        "uwp": 0, "registry": 1, "start_menu": 2,
+        "program_files": 3, "desktop": 4, "path": 5,
     }
 
     def __init__(self, cache_path: Path):
@@ -227,8 +227,43 @@ class AppIndexer:
                 # A failing source should never block the rest of the index.
                 print(f"[AppIndexer] source {finder.__name__} failed: {exc}", file=sys.stderr)
 
+        self._purge_stale()
         self._save()
         return self._entries
+
+    def _purge_stale(self) -> int:
+        """
+        Drop cached entries whose exe points at a version-pinned
+        WindowsApps path that no longer exists on disk (Store apps
+        auto-update and invalidate these). Called during refresh() so
+        a rebuild can't keep resurrecting dead entries from the old
+        cache contents.
+        """
+        stale = [
+            k for k, v in self._entries.items()
+            if self._is_stale_windowsapps(v.exe) and not os.path.exists(v.exe)
+        ]
+        for k in stale:
+            del self._entries[k]
+        return len(stale)
+
+    @staticmethod
+    def _is_stale_windowsapps(exe_path: str) -> bool:
+        """
+        True if exe_path points into the WindowsApps store folder with a
+        version-pinned package directory (e.g.
+        ...\\Microsoft.WindowsNotepad_11.2605.29.0_x64__8wekyb3d8bbwe\\...).
+
+        Store apps auto-update and every update rewrites the version
+        segment, so these registry-sourced paths go stale within weeks.
+        The launchable identity of a store app is its version-less
+        shell:AppsFolder AppID, which never changes - that's what the
+        UWP scan records.
+        """
+        if not exe_path:
+            return False
+        normalized = exe_path.replace("/", "\\").lower()
+        return "windowsapps" in normalized and "_8wekyb3d8bbwe" in normalized
 
     def load(self) -> dict[str, AppEntry]:
         """Load the cached index from disk, building it if missing/corrupt."""

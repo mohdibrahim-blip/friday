@@ -126,13 +126,32 @@ class AppService:
 
             else:
 
-                subprocess.Popen(
+                try:
 
-                    [entry.exe],
+                    subprocess.Popen(
 
-                    shell=False
+                        [entry.exe],
 
-                )
+                        shell=False
+
+                    )
+
+                except OSError:
+
+                    # A stale WindowsApps path is the usual cause: Store
+                    # apps auto-update and every update invalidates the
+                    # version-pinned registry path. Retry via the app's
+                    # version-less UWP AppID, which never changes.
+
+                    app_id = self._find_uwp_app_id(entry.name)
+
+                    if app_id:
+
+                        os.startfile(f"shell:AppsFolder\\{app_id}")
+
+                    else:
+
+                        raise
 
             return (
 
@@ -151,6 +170,37 @@ class AppService:
                 f"Found {entry.name} but failed to launch.\n{e}"
 
             )
+
+    # -----------------------------------------------------
+
+    def _find_uwp_app_id(self, name: str):
+        """
+        Live lookup of a UWP AppUserModelID by app name via Get-StartApps.
+        Returns None if the app isn't a UWP/Store app or PowerShell fails.
+        Kept in AppService (not the indexer) so the index on disk stays a
+        pure snapshot; this is a launch-time fallback only.
+        """
+
+        try:
+
+            result = subprocess.run(
+                ["powershell", "-NoProfile", "-Command",
+                 "Get-StartApps | Where-Object { $_.Name -eq '" + name.replace("'", "''") + "' } | "
+                 "Select-Object -ExpandProperty AppID"],
+                capture_output=True, text=True, timeout=15,
+            )
+
+        except (subprocess.SubprocessError, FileNotFoundError):
+
+            return None
+
+        app_id = result.stdout.strip()
+
+        if result.returncode == 0 and app_id:
+
+            return app_id
+
+        return None
 
     # -----------------------------------------------------
 

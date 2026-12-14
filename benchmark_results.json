@@ -1,0 +1,44 @@
+{
+  "cold_construct": 4.4162,
+  "warm_construct": 0.5275,
+  "warm_construct_inprocess": 0.4350789000163786,
+  "router_time_local": {
+    "min_ms": 0.034199998481199145,
+    "avg_ms": 0.07298000273294747
+  },
+  "router_date": {
+    "min_ms": 60.00759999733418,
+    "avg_ms": 77.60462000733241
+  },
+  "router_calculator": {
+    "min_ms": 0.03159997868351638,
+    "avg_ms": 0.04131999448873103
+  },
+  "router_classifier": {
+    "min_s": 0.06944870000006631,
+    "avg_s": 0.07369515000027604
+  },
+  "direct_llm": {
+    "min_s": 4.0052371000056155,
+    "avg_s": 4.387073733329696
+  },
+  "brain_ask": {
+    "min_s": 2.53373689998989,
+    "avg_s": 2.5798461499944096
+  },
+  "ask_What_time_is_it": {
+    "elapsed_s": 0.4401091999898199
+  },
+  "ask_What_is_today": {
+    "elapsed_s": 0.12039449997246265
+  },
+  "ask_Calculate_2_plus_2": {
+    "elapsed_s": 0.0002418000076431781
+  },
+  "ask_Open_notepad": {
+    "elapsed_s": 0.560660299990559
+  },
+  "ask_Hi": {
+    "elapsed_s": 4.837025399989216
+  }
+}

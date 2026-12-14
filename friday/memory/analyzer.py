@@ -1,4 +1,5 @@
 import json
+import time
 
 from friday.brain.llm import LLM
 
@@ -60,6 +61,7 @@ User:
 {text}
 """
 
+        start = time.perf_counter()
         reply = self.llm.generate(
             [
                 {
@@ -70,8 +72,11 @@ User:
                     "role": "user",
                     "content": prompt
                 }
-            ]
+            ],
+            think=False  # Classification/JSON task - no thinking needed
         )
+        elapsed = time.perf_counter() - start
+        print(f"[TIMING] MemoryAnalyzer.analyze took {elapsed:.3f}s")
 
         try:
             return json.loads(reply)

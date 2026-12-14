@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "friday"
+version = "0.1.0"
+description = "FRIDAY - Local AI Desktop Assistant"
+readme = "README.txt"
+requires-python = ">=3.10"
+dependencies = [
+    "ollama>=0.1.7",
+    "selenium>=4.15.0",
+    "webdriver-manager>=4.0.1",
+    "deep-translator>=1.11.4",
+    "moonshine>=0.1.0",
+    "openwakeword>=0.3.0",
+    "numpy>=1.24.0",
+    "sounddevice>=0.4.6",
+    "requests>=2.31.0",
+]
+
+[project.optional-dependencies]
+voice = [
+    "moonshine>=0.1.0",
+    "openwakeword>=0.3.0",
+    "numpy>=1.24.0",
+    "sounddevice>=0.4.6",
+]
+windows = [
+    "pywin32>=306; sys_platform == 'win32'",
+]
+dev = [
+    "pytest>=7.4.0",
+    "pytest-asyncio>=0.21.0",
+    "black>=23.0.0",
+    "ruff>=0.1.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["friday*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_functions = ["test_*"]

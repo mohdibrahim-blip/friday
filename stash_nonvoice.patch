@@ -1,0 +1,207 @@
+diff --git a/friday/core/router.py b/friday/core/router.py
+index ba3bd90..0044008 100644
+--- a/friday/core/router.py
++++ b/friday/core/router.py
+@@ -87,6 +87,8 @@ class Router:
+         queries = (
+             "what is the date", "today's date", "current date",
+             "what day is it", "tell me the date",
++            "what is today", "what's today", "whats today",
++            "date today", "today date",
+         )
+         return any(q in prompt for q in queries)
+ 
+diff --git a/friday/services/app_indexer.py b/friday/services/app_indexer.py
+index 5c9b2a3..225e5b9 100644
+--- a/friday/services/app_indexer.py
++++ b/friday/services/app_indexer.py
+@@ -198,8 +198,8 @@ class AppIndexer:
+     # sources (a real registry/UWP entry beats a shortcut pointing at an
+     # uninstaller stub).
+     _SOURCE_PRIORITY = {
+-        "registry": 0, "uwp": 0, "start_menu": 1,
+-        "program_files": 2, "desktop": 3, "path": 4,
++        "uwp": 0, "registry": 1, "start_menu": 2,
++        "program_files": 3, "desktop": 4, "path": 5,
+     }
+ 
+     def __init__(self, cache_path: Path):
+@@ -227,6 +227,7 @@ class AppIndexer:
+                 # A failing source should never block the rest of the index.
+                 print(f"[AppIndexer] source {finder.__name__} failed: {exc}", file=sys.stderr)
+ 
++        self._purge_stale()
+         self._save()
+         return self._entries
+ 
+@@ -245,6 +246,22 @@ class AppIndexer:
+             return self.refresh()
+         return self._entries
+ 
++    def _purge_stale(self) -> int:
++        """
++        Drop cached entries whose exe points at a version-pinned
++        WindowsApps path that no longer exists on disk (Store apps
++        auto-update and invalidate these). Called during refresh() so
++        a rebuild can't keep resurrecting dead entries from the old
++        cache contents.
++        """
++        stale = [
++            k for k, v in self._entries.items()
++            if self._is_stale_windowsapps(v.exe) and not os.path.exists(v.exe)
++        ]
++        for k in stale:
++            del self._entries[k]
++        return len(stale)
++
+     # -- merging ----------------------------------------------------------
+ 
+     def _merge(self, entry: AppEntry) -> None:
+@@ -266,6 +283,24 @@ class AppIndexer:
+         else:
+             existing.aliases = sorted(set(existing.aliases) | set(entry.aliases))
+ 
++    @staticmethod
++    def _is_stale_windowsapps(exe_path: str) -> bool:
++        """
++        True if exe_path points into the WindowsApps store folder with a
++        version-pinned package directory (e.g.
++        ...\\Microsoft.WindowsNotepad_11.2605.29.0_x64__8wekyb3d8bbwe\\...).
++
++        Store apps auto-update and every update rewrites the version
++        segment, so these registry-sourced paths go stale within weeks.
++        The launchable identity of a store app is its version-less
++        shell:AppsFolder AppID, which never changes - that's what the
++        UWP scan records.
++        """
++        if not exe_path:
++            return False
++        normalized = exe_path.replace("/", "\\").lower()
++        return "windowsapps" in normalized and "_8wekyb3d8bbwe" in normalized
++
+     def _save(self) -> None:
+         self.cache_path.parent.mkdir(parents=True, exist_ok=True)
+         data = {k: v.to_dict() for k, v in self._entries.items()}
+diff --git a/friday/services/app_service.py b/friday/services/app_service.py
+index 6c164cd..49cf7ec 100644
+--- a/friday/services/app_service.py
++++ b/friday/services/app_service.py
+@@ -126,13 +126,32 @@ class AppService:
+ 
+             else:
+ 
+-                subprocess.Popen(
++                try:
+ 
+-                    [entry.exe],
++                    subprocess.Popen(
+ 
+-                    shell=False
++                        [entry.exe],
+ 
+-                )
++                        shell=False
++
++                    )
++
++                except OSError:
++
++                    # A stale WindowsApps path is the usual cause: Store
++                    # apps auto-update and every update invalidates the
++                    # version-pinned registry path. Retry via the app's
++                    # version-less UWP AppID, which never changes.
++
++                    app_id = self._find_uwp_app_id(entry.name)
++
++                    if app_id:
++
++                        os.startfile(f"shell:AppsFolder\\{app_id}")
++
++                    else:
++
++                        raise
+ 
+             return (
+ 
+@@ -154,6 +173,37 @@ class AppService:
+ 
+     # -----------------------------------------------------
+ 
++    def _find_uwp_app_id(self, name: str):
++        """
++        Live lookup of a UWP AppUserModelID by app name via Get-StartApps.
++        Returns None if the app isn't a UWP/Store app or PowerShell fails.
++        Kept in AppService (not the indexer) so the index on disk stays a
++        pure snapshot; this is a launch-time fallback only.
++        """
++
++        try:
++
++            result = subprocess.run(
++                ["powershell", "-NoProfile", "-Command",
++                 "Get-StartApps | Where-Object { $_.Name -eq '" + name + "' } | "
++                 "Select-Object -ExpandProperty AppID"],
++                capture_output=True, text=True, timeout=15,
++            )
++
++        except (subprocess.SubprocessError, FileNotFoundError):
++
++            return None
++
++        app_id = result.stdout.strip()
++
++        if result.returncode == 0 and app_id:
++
++            return app_id
++
++        return None
++
++    # -----------------------------------------------------
++
+     def list_apps(self):
+ 
+         return sorted(
+diff --git a/friday/services/browser_service.py b/friday/services/browser_service.py
+index f74fb7e..e6a3263 100644
+--- a/friday/services/browser_service.py
++++ b/friday/services/browser_service.py
+@@ -104,8 +104,7 @@ class BrowserService:
+ 
+         try:
+ 
+-            self._driver.execute_script("arguments[0].scrollIntoView({block:'center'});",)
+-            element
++            self._driver.execute_script("arguments[0].scrollIntoView({block:'center'});", element)
+             element.click()
+             return
+ 
+@@ -476,6 +475,29 @@ class BrowserService:
+      except Exception as exc:
+ 
+         return False, f"Refresh failed: {exc}"
++    def scroll(self, direction: str = "down", amount: int = 500):
++
++        self._ensure_driver()
++
++        try:
++
++            if direction == "up":
++                self._driver.execute_script(
++                    "window.scrollBy(0, -arguments[0]);",
++                    amount
++                )
++            else:
++                self._driver.execute_script(
++                    "window.scrollBy(0, arguments[0]);",
++                    amount
++                )
++
++            return True, f"Scrolled {direction}."
++
++        except Exception as exc:
++
++            return False, f"Scroll failed: {exc}"
++
+     def find_inputs(self):
+ 
+        self._ensure_driver()

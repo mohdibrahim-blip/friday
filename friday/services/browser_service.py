@@ -12,12 +12,15 @@ from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.common.action_chains import ActionChains
 from webdriver_manager.chrome import ChromeDriverManager
 
+from friday.config.config import BROWSER_PROFILE_DIR
+
 
 class BrowserService:
 
-    def __init__(self):
+    def __init__(self, profile_dir: Optional[str] = None):
 
         self._driver = None
+        self._profile_dir = profile_dir or str(BROWSER_PROFILE_DIR)
 
     # ==================================================
     # Driver
@@ -28,7 +31,7 @@ class BrowserService:
         if self._driver is not None:
             return
 
-        profile = r"C:\Users\mohdi\FRIDAY\ChromeProfile"
+        profile = self._profile_dir
 
         os.makedirs(profile, exist_ok=True)
 
@@ -96,27 +99,21 @@ class BrowserService:
             return
 
         except Exception:
-
-          pass
+            pass
 
         try:
-
-            self._driver.execute_script("arguments[0].scrollIntoView({block:'center'});",)
-            element
+            self._driver.execute_script("arguments[0].scrollIntoView({block:'center'});", element)
             element.click()
             return
-
         except Exception:
-
-         pass
-
-        self._driver.execute_script(
-        "arguments[0].scrollIntoView({block:'center'});",
-        element)
+            pass
 
         self._driver.execute_script(
-        "arguments[0].click();",
-        element)
+            "arguments[0].scrollIntoView({block:'center'});",
+            element)
+        self._driver.execute_script(
+            "arguments[0].click();",
+            element)
     def all_inputs(self):
 
         self._ensure_driver()
@@ -461,18 +458,32 @@ class BrowserService:
 
         return False, f"Forward failed: {exc}"
     def refresh(self):
+        self._ensure_driver()
+        try:
+            self._driver.refresh()
+            return True, "Page refreshed."
+        except Exception as exc:
+            return False, f"Refresh failed: {exc}"
 
-     self._ensure_driver()
+    def scroll(self, direction: str = "down", amount: int = 500):
+        self._ensure_driver()
 
-     try:
+        try:
+            if direction == "up":
+                self._driver.execute_script(
+                    "window.scrollBy(0, -arguments[0]);",
+                    amount
+                )
+            else:
+                self._driver.execute_script(
+                    "window.scrollBy(0, arguments[0]);",
+                    amount
+                )
+            return True, f"Scrolled {direction}."
 
-        self._driver.refresh()
+        except Exception as exc:
+            return False, f"Scroll failed: {exc}"
 
-        return True, "Page refreshed."
-
-     except Exception as exc:
-
-        return False, f"Refresh failed: {exc}"
     def find_inputs(self):
 
        self._ensure_driver()

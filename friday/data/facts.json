@@ -1,3 +1,7 @@
 {
-    "favorite_club": "real madrid"
+    "favorite_club": "real madrid",
+    "test_key": "test_value",
+    "favorite color": "blue",
+    "test_persist": "hello world",
+    "occupation": "programmer"
 }

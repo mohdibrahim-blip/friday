@@ -59,7 +59,9 @@ User Request:
                         "role": "user",
                         "content": system_prompt
                     }
-                ]
+                ],
+                think=False,        # Classification task - no thinking needed
+                skip_retrieve=True  # No memory retrieval needed for classification
             )
         except Exception:
             # If the LLM is unreachable, slow, or errors, routing

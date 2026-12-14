@@ -1,0 +1,42 @@
+﻿# Virtual Environment
+.venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# VS Code
+.vscode/
+
+# Logs
+logs/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+
+*.onnx
+*.onnx.json
+*.wav
+*.joblib
+training-data/
+debug_recordings/
+browser_profile/
+browser_profile_test/
+friday/browser_profile/
+friday/browser_profile_test/
+.venv/
+__pycache__/
+*.pyc
+browser_profile/
+*.onnx
+*.wav
+*.joblib
+training-data/
+debug_recordings/
+__pycache__/
+*.pyc
+.venv/

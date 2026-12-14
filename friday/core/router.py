@@ -87,6 +87,8 @@ class Router:
         queries = (
             "what is the date", "today's date", "current date",
             "what day is it", "tell me the date",
+            "what is today", "what's today", "whats today",
+            "date today", "today date",
         )
         return any(q in prompt for q in queries)
 
@@ -137,9 +139,33 @@ class Router:
         # classifier is for.
         if prompt.startswith(("click ", "type ")):
             return True
+
+        # Stop phrases that should NEVER trigger browser
+        stop_phrases = {
+            "go to sleep", "goes to sleep", "go back to sleep",
+            "stop listening", "that's all", "goodnight",
+        }
+        if prompt in stop_phrases:
+            return False
+
+        # "go to " must be at the START of the prompt, followed by a site/URL
+        if prompt.startswith("go to "):
+            target = prompt[6:].strip()  # after "go to "
+            if not target:
+                return False
+            # Must be a URL (contains dot) or a known site
+            known_sites = {
+                "youtube", "google", "github", "reddit", "gmail",
+                "wikipedia", "twitter", "x.com", "facebook",
+                "linkedin", "stackoverflow", "stackoverflow.com",
+            }
+            # Check if target is a known site or looks like a URL
+            first_token = target.split()[0] if target.split() else ""
+            return "." in first_token or first_token in known_sites
+
         return any(
             p in prompt for p in
-            ("go to ", "navigate to ", "open browser", "close browser",
+            ("navigate to ", "open browser", "close browser",
              "scroll up", "scroll down")
         )
     def _needs_planner(self, prompt: str) -> bool:

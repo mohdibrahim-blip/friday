@@ -1,0 +1,21 @@
+# FRIDAY - Core Dependencies
+ollama>=0.1.7
+
+# Web Automation
+selenium>=4.15.0
+webdriver-manager>=4.0.1
+
+# Translation
+deep-translator>=1.11.4
+
+# Speech (Voice System)
+moonshine>=0.1.0
+openwakeword>=0.3.0
+numpy>=1.24.0
+sounddevice>=0.4.6
+
+# HTTP Requests
+requests>=2.31.0
+
+# Windows Integration (optional, guarded import)
+pywin32>=306; sys_platform == "win32"

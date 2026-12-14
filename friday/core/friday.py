@@ -1,4 +1,5 @@
 import datetime
+import time
 
 from friday.brain import Brain
 
@@ -21,12 +22,12 @@ class Friday:
 
     def __init__(self):
 
-        self.brain = Brain()
-
         self.memory = Conversation()
         self.memory_manager = MemoryManager()
         self.memory_analyzer = MemoryAnalyzer()
         self.memory_gate = MemoryGate()
+
+        self.brain = Brain(memory_manager=self.memory_manager)
 
         self.skill_manager = SkillManager()
         # Router now receives the same Brain instance Friday already
@@ -41,24 +42,32 @@ class Friday:
         for skill in loader.load():
             self.skill_manager.register(skill)
 
-    def ask(self, prompt):
+    def ask(self, prompt, voice_mode=False):
+        # Empty/whitespace input - early return, no LLM call
+        if not prompt or not prompt.strip():
+            return "Sir, I didn't catch that."
 
+        start_total = time.perf_counter()
         self.memory.add_user(prompt)
 
         # -------------------------
         # Long-Term Memory
         # -------------------------
+        start_analyze = time.perf_counter()
         if self.memory_gate.should_analyze(prompt):
             analysis = self.memory_analyzer.analyze(prompt)
             if analysis["remember"]:
-                self.memory_manager.remember(
-                    analysis["facts"]
-                )
+                self.memory_manager.remember(analysis["facts"])
+        analyze_time = time.perf_counter() - start_analyze
+        print(f"[TIMING] Memory analysis took {analyze_time:.3f}s")
 
         # -------------------------
         # Routing
         # -------------------------
+        start_route = time.perf_counter()
         route = self.router.route(prompt)
+        route_time = time.perf_counter() - start_route
+        print(f"[TIMING] Router.route took {route_time:.3f}s (route={route})")
 
         # -------------------------
         # Local Responses
@@ -79,32 +88,34 @@ class Friday:
         # Brain Fallback
         # -------------------------
         elif route == "planner":
+            plan = self.planner.plan(prompt)
+            answer = self.executor.execute(plan)
 
-         plan = self.planner.plan(prompt)
-
-         answer = self.executor.execute(plan)
         elif route == "brain":
-            answer = self.brain.ask(
-                self.memory.get_messages()
+            # Run retriever ONCE and cache for answer generation
+            cached_facts = self.brain.memory_retriever.retrieve(
+                prompt, self.brain.memory_manager.load_facts()
             )
+            answer = self.brain.ask(self.memory.get_messages(), voice_mode=voice_mode, cached_facts=cached_facts)
 
         # -------------------------
         # Skill Execution
         # -------------------------
-       
-            # Calculator's word-to-symbol conversion ("plus" -> "+")
-            # now lives inside CalculatorSkill itself, not here -
-            # friday.py stays a pure orchestrator, per your own rule
-            # that business logic shouldn't live in this file.
         else:
+            answer = self.skill_manager.execute(route, prompt)
 
-          answer = self.skill_manager.execute(route, prompt)
+            if answer is None:
+                # Run retriever ONCE and cache for answer generation
+                cached_facts = self.brain.memory_retriever.retrieve(
+                    prompt, self.brain.memory_manager.load_facts()
+                )
+                answer = self.brain.ask(self.memory.get_messages(), voice_mode=voice_mode, cached_facts=cached_facts)
 
-          if answer is None:
-
-           answer = self.brain.ask(
-            self.memory.get_messages()
-         )
+        # Add assistant response to conversation history and return
+        self.memory.add_assistant(answer)
+        total_time = time.perf_counter() - start_total
+        print(f"[TIMING] Friday.ask total took {total_time:.3f}s")
+        return answer
 
     def remember(self, key, value):
         facts = self.memory_manager.load_facts()

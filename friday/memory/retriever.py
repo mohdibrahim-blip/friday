@@ -1,4 +1,5 @@
 import json
+import time
 
 from friday.brain.llm import LLM
 
@@ -42,6 +43,7 @@ If nothing is relevant:
 {{}}
 """
 
+        start = time.perf_counter()
         reply = self.llm.generate(
             [
                 {
@@ -52,8 +54,11 @@ If nothing is relevant:
                     "role": "user",
                     "content": query
                 }
-            ]
+            ],
+            think=False  # Classification/JSON task - no thinking needed
         )
+        elapsed = time.perf_counter() - start
+        print(f"[TIMING] MemoryRetriever.retrieve took {elapsed:.3f}s")
 
         try:
 
